@@ -1,0 +1,151 @@
+# QRödinger
+
+**A QR code painted by a wavefunction.**
+
+QRödinger generates a business-card QR code whose *styling* comes from
+solving the Schrödinger equation. The payload is an ordinary, standard
+vCard — any phone camera reads it. But no two QRödinger codes look alike:
+each one ripples with the probability density of a quantum system derived
+from its own contents. By default the painter is the **2nd excited bound
+state**, whose two radial nodes carve a bold ring into the code — and which
+also proved the most robust of all states in stress tests (downscaling,
+rotation, blur, JPEG damage: 11/12 passed, level with a plain QR). Other
+states, including the ground state, are one flag away (`--state`).
+
+![Sample QRödinger business-card QR code](examples/sample_business_card_qr.png)
+
+*Sample: Yasser Mustafa's business card, painted by the 2nd excited state
+(the default). Quantum fingerprint (bound-state energies of its derived
+Cornell system, GeV): E1 = 3.7944, E2 = 4.5636, E3 = 5.0491, E4 = 5.4462,
+E5 = 5.7963. Verified: OpenCV decodes this image back to the exact vCard,
+at 100% modulation depth.*
+
+## How it works
+
+1. **The payload stays standard.** Card fields become a vCard 3.0 string,
+   encoded as a QR code with error-correction **level H** (~30% of modules
+   can be damaged and the code still scans). That tolerance is the budget
+   that pays for the art.
+2. **The data becomes a quantum system.** The vCard text is hashed with
+   SHA-256, and hash bytes deterministically set a Cornell potential
+   (α ∈ [0.30, 0.70], b ∈ [0.10, 0.25], m₁ = m₂ ∈ [1.0, 5.0]). Change one
+   letter of the card and you get a different physical system.
+3. **Solve.** [PipeSchrod](https://pypi.org/project/pipeschrod/) solves the
+   1D radial Schrödinger equation for that potential
+   (`PipeSchrod >> Cornell >> Grid(N=200, rmax=20) >> Solve("FGH")`),
+   yielding the bound-state spectrum and wavefunctions ψ(r).
+   The first energies are the card's **quantum fingerprint**.
+4. **|ψ|² paints the modules.** Each dark module (outside the protected
+   finder/timing patterns) is drawn at a size scaled by |ψ(r)|² sampled at
+   the module's radial distance from the QR centre — modules swell where
+   the probability density peaks and shrink where it fades. The default
+   painter is the 2nd excited state (ψ with two radial nodes, hence the
+   ring); pick another with `--state 0` (ground), `--state 1`, `--state 3`,
+   and so on.
+5. **Optional photo.** A photo can be blended into the centre as a
+   greyscale halftone underlay, paid for from the same error-correction
+   budget.
+6. **Always verify.** Every render is decoded back with OpenCV and compared
+   to the exact vCard. If it fails, modulation depth is reduced in steps
+   (100% → 80% → … → plain QR) until it scans. The tool prints the depth
+   at which verification passed.
+
+**Verification idea:** because the spectrum is a deterministic function of
+the card data, the printed energies act as a physics-derived checksum.
+A forged card (edited phone number, same picture) produces the wrong
+spectrum — re-solving exposes it.
+
+## Two photo modes
+
+A photo can be included in two very different ways:
+
+- **Halftone decoration (default, `--photo`).** The picture is blended
+  into the centre of the QR *image* as a greyscale halftone. It is purely
+  visual: the payload is unchanged (level H, small QR), and when someone
+  scans the code the saved contact has **no picture**.
+- **Embedded photo (`--embed-photo`).** The picture is shrunk, re-encoded
+  as a small JPEG, base64-encoded and stored inside the vCard itself as a
+  standard `PHOTO;ENCODING=b;TYPE=JPEG:` property (folded at 75 octets
+  per RFC 2425). Scan the code and the contact is saved **with** the
+  photo.
+
+The embedded mode pays for the picture with capacity: a QR code holds at
+most ~2.9 KB of bytes (version 40, level L) and base64 inflates the JPEG
+by a third, so QRödinger tries a ladder of photo sizes/qualities
+(96×96 q50 → 32×32 q20), drops error correction to **M**, then **L**,
+and reduces the |ψ|² modulation, until OpenCV decodes the render back to
+the exact vCard. The sample below passed at the first rung: photo
+96×96, JPEG quality 50 (1,893 bytes → 2,524 base64 chars), total payload
+2,868 bytes, QR **version 40**, error correction **L**, modulation 60%.
+
+![Sample QRödinger QR code with embedded photo](examples/sample_business_card_qr_photo.png)
+
+*Sample with embedded photo: same card as above, but the saved contact
+now includes Yasser's photo.*
+
+**Contact-app caveat:** the PHOTO field is standard vCard 3.0 and
+Android's contacts generally display it, but some apps — notably iOS
+Contacts — may silently ignore embedded vCard photos even when they are
+present and valid. That is an app limitation, not a data problem: the
+bytes are verifiably inside the code.
+
+## Install
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Usage
+
+```bash
+# Sample business card (defaults), no photo — painted by the 2nd excited state
+python qrodinger.py --output my_qr.png
+
+# Paint with a different bound state (0 = ground state)
+python qrodinger.py --state 0 --output my_qr.png
+
+# With a photo halftone in the centre (decoration only)
+python qrodinger.py --photo photo.jpg --output my_qr.png
+
+# With the photo embedded in the vCard, so it is saved with the contact
+python qrodinger.py --embed-photo photo.jpg --output my_qr.png
+
+# Your own card
+python qrodinger.py --name "Jane Doe" --title "Researcher" \
+    --org "Example University" --email "jane@example.edu" \
+    --url "https://example.edu/~jane" --location "London, UK" \
+    --photo portrait.jpg --output jane_qr.png
+```
+
+## Honest limitations
+
+- PipeSchrod is a **1D radial** solver, so the styling is naturally
+  radial — the wavefunction is a function of distance from the centre.
+- The photo and the |ψ|² modulation **spend the same error-correction
+  budget**: the stronger the art, the less damage the code tolerates.
+  QRödinger stays conservative and lets verification, not hope, decide.
+- An **embedded** photo spends *capacity* instead: the payload grows to
+  near the QR maximum (version 40), error correction drops to M or L,
+  and the dense module grid is harder for weak scanner apps, glare or
+  small prints. The halftone mode keeps the payload small and robust;
+  the embedded mode trades that robustness for a contact photo.
+- OpenCV decoding is a good proxy for phone scanners, not a guarantee for
+  every device, print size, or lighting condition. Test prints physically.
+- The photo's brightness profile is already computed (and printed) as the
+  planned **V(r) extension** — a future version will use the photo itself
+  as the potential ("your face as a potential well") instead of only the
+  hash-derived Cornell parameters. In this prototype the photo is used
+  for the halftone overlay only.
+
+## Files
+
+- `qrodinger.py` — the single-file prototype (CLI).
+- `requirements.txt` — pipeschrod, qrcode[pil], Pillow,
+  opencv-python-headless, numpy.
+- `examples/sample_business_card_qr.png` — verified hero sample, painted
+  by the default 2nd excited state (100% modulation).
+- `examples/sample_business_card_qr_photo.png` — verified sample with the
+  photo embedded in the vCard (version 40, level L, 60% modulation).
+
+MIT licence.

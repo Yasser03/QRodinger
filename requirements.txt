@@ -1,0 +1,5 @@
+pipeschrod
+qrcode[pil]
+Pillow
+opencv-python-headless
+numpy
