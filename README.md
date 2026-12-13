@@ -138,6 +138,40 @@ python qrodinger.py --name "Jane Doe" --title "Researcher" \
   hash-derived Cornell parameters. In this prototype the photo is used
   for the halftone overlay only.
 
+## Eigenstate — art you can scan
+
+QRödinger is also the engine behind **Eigenstate**, a pilot collection of
+generative art where every piece is a working QR code painted by a
+wavefunction. Each piece's payload is hashed into its own Cornell
+potential, [PipeSchrod](https://pypi.org/project/pipeschrod/) solves the
+Schrödinger equation for that system, and |ψ|² of one of its bound states
+paints the code. No two payloads give the same spectrum, so no two pieces
+can ever look alike — and the bound-state energies printed with each piece
+are its **eigenvalue fingerprint**: anyone can re-run this open-source
+code and verify them.
+
+![Eigenstate pilot set — 12 pieces](pilot/contact-sheet.png)
+
+The pilot set (`pilot/`) holds 12 pieces, #001–#012, with painting states
+rotating across the ground, 1st, 2nd and 3rd excited states, each in its
+own palette. Every piece was verified with a strict decoder: each
+1200×1200 PNG scans back to its exact provenance payload. Rarity comes
+from the physics itself — **#009** has 10 bound states, the richest
+spectrum of the set, while **#007** has only 4 and therefore no E5.
+Full traits (state, nodes, α/b, bound states, E1–E5 fingerprint,
+modulation, palette) are in [`pilot/traits.md`](pilot/traits.md), and
+`pilot/build_pilot.py` regenerates the set.
+
+**Eigenportraits** are the personalised form: a person's own card data —
+name, title, contact details — becomes the quantum system, so the artwork
+is also their scannable business card. The first one,
+[`pilot/eigenportrait-yasser.png`](pilot/eigenportrait-yasser.png), is
+painted by the 2nd excited state at 100% modulation; change one letter of
+the card and the entire spectrum changes.
+
+The pilot pieces are not minted yet; the collection is being prepared for
+a first drop, and each piece's QR currently resolves to this repository.
+
 ## Files
 
 - `qrodinger.py` — the single-file prototype (CLI).
@@ -147,5 +181,8 @@ python qrodinger.py --name "Jane Doe" --title "Researcher" \
   by the default 2nd excited state (100% modulation).
 - `examples/sample_business_card_qr_photo.png` — verified sample with the
   photo embedded in the vCard (version 40, level L, 60% modulation).
+  - `pilot/` — the Eigenstate pilot set: 12 verified pieces
+    (`pilot/pieces/`), contact sheet, traits (`pilot/traits.md` /
+      `pilot/traits.csv`), the first Eigenportrait, and `build_pilot.py`.
 
 MIT licence.
