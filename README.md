@@ -91,31 +91,43 @@ bytes are verifiably inside the code.
 
 ## Install
 
+This project uses [uv](https://docs.astral.sh/uv/) for dependency
+management (dependencies live in `pyproject.toml`, pinned in `uv.lock`):
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+uv sync
 ```
 
 ## Usage
 
 ```bash
 # Sample business card (defaults), no photo — painted by the 2nd excited state
-python qrodinger.py --output my_qr.png
+uv run qrodinger --output my_qr.png
 
 # Paint with a different bound state (0 = ground state)
-python qrodinger.py --state 0 --output my_qr.png
+uv run qrodinger --state 0 --output my_qr.png
 
 # With a photo halftone in the centre (decoration only)
-python qrodinger.py --photo photo.jpg --output my_qr.png
+uv run qrodinger --photo photo.jpg --output my_qr.png
 
 # With the photo embedded in the vCard, so it is saved with the contact
-python qrodinger.py --embed-photo photo.jpg --output my_qr.png
+uv run qrodinger --embed-photo photo.jpg --output my_qr.png
 
 # Your own card
-python qrodinger.py --name "Jane Doe" --title "Researcher" \
+uv run qrodinger --name "Jane Doe" --title "Researcher" \
     --org "Example University" --email "jane@example.edu" \
     --url "https://example.edu/~jane" --location "London, UK" \
     --photo portrait.jpg --output jane_qr.png
+```
+
+## Development
+
+Linting and formatting use [Ruff](https://docs.astral.sh/ruff/)
+(configuration in `pyproject.toml`):
+
+```bash
+uv run ruff check .
+uv run ruff format .
 ```
 
 ## Honest limitations
@@ -175,14 +187,15 @@ a first drop, and each piece's QR currently resolves to this repository.
 ## Files
 
 - `qrodinger.py` — the single-file prototype (CLI).
-- `requirements.txt` — pipeschrod, qrcode[pil], Pillow,
-  opencv-python-headless, numpy.
+- `pyproject.toml` / `uv.lock` — project metadata and pinned
+  dependencies for uv: pipeschrod, qrcode[pil], Pillow,
+  opencv-python-headless, numpy (Ruff for development).
 - `examples/sample_business_card_qr.png` — verified hero sample, painted
   by the default 2nd excited state (100% modulation).
 - `examples/sample_business_card_qr_photo.png` — verified sample with the
   photo embedded in the vCard (version 40, level L, 60% modulation).
-- `pilot/` — the Eigenstate pilot set: 12 verified pieces
-    (`pilot/pieces/`), contact sheet, traits (`pilot/traits.md` /
-      `pilot/traits.csv`), the first Eigenportrait, and `build_pilot.py`.
 
 MIT licence.
+- `pilot/` — the Eigenstate pilot set: 12 verified pieces
+  (`pilot/pieces/`), contact sheet, traits (`pilot/traits.md` /
+  `pilot/traits.csv`), the first Eigenportrait, and `build_pilot.py`.
