@@ -181,7 +181,7 @@ a first drop, and each piece's QR currently resolves to this repository.
   by the default 2nd excited state (100% modulation).
 - `examples/sample_business_card_qr_photo.png` — verified sample with the
   photo embedded in the vCard (version 40, level L, 60% modulation).
-  - `pilot/` — the Eigenstate pilot set: 12 verified pieces
+- `pilot/` — the Eigenstate pilot set: 12 verified pieces
     (`pilot/pieces/`), contact sheet, traits (`pilot/traits.md` /
       `pilot/traits.csv`), the first Eigenportrait, and `build_pilot.py`.
 
