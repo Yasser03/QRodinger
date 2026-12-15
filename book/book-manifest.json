@@ -1,0 +1,71 @@
+{
+  "book_id": "F20FC70C",
+  "source": "alice-chapter-1.txt",
+  "bytes": 11777,
+  "compressed": 4998,
+  "chunks": [
+    {
+      "chunk": 1,
+      "file": "book-F20FC70C-1of5.png",
+      "version": 26,
+      "strength": 1.0,
+      "E1_E5": [
+        8.5673,
+        9.2748,
+        9.6918
+      ]
+    },
+    {
+      "chunk": 2,
+      "file": "book-F20FC70C-2of5.png",
+      "version": 26,
+      "strength": 1.0,
+      "E1_E5": [
+        8.3312,
+        8.9468,
+        9.2385,
+        9.4593,
+        9.6474
+      ]
+    },
+    {
+      "chunk": 3,
+      "file": "book-F20FC70C-3of5.png",
+      "version": 26,
+      "strength": 1.0,
+      "E1_E5": [
+        2.7697,
+        3.3986,
+        3.8564,
+        4.2459,
+        4.5953
+      ]
+    },
+    {
+      "chunk": 4,
+      "file": "book-F20FC70C-4of5.png",
+      "version": 26,
+      "strength": 1.0,
+      "E1_E5": [
+        8.7537,
+        9.3034,
+        9.6163,
+        9.8655
+      ]
+    },
+    {
+      "chunk": 5,
+      "file": "book-F20FC70C-5of5.png",
+      "version": 26,
+      "strength": 1.0,
+      "E1_E5": [
+        6.8184,
+        7.5841,
+        7.9856,
+        8.2982,
+        8.5678
+      ]
+    }
+  ],
+  "round_trip_ok": true
+}
