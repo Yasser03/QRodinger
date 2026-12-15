@@ -12,6 +12,13 @@ also proved the most robust of all states in stress tests (downscaling,
 rotation, blur, JPEG damage: 11/12 passed, level with a plain QR). Other
 states, including the ground state, are one flag away (`--state`).
 
+![The QRödinger ecosystem](qrodinger-ecosystem-final.png)
+
+*The QRödinger ecosystem: a vCard becomes a Cornell potential, PipeSchrod
+solves it, |ψ|² paints the QR modules, and OpenCV verifies the result
+against its eigenvalue fingerprint — the same pipeline behind the
+Eigenstate collection below.*
+
 ![Sample QRödinger business-card QR code](examples/sample_business_card_qr.png)
 
 *Sample: Yasser Mustafa's business card, painted by the 2nd excited state
