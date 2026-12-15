@@ -1,0 +1,7 @@
+piece,file,title,artist,year,family,params,mass,bound_states,E1,E2,E3,E4,E5,spread_E5_E1,runner_up,source_sha256_16
+1,classics-01-mona-lisa.png,Mona Lisa,Leonardo da Vinci,c. 1503-1506,WoodsSaxon,"{""V0"": 0.73, ""R"": 5.0, ""a"": 0.6}",1.901,14,3.2629,3.6639,3.8256,3.8918,3.9915,0.729,Coulomb (1.75 vs 2.07),efca2ae5588c72bb
+2,classics-02-starry-night.png,The Starry Night,Vincent van Gogh,1889,Morse,"{""De"": 1.5, ""a"": 0.5}",2.576,15,4.0102,4.5814,4.9564,5.1355,5.1924,1.182,Coulomb (2.37 vs 3.06),94ff997dc5e0c913
+3,classics-03-great-wave.png,The Great Wave off Kanagawa,Katsushika Hokusai,c. 1831,Morse,"{""De"": 1.5, ""a"": 0.5}",3.698,15,6.1985,6.7011,7.0683,7.2991,7.3969,1.198,Cornell (2.29 vs 3.27),1b4ee0caf012b047
+4,classics-04-pearl-earring.png,Girl with a Pearl Earring,Johannes Vermeer,c. 1665,WoodsSaxon,"{""V0"": 0.802, ""R"": 5.0, ""a"": 0.6}",1.66,14,2.7328,3.1826,3.3473,3.4248,3.5408,0.808,Cornell (1.63 vs 2.29),a1f83d055b138961
+5,classics-05-water-lilies.png,Water Lilies,Claude Monet,1919,Harmonic,"{""omega"": 0.251}",2.896,4,6.106,6.5241,6.9421,7.36,,,Morse (2.36 vs 2.40),741d53f048f57271
+6,classics-06-the-scream.png,The Scream,Edvard Munch,1893,Coulomb,"{""Z"": 2.0}",2.681,14,5.3698,5.3967,5.4421,5.5057,5.5877,0.218,Harmonic (2.19 vs 2.65),b1cbdb07ec749f37

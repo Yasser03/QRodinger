@@ -1,0 +1,145 @@
+[
+  {
+    "piece": 1,
+    "file": "classics-01-mona-lisa.png",
+    "title": "Mona Lisa",
+    "artist": "Leonardo da Vinci",
+    "year": "c. 1503-1506",
+    "family": "WoodsSaxon",
+    "params": {
+      "V0": 0.73,
+      "R": 5.0,
+      "a": 0.6
+    },
+    "mass": 1.901,
+    "bound_states": 14,
+    "E1_E5": [
+      3.2629,
+      3.6639,
+      3.8256,
+      3.8918,
+      3.9915
+    ],
+    "spread_E5_E1": 0.729,
+    "runner_up": "Coulomb (1.75 vs 2.07)",
+    "sha256_16": "efca2ae5588c72bb"
+  },
+  {
+    "piece": 2,
+    "file": "classics-02-starry-night.png",
+    "title": "The Starry Night",
+    "artist": "Vincent van Gogh",
+    "year": "1889",
+    "family": "Morse",
+    "params": {
+      "De": 1.5,
+      "a": 0.5
+    },
+    "mass": 2.576,
+    "bound_states": 15,
+    "E1_E5": [
+      4.0102,
+      4.5814,
+      4.9564,
+      5.1355,
+      5.1924
+    ],
+    "spread_E5_E1": 1.182,
+    "runner_up": "Coulomb (2.37 vs 3.06)",
+    "sha256_16": "94ff997dc5e0c913"
+  },
+  {
+    "piece": 3,
+    "file": "classics-03-great-wave.png",
+    "title": "The Great Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "year": "c. 1831",
+    "family": "Morse",
+    "params": {
+      "De": 1.5,
+      "a": 0.5
+    },
+    "mass": 3.698,
+    "bound_states": 15,
+    "E1_E5": [
+      6.1985,
+      6.7011,
+      7.0683,
+      7.2991,
+      7.3969
+    ],
+    "spread_E5_E1": 1.198,
+    "runner_up": "Cornell (2.29 vs 3.27)",
+    "sha256_16": "1b4ee0caf012b047"
+  },
+  {
+    "piece": 4,
+    "file": "classics-04-pearl-earring.png",
+    "title": "Girl with a Pearl Earring",
+    "artist": "Johannes Vermeer",
+    "year": "c. 1665",
+    "family": "WoodsSaxon",
+    "params": {
+      "V0": 0.802,
+      "R": 5.0,
+      "a": 0.6
+    },
+    "mass": 1.66,
+    "bound_states": 14,
+    "E1_E5": [
+      2.7328,
+      3.1826,
+      3.3473,
+      3.4248,
+      3.5408
+    ],
+    "spread_E5_E1": 0.808,
+    "runner_up": "Cornell (1.63 vs 2.29)",
+    "sha256_16": "a1f83d055b138961"
+  },
+  {
+    "piece": 5,
+    "file": "classics-05-water-lilies.png",
+    "title": "Water Lilies",
+    "artist": "Claude Monet",
+    "year": "1919",
+    "family": "Harmonic",
+    "params": {
+      "omega": 0.251
+    },
+    "mass": 2.896,
+    "bound_states": 4,
+    "E1_E5": [
+      6.106,
+      6.5241,
+      6.9421,
+      7.36
+    ],
+    "spread_E5_E1": null,
+    "runner_up": "Morse (2.36 vs 2.40)",
+    "sha256_16": "741d53f048f57271"
+  },
+  {
+    "piece": 6,
+    "file": "classics-06-the-scream.png",
+    "title": "The Scream",
+    "artist": "Edvard Munch",
+    "year": "1893",
+    "family": "Coulomb",
+    "params": {
+      "Z": 2.0
+    },
+    "mass": 2.681,
+    "bound_states": 14,
+    "E1_E5": [
+      5.3698,
+      5.3967,
+      5.4421,
+      5.5057,
+      5.5877
+    ],
+    "spread_E5_E1": 0.218,
+    "runner_up": "Harmonic (2.19 vs 2.65)",
+    "sha256_16": "b1cbdb07ec749f37"
+  }
+]
