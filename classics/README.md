@@ -18,6 +18,17 @@ fingerprint**: re-running `build_classics.py` on the same source
 reproduction reproduces the piece byte-for-byte (verified) and the same
 spectrum.
 
+**Portrait protection (v4):** pieces #01 and #04 are rendered with the
+v4 portrait-protected painter (`build_v4_protected.py`). Style B's radial
+field otherwise blooms at the image centre — on a person that means a
+rainbow target on the chest and shifted skin hues. In v4, a feathered
+skin/subject mask makes all channels share one ground-state multiplier
+inside the mask (brightness breathes, hue cannot shift) and the field is
+expanded so the rainbow halos the subject. Measured skin hue shift:
+Mona Lisa 22.3° → 2.3°, Girl with a Pearl Earring 35.2° → 4.7°. The
+physics — family, parameters, spectrum — is identical to v3; only the
+painter changed. The other four pieces use the v3 painter exactly.
+
 ![Classics, Solved — contact sheet](contact-sheet.png)
 
 | # | Work | Artist | Family | Bound states | E1–E5 (GeV) | Spread E5−E1 |
@@ -43,6 +54,8 @@ Full traits (scores, runner-up family, source SHA-256 prefixes) are in
 # place the six source reproductions in ./sources/ (public-domain works;
 # filenames and hashes are recorded in traits.json), then:
 uv run build_classics.py
+# pieces #01 and #04 are then repainted with the v4 portrait
+# protection in build_v4_protected.py (same spectra, protected skin).
 ```
 
 `build_classics.py` is self-contained: the family-selection rule, the
