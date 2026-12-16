@@ -8,27 +8,33 @@ the original's information, and no one can reverse the art back into
 the photo. The Vault is the honest way to have both:
 
 1. **The safe** — the photo's bytes are sealed with **AES-256-GCM**.
-2. **The key** — derived (PBKDF2, 200,000 iterations) from the
+2. **The key** — derived (PBKDF2-SHA256, 310,000 iterations) from the
    owner's **passphrase** plus the photo's **quantum fingerprint**:
-   the top of its harmonic-revival mode spectrum, computed by
-   [PipeSchrod-TD](../pipeschrod_td/). The same fingerprint is
+   the quantised probability-current field of its
+   [PipeSchrod-TD](../pipeschrod_td/) scattering — the same field
+   that drew the artwork, computed identically by the App in the
+   browser and by the reference `vault.py`. The same fingerprint is
    printed on the certificate and recorded in the
    [Registry](../registry/), so artwork ↔ fingerprint ↔ container
    form one verifiable chain.
 3. **The face** — the scattering artwork is the lock's public face.
    It reveals nothing about the photo.
 
-Decryption restores the photo **byte-for-byte**, proven by SHA-256
-against the value sealed at creation. A wrong passphrase or a single
+Decryption restores the photo **byte-for-byte** (SHA-256 of the
+restored file matches the original's). A wrong passphrase or a single
 flipped ciphertext byte is rejected (GCM authentication).
 
-## Format — QRVAULT1 (open)
+## Format — QRV1 (open)
 
 A `.qrvault` file is JSON: a public header (`fingerprint`, `salt`,
-`nonce`, `kdf_iterations`, `original_sha256`, `filename`) plus the
-base64 ciphertext. The fingerprint is a photo-bound salt, **not** a
+`iv`, `iterations`, `mime`, `name`) plus the base64 ciphertext
+(ciphertext ‖ 16-byte GCM tag, fingerprint bound as additional
+authenticated data). The fingerprint is a photo-bound salt, **not** a
 secret; the passphrase is the secret. The format is documented here
-so a vault never depends on QRodinger's existence.
+so a vault never depends on QRodinger's existence — and it is one
+format everywhere: a container sealed in the App opens with
+`vault.py` and vice versa (cross-verified 16 Dec 2026, byte-identical
+restore in both directions).
 
 ## Honest limits
 

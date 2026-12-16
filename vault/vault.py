@@ -1,59 +1,88 @@
 #!/usr/bin/env python3
 """QRodinger Vault: encrypt a photo with AES-256-GCM, where the key is
 derived from your passphrase AND the photo's own quantum fingerprint
-(its harmonic-revival mode spectrum, computed by PipeSchrod-TD).
+(the quantised probability-current field of its PipeSchrod-TD
+scattering, exactly as the QRodinger App computes it in the browser).
 The scattering artwork is the lock's public face; this container is
 the safe. Decryption restores the photo byte-for-byte (SHA-256 proof).
 
-Container (.qrvault, JSON): public header {fingerprint, salt, nonce,
-kdf iterations, original sha256, filename} + base64 ciphertext.
-The fingerprint is a photo-bound salt, not a secret; the passphrase
-is the secret. Losing the passphrase = losing the photo."""
-import sys, os, json, base64, hashlib
+Container (.qrvault, JSON, format QRV1 — the same format the App
+seals and opens, so containers are interchangeable): public header
+{fingerprint, salt, iv, kdf iterations, mime, name} + base64
+ciphertext (ciphertext || 16-byte GCM tag). The fingerprint is a
+photo-bound salt, not a secret; the passphrase is the secret.
+Losing the passphrase = losing the photo."""
+import sys, os, json, base64, hashlib, mimetypes
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import numpy as np
 from PIL import Image
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
-from pipeschrod_td.revival import HarmonicRevival
+from pipeschrod_td.scattering import scattering_field
 
-ITER = 200_000
+ITER = 310_000
 
-def quantum_fingerprint(path):
-    img = Image.open(path).convert("RGB").resize((128, 128), Image.LANCZOS)
-    lum = np.asarray(img).astype(float).mean(axis=2) / 255.0
-    hr = HarmonicRevival(lum, modes=56)
-    top = np.sort(np.abs(hr.C).ravel() ** 2)[::-1][:128]
-    spec = ",".join(f"{v:.6f}" for v in top)
-    return hashlib.sha256(spec.encode()).hexdigest(), spec
+def quantum_fingerprint(path, N=160):
+    """Scattering fingerprint: two wavepackets over the photo terrain,
+    probability-current field quantised to 1e-4 and hashed. Same photo
+    + same solver parameters -> same fingerprint (verified: Yasser's
+    portrait -> 1e54a279…ad1ed30c8 on repeated runs)."""
+    img = Image.open(path).convert("RGB").resize((N, N), Image.LANCZOS)
+    a = np.asarray(img).astype(float) / 255.0
+    ux, uy, mag, W = scattering_field(a, N)
+    h = hashlib.sha256()
+    h.update(b"QRodinger-Vault-fingerprint-v1\0")
+    for name, F in (("ux", ux), ("uy", uy), ("mag", mag), ("W", W)):
+        q = np.round(F * 10000).astype("<i4")
+        h.update(name.encode()); h.update(q.tobytes())
+    return h.hexdigest()
 
-def derive(passphrase, fingerprint_hex, salt):
+def derive(passphrase, fingerprint_hex, salt, iterations=ITER):
     kdf = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32,
-                     salt=bytes.fromhex(fingerprint_hex) + salt, iterations=ITER)
-    return kdf.derive(passphrase.encode())
+                     salt=salt, iterations=iterations)
+    return kdf.derive(f"{passphrase}\0{fingerprint_hex}".encode())
 
 def encrypt(photo, passphrase, out):
     data = open(photo, "rb").read()
     sha = hashlib.sha256(data).hexdigest()
-    fp, _ = quantum_fingerprint(photo)
-    salt = os.urandom(16); nonce = os.urandom(12)
+    fp = quantum_fingerprint(photo)
+    salt = os.urandom(16); iv = os.urandom(12)
     key = derive(passphrase, fp, salt)
-    ct = AESGCM(key).encrypt(nonce, data, None)
-    box = {"format": "QRVAULT1", "fingerprint": fp, "salt": salt.hex(),
-           "nonce": nonce.hex(), "kdf_iterations": ITER,
-           "original_sha256": sha, "filename": os.path.basename(photo),
+    ct = AESGCM(key).encrypt(iv, data, f"QRV1:{fp}".encode())
+    box = {"magic": "QRV1", "version": 1, "cipher": "AES-256-GCM",
+           "kdf": "PBKDF2-SHA256", "iterations": ITER,
+           "fingerprint": fp,
+           "salt": base64.b64encode(salt).decode(),
+           "iv": base64.b64encode(iv).decode(),
+           "mime": mimetypes.guess_type(photo)[0] or "application/octet-stream",
+           "name": os.path.basename(photo),
            "ciphertext": base64.b64encode(ct).decode()}
     json.dump(box, open(out, "w"), indent=2)
     return fp, sha, len(ct)
 
 def decrypt(box_path, passphrase, out):
     box = json.load(open(box_path))
-    key = derive(passphrase, box["fingerprint"], bytes.fromhex(box["salt"]))
-    data = AESGCM(key).decrypt(bytes.fromhex(box["nonce"]),
-                                base64.b64decode(box["ciphertext"]), None)
-    open(out, "wb").write(data)
-    return hashlib.sha256(data).hexdigest(), box["original_sha256"]
+    if box.get("magic") == "QRV1":
+        key = derive(passphrase, box["fingerprint"],
+                     base64.b64decode(box["salt"]),
+                     box.get("iterations", ITER))
+        data = AESGCM(key).decrypt(base64.b64decode(box["iv"]),
+                                    base64.b64decode(box["ciphertext"]),
+                                    f"QRV1:{box['fingerprint']}".encode())
+        open(out, "wb").write(data)
+        return hashlib.sha256(data).hexdigest(), None
+    if box.get("format") == "QRVAULT1":  # pre-unification reference format
+        kdf = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32,
+                         salt=bytes.fromhex(box["fingerprint"])
+                              + bytes.fromhex(box["salt"]),
+                         iterations=box["kdf_iterations"])
+        key = kdf.derive(passphrase.encode())
+        data = AESGCM(key).decrypt(bytes.fromhex(box["nonce"]),
+                                    base64.b64decode(box["ciphertext"]), None)
+        open(out, "wb").write(data)
+        return hashlib.sha256(data).hexdigest(), box["original_sha256"]
+    raise ValueError("not a QRodinger Vault container")
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
@@ -63,5 +92,6 @@ if __name__ == "__main__":
     elif cmd == "decrypt":
         got, want = decrypt(sys.argv[2], sys.argv[3], sys.argv[4])
         print(f"decrypted sha256: {got}")
-        print(f"expected  sha256: {want}")
-        print("MATCH — photo restored byte-for-byte" if got == want else "MISMATCH!")
+        if want:
+            print(f"expected  sha256: {want}")
+            print("MATCH — photo restored byte-for-byte" if got == want else "MISMATCH!")
