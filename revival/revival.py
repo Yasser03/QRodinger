@@ -15,7 +15,7 @@ A = np.asarray(img).astype(float) / 255.0
 LUM = A.mean(axis=2)
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from pipeschrod_td.revival import HarmonicRevival, overlap as ov
+from pipeschrod_3d.revival import HarmonicRevival, overlap as ov
 HR = HarmonicRevival(LUM, modes=M)
 C, Phi = HR.C, HR.Phi
 captured = float((np.abs(C) ** 2).sum())
