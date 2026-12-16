@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-15",
-  "count": 29,
+  "count": 35,
   "records": [
     {
       "id": "CL-01",
@@ -453,6 +453,72 @@
       "energies": [],
       "source": "github.com/Yasser03/QRodinger/tree/main/scattering",
       "fingerprint": "44BECE1FBBF6"
+    },
+    {
+      "id": "RV-01",
+      "collection": "Revival States",
+      "title": "Portrait revival state - the encoded photo",
+      "detail": "Harmonic eigenbasis (56x56 modes), phase t/T=0.00",
+      "family": "Revival",
+      "bound": null,
+      "energies": [],
+      "source": "github.com/Yasser03/QRodinger/tree/main/revival",
+      "fingerprint": "FB63E718DFE4"
+    },
+    {
+      "id": "RV-02",
+      "collection": "Revival States",
+      "title": "Portrait revival state - dispersing",
+      "detail": "Harmonic eigenbasis (56x56 modes), phase t/T=0.17",
+      "family": "Revival",
+      "bound": null,
+      "energies": [],
+      "source": "github.com/Yasser03/QRodinger/tree/main/revival",
+      "fingerprint": "A2D818688AF5"
+    },
+    {
+      "id": "RV-03",
+      "collection": "Revival States",
+      "title": "Portrait revival state - maximum focus",
+      "detail": "Harmonic eigenbasis (56x56 modes), phase t/T=0.25",
+      "family": "Revival",
+      "bound": null,
+      "energies": [],
+      "source": "github.com/Yasser03/QRodinger/tree/main/revival",
+      "fingerprint": "8790D22678D9"
+    },
+    {
+      "id": "RV-04",
+      "collection": "Revival States",
+      "title": "Portrait revival state - fringe field",
+      "detail": "Harmonic eigenbasis (56x56 modes), phase t/T=0.38",
+      "family": "Revival",
+      "bound": null,
+      "energies": [],
+      "source": "github.com/Yasser03/QRodinger/tree/main/revival",
+      "fingerprint": "8937EC6348E5"
+    },
+    {
+      "id": "RV-05",
+      "collection": "Revival States",
+      "title": "Portrait revival state - inverted return",
+      "detail": "Harmonic eigenbasis (56x56 modes), phase t/T=0.50",
+      "family": "Revival",
+      "bound": null,
+      "energies": [],
+      "source": "github.com/Yasser03/QRodinger/tree/main/revival",
+      "fingerprint": "DA2CE8A78407"
+    },
+    {
+      "id": "RV-06",
+      "collection": "Revival States",
+      "title": "Portrait revival state - refocusing",
+      "detail": "Harmonic eigenbasis (56x56 modes), phase t/T=0.75",
+      "family": "Revival",
+      "bound": null,
+      "energies": [],
+      "source": "github.com/Yasser03/QRodinger/tree/main/revival",
+      "fingerprint": "006B1DB20001"
     }
   ]
 }
