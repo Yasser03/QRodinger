@@ -1,0 +1,52 @@
+{
+  "collection": "Classics, Scattered",
+  "engine": "QRodinger Scattering Art v2",
+  "params": {
+    "grid": 160,
+    "Vmax": 0.42,
+    "packets": "horizontal (k=0.55) + vertical (k=0.55)",
+    "steps": 760,
+    "dt": 0.055,
+    "threads": 2400,
+    "seed": 5,
+    "canvas_px": 1500
+  },
+  "pieces": [
+    {
+      "piece": 1,
+      "title": "Mona Lisa",
+      "file": "scatter-01-mona-lisa-scatter-art.png",
+      "source_sha256_16": "efca2ae5588c72bb"
+    },
+    {
+      "piece": 2,
+      "title": "The Starry Night",
+      "file": "scatter-02-starry-night-scatter-art.png",
+      "source_sha256_16": "94ff997dc5e0c913"
+    },
+    {
+      "piece": 3,
+      "title": "The Great Wave off Kanagawa",
+      "file": "scatter-03-great-wave-scatter-art.png",
+      "source_sha256_16": "1b4ee0caf012b047"
+    },
+    {
+      "piece": 4,
+      "title": "Girl with a Pearl Earring",
+      "file": "scatter-04-pearl-earring-scatter-art.png",
+      "source_sha256_16": "a1f83d055b138961"
+    },
+    {
+      "piece": 5,
+      "title": "Water Lilies",
+      "file": "scatter-05-water-lilies-scatter-art.png",
+      "source_sha256_16": "741d53f048f57271"
+    },
+    {
+      "piece": 6,
+      "title": "The Scream",
+      "file": "scatter-06-the-scream-scatter-art.png",
+      "source_sha256_16": "b1cbdb07ec749f37"
+    }
+  ]
+}
