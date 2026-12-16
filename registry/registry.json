@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-15",
-  "count": 23,
+  "count": 29,
   "records": [
     {
       "id": "CL-01",
@@ -387,6 +387,72 @@
       ],
       "source": "github.com/Yasser03/QRodinger/tree/main/book",
       "fingerprint": "4E2D9FD6F841"
+    },
+    {
+      "id": "SC-01",
+      "collection": "Classics, Scattered",
+      "title": "Scattered from Mona Lisa",
+      "detail": "Scattering Art v2 - two wavepackets, full coverage, source unrecognisable",
+      "family": "Scattering",
+      "bound": null,
+      "energies": [],
+      "source": "github.com/Yasser03/QRodinger/tree/main/scattering",
+      "fingerprint": "4A3007A20C69"
+    },
+    {
+      "id": "SC-02",
+      "collection": "Classics, Scattered",
+      "title": "Scattered from The Starry Night",
+      "detail": "Scattering Art v2 - two wavepackets, full coverage, source unrecognisable",
+      "family": "Scattering",
+      "bound": null,
+      "energies": [],
+      "source": "github.com/Yasser03/QRodinger/tree/main/scattering",
+      "fingerprint": "895E9252632E"
+    },
+    {
+      "id": "SC-03",
+      "collection": "Classics, Scattered",
+      "title": "Scattered from The Great Wave off Kanagawa",
+      "detail": "Scattering Art v2 - two wavepackets, full coverage, source unrecognisable",
+      "family": "Scattering",
+      "bound": null,
+      "energies": [],
+      "source": "github.com/Yasser03/QRodinger/tree/main/scattering",
+      "fingerprint": "A21DB3D8BADA"
+    },
+    {
+      "id": "SC-04",
+      "collection": "Classics, Scattered",
+      "title": "Scattered from Girl with a Pearl Earring",
+      "detail": "Scattering Art v2 - two wavepackets, full coverage, source unrecognisable",
+      "family": "Scattering",
+      "bound": null,
+      "energies": [],
+      "source": "github.com/Yasser03/QRodinger/tree/main/scattering",
+      "fingerprint": "659657A913BD"
+    },
+    {
+      "id": "SC-05",
+      "collection": "Classics, Scattered",
+      "title": "Scattered from Water Lilies",
+      "detail": "Scattering Art v2 - two wavepackets, full coverage, source unrecognisable",
+      "family": "Scattering",
+      "bound": null,
+      "energies": [],
+      "source": "github.com/Yasser03/QRodinger/tree/main/scattering",
+      "fingerprint": "540165CC0716"
+    },
+    {
+      "id": "SC-06",
+      "collection": "Classics, Scattered",
+      "title": "Scattered from The Scream",
+      "detail": "Scattering Art v2 - two wavepackets, full coverage, source unrecognisable",
+      "family": "Scattering",
+      "bound": null,
+      "energies": [],
+      "source": "github.com/Yasser03/QRodinger/tree/main/scattering",
+      "fingerprint": "44BECE1FBBF6"
     }
   ]
 }
