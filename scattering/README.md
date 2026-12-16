@@ -66,6 +66,10 @@ V4 cross/gold, V5 vertical/neon, V6 horizontal/silver.
 
 ![Portrait variants](variants-sheet.png)
 
+The 15-second Reveal video for the portrait — photo, wavepackets
+crossing, threads drawing the artwork — is in
+[`reveal.mp4`](reveal.mp4).
+
 ## Reproduce
 
 ```bash
