@@ -14,7 +14,7 @@ img = Image.open(SRC).convert("RGB").resize((N, N), Image.LANCZOS)
 A = np.asarray(img).astype(float) / 255.0
 import sys
 sys.path.insert(0, "/home/hatch/workspace/qrodinger")
-from pipeschrod_3d.revival import HarmonicRevival
+from pipeschrod_td.revival import HarmonicRevival
 HR = HarmonicRevival(A.mean(axis=2), modes=56)
 
 def render(dens):

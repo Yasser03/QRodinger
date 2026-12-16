@@ -11,7 +11,7 @@ import os
 
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pipeschrod_3d.scattering import scattering_field
+from pipeschrod_td.scattering import scattering_field
 
 
 def scatter_art(src, N=160):
