@@ -13,26 +13,20 @@ S, N, FPS, M = 900, 128, 24, 56
 img = Image.open(SRC).convert("RGB").resize((N, N), Image.LANCZOS)
 A = np.asarray(img).astype(float) / 255.0
 LUM = A.mean(axis=2)
-psi0 = np.sqrt(np.clip(LUM, 0, None)); psi0 /= np.sqrt((psi0 ** 2).sum())
-u = np.linspace(-3.4, 3.4, N)
-Phi = np.zeros((N, M))
-Phi[:, 0] = np.pi ** -0.25 * np.exp(-u ** 2 / 2)
-if M > 1: Phi[:, 1] = np.sqrt(2) * u * Phi[:, 0]
-for n in range(1, M - 1):
-    Phi[:, n + 1] = np.sqrt(2.0 / (n + 1)) * u * Phi[:, n] - np.sqrt(n / (n + 1.0)) * Phi[:, n - 1]
-Phi /= np.sqrt((Phi ** 2).sum(axis=0, keepdims=True))  # discrete orthonormal
-C = Phi.T @ psi0 @ Phi
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from pipeschrod_td.revival import HarmonicRevival, overlap as ov
+HR = HarmonicRevival(LUM, modes=M)
+C, Phi = HR.C, HR.Phi
 captured = float((np.abs(C) ** 2).sum())
 print(f"modes {M}x{M}={M*M}, norm captured: {captured:.3f}")
-n_idx = np.arange(M)
-E = (n_idx[:, None] + n_idx[None, :]).astype(float)
+E = HR.E
 frames_t = np.linspace(0, 2 * np.pi, 230)
-states = [np.abs(Phi @ (C * np.exp(-1j * E * t)) @ Phi.T) ** 2 for t in frames_t]
-psi_trunc = Phi @ C @ Phi.T
-mid_state = Phi @ (C * np.exp(-1j * E * np.pi)) @ Phi.T
-def ov(a, b): return float(abs(np.vdot(a, b)) ** 2 / ((np.abs(a) ** 2).sum() * (np.abs(b) ** 2).sum()))
+states = [HR.density(t / (2 * np.pi)) for t in frames_t]
+psi_trunc = HR.state(0.0)
+mid_state = HR.state(0.5)
 print(f"t=pi vs reflected initial: {ov(mid_state, psi_trunc[::-1, ::-1]):.3f}")
-print(f"t=2pi vs initial: {ov(Phi @ (C * np.exp(-1j * E * 2 * np.pi)) @ Phi.T, psi_trunc):.3f}")
+print(f"t=2pi vs initial: {ov(HR.state(1.0), psi_trunc):.3f}")
 frames = []
 def frame_from(dens, text=None):
     ratio = np.sqrt(dens / (dens.max() + 1e-12))

@@ -12,16 +12,10 @@ os.makedirs(OUT, exist_ok=True)
 N, M, S = 128, 56, 1500
 img = Image.open(SRC).convert("RGB").resize((N, N), Image.LANCZOS)
 A = np.asarray(img).astype(float) / 255.0
-psi0 = np.sqrt(np.clip(A.mean(axis=2), 0, None)); psi0 /= np.sqrt((psi0 ** 2).sum())
-u = np.linspace(-3.4, 3.4, N)
-Phi = np.zeros((N, M))
-Phi[:, 0] = np.pi ** -0.25 * np.exp(-u ** 2 / 2)
-Phi[:, 1] = np.sqrt(2) * u * Phi[:, 0]
-for n in range(1, M - 1):
-    Phi[:, n + 1] = np.sqrt(2.0 / (n + 1)) * u * Phi[:, n] - np.sqrt(n / (n + 1.0)) * Phi[:, n - 1]
-Phi /= np.sqrt((Phi ** 2).sum(axis=0, keepdims=True))
-C = Phi.T @ psi0 @ Phi
-n_idx = np.arange(M); E = (n_idx[:, None] + n_idx[None, :]).astype(float)
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from pipeschrod_td.revival import HarmonicRevival
+HR = HarmonicRevival(A.mean(axis=2), modes=56)
 
 def render(dens):
     q = np.sqrt(dens / (dens.max() + 1e-12))
@@ -34,7 +28,7 @@ PHASES = [(0.00, "t=0 - the encoded photo"), (0.17, "t=T/6 - dispersing"),
           (0.50, "t=T/2 - inverted return"), (0.75, "t=3T/4 - refocusing")]
 files = []
 for i, (frac, label) in enumerate(PHASES, 1):
-    dens = np.abs(Phi @ (C * np.exp(-1j * E * 2 * np.pi * frac)) @ Phi.T) ** 2
+    dens = HR.density(frac)
     f = f"{OUT}/RV-{i:02d}-phase-{frac:.2f}.png"
     render(dens).save(f); files.append((f, f"RV-{i:02d}  {label}"))
     print("done", f)
