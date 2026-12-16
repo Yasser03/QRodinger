@@ -27,6 +27,38 @@ Cornell system, GeV): E1 = 3.7944, E2 = 4.5636, E3 = 5.0491, E4 = 5.4462,
 E5 = 5.7963. Verified: OpenCV decodes this image back to the exact vCard,
 at 100% modulation depth.*
 
+## The art: Scattering & Revival
+
+QRodinger has grown a second life as **generative art**, after an
+honest verdict on its earlier photo styles: *a mask and a |psi|^2 tint
+is a filter, not art - the physics must generate the pixels.* Two
+engines survived measurement:
+
+- **[Scattering Art](scattering/)** - two wavepackets cross the photo
+  as a potential terrain; the time-integrated probability current
+  draws ~2,400 colour threads across the whole frame. The source sets
+  the terrain and the palette, then disappears: no viewer can
+  recognise it. Six variants per photo (beam direction x palette);
+  the buyer chooses. Includes the *Classics, Scattered* set (SC-01..06)
+  and a 15-second Reveal video.
+- **[Revival States](revival/)** - the photo encoded as a wavefunction
+  in an exact harmonic-oscillator eigenbasis (3,136 modes). It
+  dissolves into interference, returns point-reflected at half period
+  and revives at the full period (measured overlaps 1.000). Six
+  phase-labelled stills per photo (RV-01..06) plus a 15-second
+  Revival video.
+
+Every piece is certified in the **[Registry](registry/)** (35
+records). The stills are the product; the videos are the teasers.
+
+**The service** ([service/](service/)): send a photo, receive six
+scattering variants and six revival states to choose from - GBP 49
+digital / GBP 99 framed, **free during the launch trial**, pay after
+preview when paid service starts. Your photo is deleted after
+scattering; only the artwork and its registry fingerprint remain. A
+browser studio app runs the same engines entirely on the visitor's
+device, so a photo never leaves their phone or laptop.
+
 ## How it works
 
 1. **The payload stays standard.** Card fields become a vCard 3.0 string,
