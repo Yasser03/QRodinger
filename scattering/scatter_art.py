@@ -9,35 +9,17 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 
-def propagate(N, V, x0, y0, kx, ky, steps=760, dt=0.055, sigma=13.0):
-    x = np.arange(N); X, Y = np.meshgrid(x, x)
-    psi = np.exp(-((X-x0)**2 + (Y-y0)**2) / (2*sigma**2)) * np.exp(1j*(kx*X + ky*Y))
-    psi = psi.astype(complex); psi /= np.sqrt((np.abs(psi)**2).sum())
-    kk = 2*np.pi*np.fft.fftfreq(N, d=1.0); KX, KY = np.meshgrid(kk, kk)
-    expT = np.exp(-0.5j*(KX**2 + KY**2)*dt)
-    edge = np.minimum(np.minimum(X, N-1-X), np.minimum(Y, N-1-Y)) / 14.0
-    absorb = np.clip(edge, 0, 1) ** 0.35
-    Jx = np.zeros((N, N)); Jy = np.zeros((N, N)); W = np.zeros((N, N))
-    for s in range(steps):
-        psi *= np.exp(-0.5j*V*dt)
-        psi = np.fft.ifft2(expT * np.fft.fft2(psi))
-        psi *= np.exp(-0.5j*V*dt) * absorb
-        if s % 3 == 0:
-            gy, gx = np.gradient(psi)
-            Jx += np.imag(np.conj(psi)*gx); Jy += np.imag(np.conj(psi)*gy)
-            W += np.abs(psi)**2
-    return Jx, Jy, W
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from pipeschrod_td.scattering import scattering_field
+
 
 def scatter_art(src, N=160):
     img = Image.open(src).convert("RGB").resize((N, N), Image.LANCZOS)
     a = np.asarray(img).astype(float) / 255.0
-    lum = a.mean(axis=2)
-    V = 0.42 * lum
-    Jx1, Jy1, W1 = propagate(N, V, 18, N*0.45, 0.55, 0.0)
-    Jx2, Jy2, W2 = propagate(N, V, N*0.55, 18, 0.0, 0.55)
-    Jx, Jy, W = Jx1+Jx2, Jy1+Jy2, W1+W2
-    mag = np.hypot(Jx, Jy); nrm = mag + 1e-12
-    return a, Jx/nrm, Jy/nrm, mag/(mag.max()+1e-12), W/(W.max()+1e-12)
+    ux, uy, mag, W = scattering_field(a, N)
+    return a, ux, uy, mag, W
+
 
 def bilinear(F, x, y):
     N = F.shape[0]
