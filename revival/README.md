@@ -36,6 +36,17 @@ the story, and an optional add-on to a commission.
 
 ![Revival States — contact sheet](contact-sheet.png)
 
+## Phase portraits (companion render)
+
+Each still also ships with a **phase portrait**
+(`stills/RV-0X-phase-portrait.png`): the *same* wavefunction ψ from
+the same eigenbasis expansion, rendered with the domain-colouring
+display rule in `pipeschrod_td.phase` — arg(ψ) → hue, |ψ| →
+logarithmic brightness contours. The density stills discard the
+phase; the portraits expose it: phase domains, and the nodal lines
+(ψ = 0) between them. It is a portrait of our state, not a new
+method — the mathematics is unchanged.
+
 ## Reproduce
 
 ```bash
