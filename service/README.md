@@ -12,7 +12,10 @@ of *that photo*, in two families:
   wavepacket crossing your photo's terrain.
 - **Revival States** — six stills from your photo's quantum revival:
   encoded, dispersed into interference, returned inverted at half
-  period, revived at the full period.
+  period, revived at the full period. Each still comes with a
+  **phase portrait** companion — the same wavefunction rendered by
+  phase (colour) and modulus (brightness contours), revealing the
+  nodal lines the density stills hide.
 
 **You choose** which pieces you love. Two 15-second videos — the
 Reveal and the Revival — show the whole journey.
@@ -25,6 +28,8 @@ Reveal and the Revival — show the whole journey.
 | Framed print | **[price removed]** |
 | Full experience bundle | **[price removed]** |
 | Video add-on | **[price removed]** |
+| QRodinger Vault add-on | **[price removed]** (included in the bundle) |
+| Vault Heirloom Edition | **[price removed]** |
 
 **Launch trial: the service is currently FREE to try** ([price removed] no card)
 while the official prices above stay listed. When paid service
