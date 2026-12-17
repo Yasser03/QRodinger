@@ -46,7 +46,12 @@ engines survived measurement:
   dissolves into interference, returns point-reflected at half period
   and revives at the full period (measured overlaps 1.000). Six
   phase-labelled stills per photo (RV-01..06) plus a 15-second
-  Revival video.
+  Revival video. Each still also has a **phase portrait**
+  (`pipeschrod_td.phase`): the same wavefunction under a
+  domain-colouring display rule — arg(ψ) as hue, |ψ| as logarithmic
+  brightness contours — exposing the phase domains and nodal lines
+  the density stills discard. A display rule only; the mathematics
+  is unchanged.
 
 Every piece is certified in the **[Registry](registry/)** (35
 records). The stills are the product; the videos are the teasers.
