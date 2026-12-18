@@ -54,9 +54,34 @@ def scattering_field(rgb, N=160):
     rgb = np.asarray(Image.fromarray(
         (np.clip(rgb, 0, 1) * 255).astype(np.uint8)).convert("RGB")
         .resize((N, N), Image.LANCZOS), dtype=float) / 255.0
+    return multi_packet_field(rgb, N, CROSS_PACKETS)
+
+
+# Packet geometries at the defined resolution, as (x0, y0, kx, ky).
+# The cross pair is the original engine's configuration, unchanged.
+H_PACKET = (18, None, 0.55, 0.0)        # y0 = 0.45 * N
+V_PACKET = (None, 18, 0.0, 0.55)        # x0 = 0.55 * N
+D_PACKET = (18, 18, 0.39, 0.39)         # |k| = 0.55, diagonal
+CROSS_PACKETS = (H_PACKET, V_PACKET)
+
+
+def multi_packet_field(rgb, N, packets):
+    """Probability-current field for an arbitrary set of packets over
+    the photo terrain. ``packets`` are (x0, y0, kx, ky) tuples; a None
+    coordinate means 0.45*N (for y0) or 0.55*N (for x0), matching the
+    original engine's placement. Same normalisation as
+    scattering_field, which is exactly multi_packet_field(CROSS)."""
     V = luminance_potential(rgb)
-    Jx1, Jy1, W1 = propagate_wavepacket(N, V, 18, N*0.45, 0.55, 0.0)
-    Jx2, Jy2, W2 = propagate_wavepacket(N, V, N*0.55, 18, 0.0, 0.55)
-    Jx, Jy, W = Jx1+Jx2, Jy1+Jy2, W1+W2
+    Jx = Jy = W = None
+    for (x0, y0, kx, ky) in packets:
+        jx, jy, w = propagate_wavepacket(
+            N, V,
+            0.55 * N if x0 is None else x0,
+            0.45 * N if y0 is None else y0,
+            kx, ky)
+        if Jx is None:
+            Jx, Jy, W = jx, jy, w
+        else:
+            Jx, Jy, W = Jx + jx, Jy + jy, W + w
     mag = np.hypot(Jx, Jy); nrm = mag + 1e-12
     return Jx/nrm, Jy/nrm, mag/(mag.max()+1e-12), W/(W.max()+1e-12)

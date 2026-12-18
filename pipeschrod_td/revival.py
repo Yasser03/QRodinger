@@ -103,7 +103,10 @@ class HarmonicRevival:
 
     def density(self, phase, out_size=None):
         d = np.abs(self.state(phase)) ** 2
-        return _resize(d, self.photo_size if out_size is None else out_size)
+        # Lanczos resampling of a non-negative field can ring slightly
+        # below zero; a density is non-negative by definition.
+        return np.clip(_resize(d, self.photo_size if out_size is None
+                               else out_size), 0, None)
 
     def fidelity(self, phase):
         """Overlap of the evolved state with the initial photo state."""

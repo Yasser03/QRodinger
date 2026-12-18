@@ -23,6 +23,18 @@ import numpy as np
 from matplotlib.colors import hsv_to_rgb
 
 
+def thermal_density(density):
+    """Render a |psi|**2 density with the Revival States thermal
+    palette (the one the registered RV stills use). Display only."""
+    density = np.asarray(density, dtype=float)
+    q = np.sqrt(density / (density.max() + 1e-12))
+    rgb = np.stack([np.clip(1.9 * q - 0.22, 0, 1),
+                    np.clip(1.55 * q - 0.52, 0, 1),
+                    np.clip(1.25 * q - 0.82, 0, 1) + 0.35 * q ** 2],
+                   axis=-1)
+    return (np.clip(rgb, 0, 1) * 255).astype(np.uint8)
+
+
 def domain_color(psi, detail=10.0):
     """Render a complex wavefunction as an RGB uint8 image.
 
