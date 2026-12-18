@@ -1,6 +1,9 @@
+import tempfile
 import unittest
+from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 import qrodinger
 
@@ -124,6 +127,39 @@ class RenderingTests(unittest.TestCase):
                 self.assertEqual(version, expected_version)
                 image = qrodinger.render_qr(matrix, r_grid, density, 0.4, cell=12)
                 self.assertEqual(qrodinger.decode_png(image), payload)
+
+
+class PhotoProfileTests(unittest.TestCase):
+    def test_profile_handles_heights_not_divisible_by_band_count(self):
+        rows = np.broadcast_to((np.arange(19, dtype=np.uint8) * 10)[:, None], (19, 13))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "photo.png"
+            Image.fromarray(rows).save(path)
+
+            actual = qrodinger.photo_brightness_profile(path, bands=4)
+
+        raw_profile = np.array_split(rows.astype(float) / 255.0, 4, axis=0)
+        expected = np.array([band.mean() for band in raw_profile])
+        expected = np.convolve(
+            np.pad(expected, 1, mode="edge"),
+            np.array([0.25, 0.5, 0.25]),
+            mode="valid",
+        )
+        np.testing.assert_allclose(actual, expected)
+
+    def test_profile_uses_single_band_for_short_images(self):
+        rows = np.full((3, 7), 128, dtype=np.uint8)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "photo.png"
+            Image.fromarray(rows).save(path)
+
+            actual = qrodinger.photo_brightness_profile(path, bands=16)
+
+        np.testing.assert_allclose(actual, [128 / 255])
+
+    def test_profile_rejects_nonpositive_band_count(self):
+        with self.assertRaises(ValueError):
+            qrodinger.photo_brightness_profile("unused.png", bands=0)
 
 
 if __name__ == "__main__":

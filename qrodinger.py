@@ -197,13 +197,15 @@ def photo_brightness_profile(photo_path, bands=16):
     photo is used only for the halftone overlay, but the profile is computed
     and reported so the extension has a concrete starting point.
     """
+    if bands < 1:
+        raise ValueError("bands must be a positive integer")
+
     img = Image.open(photo_path).convert("L")
     arr = np.asarray(img, dtype=float) / 255.0
-    profile = (
-        arr.reshape(bands, -1).mean(axis=1)
-        if arr.shape[0] >= bands
-        else np.array([arr.mean()])
-    )
+    if arr.shape[0] < bands:
+        profile = np.array([arr.mean()])
+    else:
+        profile = np.array([band.mean() for band in np.array_split(arr, bands, axis=0)])
     # light smoothing (3-point moving average)
     kernel = np.array([0.25, 0.5, 0.25])
     padded = np.pad(profile, 1, mode="edge")
