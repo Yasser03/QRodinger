@@ -319,7 +319,8 @@ def build_matrix(vcard: str, error_correction=None):
     import qrcode
     from qrcode.constants import ERROR_CORRECT_H
 
-    qr = qrcode.QRCode(error_correction=error_correction or ERROR_CORRECT_H, border=0)
+    level = ERROR_CORRECT_H if error_correction is None else error_correction
+    qr = qrcode.QRCode(error_correction=level, border=0)
     qr.add_data(vcard)
     qr.make(fit=True)
     return qr.get_matrix(), qr.version
