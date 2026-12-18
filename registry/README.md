@@ -2,8 +2,8 @@
 
 **The certificate book of genuine QRodinger pieces.**
 
-QRodinger's code is open, so anyone can *make* a QRodinger-style
-image. The registry is what makes a piece *genuine*: every piece
+QRodinger's code can be inspected, and anyone can re-run it to check
+a fingerprint (as `LICENSE` permits). The registry is what makes a piece *genuine*: every piece
 Memo produces for QRodinger is entered here with its eigenvalue
 fingerprint, and only pieces in this registry are certified.
 

@@ -222,8 +222,8 @@ potential, [PipeSchrod](https://pypi.org/project/pipeschrod/) solves the
 Schrödinger equation for that system, and |ψ|² of one of its bound states
 paints the code. No two payloads give the same spectrum, so no two pieces
 can ever look alike — and the bound-state energies printed with each piece
-are its **eigenvalue fingerprint**: anyone can re-run this open-source
-code and verify them.
+are its **eigenvalue fingerprint**: anyone can re-run this code (privately, as
+`LICENSE` permits) and verify them.
 
 ![Eigenstate pilot set — 12 pieces](pilot/contact-sheet.png)
 
@@ -277,7 +277,6 @@ examples/               verified sample codes
 The collection folders stay at the top level on purpose: the 35 registry
 records and printed certificates link to `tree/main/<collection>`.
 
-**Licence.** The code is MIT (`LICENSE`). The artworks, images, videos,
-registry records and certificate texts are © Yasser Mustafa, all rights
-reserved (`LICENSE-ARTWORK.md`). You may run the code on your own inputs;
-you may not reproduce or sell the registered pieces.
+**Licence.** All rights reserved, code and artworks alike: see `LICENSE`.
+You may view this repository and run the code privately to verify a
+registered piece's fingerprint. Any other use needs written permission.

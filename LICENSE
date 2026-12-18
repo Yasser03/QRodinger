@@ -1,26 +1,40 @@
-MIT License
+QRödinger: all rights reserved
 
-Copyright (c) 2026 Yasser Mustafa
+Copyright © 2026 Yasser Mustafa. All rights reserved.
 
-This licence covers the source code in this repository only (for example
-*.py, *.js, *.css, *.toml and the CI configuration). Artworks, images,
-videos, registry records, certificate texts and website copy are NOT
-covered: see LICENSE-ARTWORK.md.
+This repository and everything in it is proprietary. That includes the source
+code (for example *.py, *.js, *.css and configuration), the artworks, images,
+contact sheets and videos, the registry records and traits files, the
+certificate and product texts, the website and its copy, and the
+documentation. No licence is granted except as stated below. You may not
+copy, reproduce, modify, distribute, sublicense, sell, print, publish or create
+derivative works from any of it, in whole or in part, without prior written
+permission from the copyright holder.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+What you may do
+---------------
+- View the repository and link to it.
+- Share an unmodified screenshot or a link for commentary, review or news
+  reporting, with credit to "QRödinger / Yasser Mustafa".
+- Run the code privately, without modifying or redistributing it, solely to
+  verify the fingerprint of a registered QRödinger piece or of a commission
+  you bought.
+- Anything the hosting platform's own terms of service allow for public
+  repositories (for example, viewing on GitHub). Those terms grant no right to
+  use the code or artworks outside the platform.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Commissioned pieces delivered to customers are licensed to each customer under
+the terms of their order.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Not covered by this notice
+--------------------------
+- Public-domain sources: the original paintings behind the Classics
+  collections and book/alice-chapter-1.txt (Project Gutenberg).
+- Third-party libraries and dependencies, which keep their own licences.
+
+For licensing, prints, exhibitions or commercial use, contact the copyright
+holder through the QRödinger website's order form.
+
+THE SOFTWARE AND MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY ARISING FROM THEIR USE.
