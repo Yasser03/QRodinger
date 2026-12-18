@@ -25,7 +25,7 @@ class VCardTests(unittest.TestCase):
         self.assertIn(r"ORG:Example\, Inc.", vcard)
         self.assertIn(r"ADR;TYPE=WORK:;;Main\; St\nLondon;;;;", vcard)
         self.assertIn("TEL;TYPE=CELL:+44 1234 567890", vcard)
-        self.assertTrue(vcard.startswith("BEGIN:VCARD\nVERSION:3.0"))
+        self.assertTrue(vcard.startswith("BEGIN:VCARD\r\nVERSION:3.0"))
         self.assertTrue(vcard.endswith("END:VCARD"))
 
     def test_fold_vcard_line_uses_continuation_limit(self):
@@ -42,7 +42,7 @@ class VCardTests(unittest.TestCase):
         vcard = qrodinger.build_vcard()
         self.assertEqual(
             vcard,
-            "BEGIN:VCARD\nVERSION:3.0\nEND:VCARD",
+            "BEGIN:VCARD\r\nVERSION:3.0\r\nEND:VCARD",
         )
 
     def test_build_vcard_folds_long_unicode_properties_by_octets(self):
@@ -60,6 +60,12 @@ class VCardTests(unittest.TestCase):
             else:
                 unfolded.append(line)
         self.assertIn(f"TITLE:{title}", unfolded)
+
+    def test_build_vcard_uses_crlf_line_endings(self):
+        vcard = qrodinger.build_vcard(name="Jane Doe")
+
+        self.assertIn("\r\n", vcard)
+        self.assertNotIn("\n", vcard.replace("\r\n", ""))
 
 
 class QuantumTests(unittest.TestCase):
@@ -143,6 +149,17 @@ class RenderingTests(unittest.TestCase):
                 self.assertEqual(version, expected_version)
                 image = qrodinger.render_qr(matrix, r_grid, density, 0.4, cell=12)
                 self.assertEqual(qrodinger.decode_png(image), payload)
+
+    def test_crlf_vcard_decodes_from_rendered_qr(self):
+        vcard = qrodinger.build_vcard(name="Jane Doe", phone="+44 1234 567890")
+        matrix, _ = qrodinger.build_matrix(vcard)
+        r_grid = np.linspace(0.0, 20.0, 200)
+        density = np.ones(200)
+        image = qrodinger.render_qr(matrix, r_grid, density, 0.0, cell=12)
+
+        self.assertEqual(
+            qrodinger._norm(qrodinger.decode_png(image)), qrodinger._norm(vcard)
+        )
 
 
 class PhotoProfileTests(unittest.TestCase):

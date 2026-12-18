@@ -134,7 +134,7 @@ def build_vcard(
     if location:
         lines.append(f"ADR;TYPE=WORK:;;{_esc(location)};;;;")
     lines.append("END:VCARD")
-    return "\n".join(
+    return "\r\n".join(
         physical_line for line in lines for physical_line in fold_vcard_line(line)
     )
 
