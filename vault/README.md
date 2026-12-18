@@ -8,7 +8,9 @@ the original's information, and no one can reverse the art back into
 the photo. The Vault is the honest way to have both:
 
 1. **The safe** — the photo's bytes are sealed with **AES-256-GCM**.
-2. **The key** — derived (PBKDF2-SHA256, 310,000 iterations) from the
+2. **The key** — derived (PBKDF2-SHA256; 600,000 iterations for new
+   containers, with the count stored per container so older ones —
+   sealed at 310,000 — still open) from the
    owner's **passphrase** plus the photo's **quantum fingerprint**:
    the quantised probability-current field of its
    [PipeSchrod-TD](../pipeschrod_td/) scattering — the same field
@@ -44,6 +46,12 @@ restore in both directions).
   recovery**, and we never see your photo, container or key: sealing
   and opening run entirely in your browser (WebCrypto + the
   PipeSchrod-TD JS engines) or with the reference `vault.py`.
+- **The passphrase is the security.** The fingerprint is public (it
+  is printed on the certificate) and adds no secrecy. Anyone holding
+  the container file can guess passphrases offline, so use a long
+  one — at least four random words or 12+ characters. A short or
+  obvious passphrase can be brute-forced; no cipher fixes that.
+  (Security review: [`docs/security-review-2026-12-18.md`](../docs/security-review-2026-12-18.md).)
 - This is a keepsake vault built on a standard cipher — not a
   substitute for dedicated security tooling for high-risk secrets.
 

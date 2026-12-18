@@ -21,7 +21,14 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
 from pipeschrod_td.scattering import scattering_field
 
-ITER = 310_000
+ITER = 600_000  # OWASP-current for PBKDF2-HMAC-SHA256 (was 310_000);
+# the count is stored per container and read back at decrypt, so
+# raising it never strands older containers.
+MIN_ITER, MAX_ITER = 100_000, 5_000_000  # sanity bounds vs crafted boxes
+
+
+class VaultError(Exception):
+    """A clean, user-facing vault failure (never a raw traceback)."""
 
 def quantum_fingerprint(path, N=160):
     """Scattering fingerprint: two wavepackets over the photo terrain,
@@ -62,14 +69,30 @@ def encrypt(photo, passphrase, out):
     return fp, sha, len(ct)
 
 def decrypt(box_path, passphrase, out):
-    box = json.load(open(box_path))
+    try:
+        box = json.load(open(box_path))
+    except (OSError, ValueError) as e:
+        raise VaultError(f"cannot read container: {e}") from None
     if box.get("magic") == "QRV1":
-        key = derive(passphrase, box["fingerprint"],
-                     base64.b64decode(box["salt"]),
-                     box.get("iterations", ITER))
-        data = AESGCM(key).decrypt(base64.b64decode(box["iv"]),
-                                    base64.b64decode(box["ciphertext"]),
-                                    f"QRV1:{box['fingerprint']}".encode())
+        from cryptography.exceptions import InvalidTag
+        try:
+            iterations = int(box.get("iterations", ITER))
+            salt = base64.b64decode(box["salt"], validate=True)
+            iv = base64.b64decode(box["iv"], validate=True)
+            ct = base64.b64decode(box["ciphertext"], validate=True)
+            fp = str(box["fingerprint"])
+        except (KeyError, ValueError) as e:
+            raise VaultError(f"malformed QRV1 container: {e}") from None
+        if not MIN_ITER <= iterations <= MAX_ITER:
+            raise VaultError(
+                f"refusing KDF iteration count {iterations} "
+                f"(outside {MIN_ITER}–{MAX_ITER}); the container may be crafted")
+        key = derive(passphrase, fp, salt, iterations)
+        try:
+            data = AESGCM(key).decrypt(iv, ct, f"QRV1:{fp}".encode())
+        except InvalidTag:
+            raise VaultError(
+                "cannot open: wrong passphrase or corrupted container") from None
         open(out, "wb").write(data)
         return hashlib.sha256(data).hexdigest(), None
     if box.get("format") == "QRVAULT1":  # pre-unification reference format
@@ -78,20 +101,38 @@ def decrypt(box_path, passphrase, out):
                               + bytes.fromhex(box["salt"]),
                          iterations=box["kdf_iterations"])
         key = kdf.derive(passphrase.encode())
-        data = AESGCM(key).decrypt(bytes.fromhex(box["nonce"]),
-                                    base64.b64decode(box["ciphertext"]), None)
+        from cryptography.exceptions import InvalidTag
+        try:
+            data = AESGCM(key).decrypt(bytes.fromhex(box["nonce"]),
+                                        base64.b64decode(box["ciphertext"]), None)
+        except InvalidTag:
+            raise VaultError(
+                "cannot open: wrong passphrase or corrupted container") from None
         open(out, "wb").write(data)
         return hashlib.sha256(data).hexdigest(), box["original_sha256"]
-    raise ValueError("not a QRodinger Vault container")
+    raise VaultError("not a QRodinger Vault container")
 
 if __name__ == "__main__":
-    cmd = sys.argv[1]
-    if cmd == "encrypt":
-        fp, sha, n = encrypt(sys.argv[2], sys.argv[3], sys.argv[4])
-        print(f"fingerprint: {fp[:16]}…  original sha256: {sha[:16]}…  ciphertext bytes: {n}")
-    elif cmd == "decrypt":
-        got, want = decrypt(sys.argv[2], sys.argv[3], sys.argv[4])
-        print(f"decrypted sha256: {got}")
-        if want:
-            print(f"expected  sha256: {want}")
-            print("MATCH — photo restored byte-for-byte" if got == want else "MISMATCH!")
+    import getpass
+
+    def _pass(arg):
+        # "-" reads the passphrase interactively so it never lands in
+        # shell history or the process list.
+        return getpass.getpass("Vault passphrase: ") if arg == "-" else arg
+
+    try:
+        cmd = sys.argv[1]
+        if cmd == "encrypt":
+            fp, sha, n = encrypt(sys.argv[2], _pass(sys.argv[3]), sys.argv[4])
+            print(f"fingerprint: {fp[:16]}…  original sha256: {sha[:16]}…  ciphertext bytes: {n}")
+        elif cmd == "decrypt":
+            got, want = decrypt(sys.argv[2], _pass(sys.argv[3]), sys.argv[4])
+            print(f"decrypted sha256: {got}")
+            if want:
+                print(f"expected  sha256: {want}")
+                print("MATCH — photo restored byte-for-byte" if got == want else "MISMATCH!")
+        else:
+            raise VaultError("usage: vault.py encrypt|decrypt ...")
+    except VaultError as e:
+        print(f"error: {e}", file=sys.stderr)
+        sys.exit(1)
