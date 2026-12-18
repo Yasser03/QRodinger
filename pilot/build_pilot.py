@@ -1,25 +1,33 @@
 #!/usr/bin/env python3
 """Build the QRodinger 'Eigenstate' NFT pilot set: 12 pieces.
 
-Reuses the machinery in ~/workspace/qrodinger/qrodinger.py:
+Reuses the machinery in the repository's qrodinger.py:
 hash_to_potential (SHA-256 -> Cornell), solve_schrodinger (PipeSchrod FGH),
 build_matrix (level H), protected_mask, and the modulation ladder idea from
 generate(). Adds: a coloured render variant, a strict OpenCV check
 (cv2.QRCodeDetector only, no Aruco fallback), 1200x1200 output, traits and
 a contact sheet.
+
+Usage: build_pilot.py [--out DIR]   (default: this script's directory,
+which writes pieces/, traits.csv, traits.md and contact-sheet.png there)
 """
 
+import argparse
 import csv
 import io
+import os
 import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-sys.path.insert(0, "/home/hatch/workspace/qrodinger")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import qrodinger as q
 
-OUT = "/home/hatch/workspace/proactivity/qrodinger-pilot-2026-12-13"
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--out", default=os.path.dirname(os.path.abspath(__file__)))
+OUT = _ap.parse_args().out
+os.makedirs(os.path.join(OUT, "pieces"), exist_ok=True)
 FINAL = 1200
 STRENGTHS = (1.0, 0.8, 0.6, 0.4, 0.2, 0.0)
 
