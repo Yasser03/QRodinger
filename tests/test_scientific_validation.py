@@ -41,6 +41,13 @@ def test_validated_revival_norm_conserved_and_capture_high():
     assert eng.fidelity(0.5) > eng.capture - 0.05
 
 
+def test_density_is_non_negative_and_finite_after_resize():
+    eng = HarmonicRevival(_smooth_photo(), modes=24, grid=256)
+    d = eng.density(0.25)
+    assert d.shape == (64, 64)
+    assert np.isfinite(d).all() and (d >= 0).all()
+
+
 def test_legacy_revival_keeps_its_measured_flaws():
     eng = HarmonicRevival.legacy(_smooth_photo(128), modes=56)
     assert eng.gram_error > 0.5  # truncated-basis flaw, pinned
