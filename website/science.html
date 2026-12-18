@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The science</title>
+<meta name="claude:search" content="Explainer page for the physics behind QRödinger artworks: hash to Cornell potential to bound-state spectrum for QR codes, split-operator wavepacket scattering over a photo terrain, and harmonic-oscillator revivals. States what is measured and what is not claimed, and describes outreach workshops and exhibition licences.">
+<meta name="description" content="How QRödinger works: the Schrödinger equation behind each piece, the measured accuracy, what we do not claim, and workshops for schools, universities and museums.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<section class="band"><div class="in hero">
+  <div>
+    <h1>Real equations, honestly described</h1>
+    <p class="lede">Every QRödinger piece is the output of a solver for Schrödinger's equation, run on an ordinary computer. The engine is open source, the accuracy is measured, and we publish what each number means and what it does not.</p>
+    <a class="btn ghost" href="https://github.com/Yasser03/QRodinger">Read the code</a>
+  </div>
+  <figure><img src="assets/previews/rv-03-portrait.jpg" alt="Phase portrait: a rainbow-coloured domain pattern with dark nodal lines" width="640" height="640"><figcaption>Phase portrait of a Revival state: hue is the phase of ψ, brightness contours its modulus.</figcaption></figure>
+</div></section>
+
+<section class="band alt"><div class="in g3">
+  <article><h3>QR codes: data becomes a system</h3><p>The payload is hashed with SHA-256. The hash sets a Cornell potential (coupling α, string tension b, masses m). PipeSchrod solves the radial equation on a 200-point grid; the bound-state energies are the code's fingerprint, and |ψ|² of one state sizes the modules.</p></article>
+  <article><h3>Scattering: a photo becomes terrain</h3><p>Brightness sets a potential V(x, y). Gaussian wavepackets cross it, propagated by a split-operator FFT solver for 760 steps. The time-integrated probability current draws the threads. In free space the solver matches the analytic spreading law of a Gaussian packet.</p></article>
+  <article><h3>Revival: a photo becomes a state</h3><p>The photo is expanded in 100 × 100 harmonic-oscillator modes and evolved. At half the period it returns point-reflected; at the full period it revives. The share of the image the modes capture is measured per piece, 96% on a detailed test image.</p></article>
+</div></section>
+
+<section class="band"><div class="in g2">
+  <div>
+    <h2>What we measure</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+      <tr><td>Free Gaussian packet vs. analytic spreading</td><td>0.0% difference; norm kept to 1 × 10⁻⁶</td></tr>
+      <tr><td>Revival basis orthogonality (Gram deviation)</td><td>0.009</td></tr>
+      <tr><td>Revival norm drift over a full period</td><td>≤ 7 × 10⁻⁴</td></tr>
+      <tr><td>QR codes decoded before delivery</td><td>Every file</td></tr>
+    </tbody></table></div>
+  </div>
+  <div>
+    <h2>What we do not claim</h2>
+    <p>No quantum hardware, and no quantum advantage. Not the exact evolution of your unprojected photo: the Revival evolution is exact within its mode subspace, up to the measured figures. A Scattering piece is a simulation at its stated resolution and parameters, which are part of its definition. A fingerprint shows that a piece matches its record; it is not a security seal.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="outreach"><div class="in">
+  <h2>Workshops and exhibitions</h2>
+  <div class="g3">
+    <article class="svc"><h3>Outreach workshop</h3><div class="price">£450</div><p>Half a day, up to 30 participants, online or in person. From wavefunctions to a registered artwork each participant keeps. Suits A-level, undergraduate and public-engagement audiences.</p><a class="btn" href="order.html">Book a workshop</a></article>
+    <article class="svc"><h3>Exhibition licence</h3><div class="price">from £1,200</div><p>A print set from a registered collection, such as <i>Classics, Scattered</i> or <i>Eigenstate</i>, with wall texts on the physics and a verify station.</p><a class="btn" href="order.html">Plan an exhibition</a></article>
+    <article class="svc"><h3>Department commission</h3><div class="price">quoted</div><p>An artwork built from your group's own equation or data, for a building, an anniversary or a grant's public output.</p><a class="btn" href="order.html">Tell us the idea</a></article>
+  </div>
+</div></section>
+</main>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QRödinger</title>
+<meta name="claude:search" content="Sales website for QRödinger, a studio that turns photos and contact details into artworks and scannable QR codes computed from Schrödinger's equation. Visitors browse services for portraits, businesses and science outreach, see watermarked previews, and start an order. Dark gallery look with thread-like scattering art.">
+<meta name="description" content="One-of-one artworks and scannable QR codes computed from your own photo or contact details with Schrödinger's equation. Every piece verified and registered.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<section class="band"><div class="in hero">
+  <div>
+    <h1>Your photo, rewritten by Schrödinger's equation</h1>
+    <p class="lede">We turn a photo into a quantum terrain and let wavepackets cross it. Their probability current draws thousands of threads into an artwork that exists nowhere else, and that no one can turn back into your photo.</p>
+    <p class="mute">For business cards and brands, your contact details become the physics: a working QR code whose pattern is the wavefunction of its own contents.</p>
+    <div class="row"><a class="btn" href="portraits.html">Commission a portrait</a><a class="btn ghost" href="business.html">QR codes for business</a></div>
+  </div>
+  <figure><img src="assets/previews/sc-02-starry-night.jpg" alt="Scattering artwork: blue and white threads flowing diagonally across a black field" width="640" height="640">
+  <figcaption>SC-02, scattered from <i>The Starry Night</i>. Registered piece; preview shown.</figcaption></figure>
+</div></section>
+
+<section class="band alt"><div class="in">
+  <h2>Three ways to buy</h2>
+  <div class="g3">
+    <article class="svc"><h3>Portraits and keepsakes</h3><p>A wedding, a newborn, a home, a pet. Six Scattering variants to choose from, Revival States stills, framed prints and a sealed Vault for the original photo.</p><div class="price">from £49</div><a class="btn" href="portraits.html">See portraits</a></article>
+    <article class="svc"><h3>Business, brands and events</h3><p>Business cards for a whole team, campaign and packaging codes in your colours with print-ready vectors, and a live station that makes every guest their own code.</p><div class="price">from £39</div><a class="btn" href="business.html">See business</a></article>
+    <article class="svc"><h3>Science and education</h3><p>Workshops where students solve the equation and keep the art, and exhibition print sets with wall texts that explain the physics honestly.</p><div class="price">from £450</div><a class="btn" href="science.html#outreach">See outreach</a></article>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>How a portrait is made</h2>
+  <ol class="steps">
+    <li><b>You send a photo.</b> Or use the browser studio, where it never leaves your device.</li>
+    <li><b>It becomes a potential.</b> Brightness sets the terrain wavepackets must cross; colour sets the palette.</li>
+    <li><b>We solve the time-dependent equation.</b> A split-operator solver tracks two wavepackets for 760 steps.</li>
+    <li><b>You choose.</b> Six variants arrive for preview. You pay for the one you love; the photo is deleted.</li>
+  </ol>
+</div></section>
+
+<section class="band alt"><div class="in">
+  <h2>Six variants from one photo</h2>
+  <p class="mute">Beam direction changes the physics; palette changes only the display. The buyer picks.</p>
+  <div class="g6" id="variants"></div>
+</div></section>
+
+<section class="band"><div class="in g2">
+  <div>
+    <h2>Every piece is registered</h2>
+    <p>Each artwork gets a record in the public registry with its simulation fingerprint. For QR pieces, the bound-state energies of the system derived from the code's own payload are printed on the certificate, and anyone can check them.</p>
+    <a class="btn ghost" href="verify.html">Verify a piece</a>
+  </div>
+  <div class="stat">
+    <div><div class="big">35</div><p class="mute">registered pieces across five collections</p></div>
+    <div><div class="big">96%</div><p class="mute">of an image's norm captured by the validated Revival engine on a detailed test image</p></div>
+    <div><div class="big">0</div><p class="mute">quantum computers involved: these are honest classical simulations</p></div>
+  </div>
+</div></section>
+</main>
+<script>{const v=[["v1-cross-natural","Cross · natural"],["v2-horizontal-natural","Horizontal · natural"],["v3-diagonal-natural","Diagonal · natural"],["v4-cross-gold","Cross · gold"],["v5-vertical-neon","Vertical · neon"],["v6-horizontal-silver","Horizontal · silver"]];document.getElementById("variants").innerHTML=v.map(([f,t])=>`<figure><img src="assets/previews/${f}.jpg" alt="Scattering variant: ${t}" loading="lazy" width="640" height="640"><figcaption>${t}</figcaption></figure>`).join("")}</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

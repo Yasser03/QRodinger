@@ -95,9 +95,12 @@ device, so a photo never leaves their phone or laptop.
    at which verification passed.
 
 **Verification idea:** because the spectrum is a deterministic function of
-the card data, the printed energies act as a physics-derived checksum.
-A forged card (edited phone number, same picture) produces the wrong
-spectrum — re-solving exposes it.
+the card data, the printed energies act as a physics-derived checksum:
+editing the payload (a phone number, say) while keeping the printed
+energies is exposed by re-solving. It is a consistency check, not a
+seal: the function is public, so anyone can regenerate matching energies
+for an edited card. Proving *who issued* a piece needs a signature (see
+`docs/commercial-plan.md`, E2).
 
 ## Two photo modes
 

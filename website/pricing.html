@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing and quote</title>
+<meta name="claude:search" content="Pricing page for QRödinger services with a full price table and an interactive quote builder: the visitor picks a service, a quantity and add-ons and sees a live itemised estimate before sending the request to the order form.">
+<meta name="description" content="All QRödinger prices and an instant quote for portraits, business cards, campaign codes, events and workshops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<section class="band"><div class="in">
+  <h1>Pricing</h1>
+  <p class="lede">Portraits are pay-after-preview. Business and education work is invoiced on delivery or by the agreed schedule.</p>
+</div></section>
+<section class="band alt" id="quote"><div class="in g2">
+  <form id="quote-form" onsubmit="return false">
+    <h2>Build a quote</h2>
+    <label for="q-svc">Service</label><select id="q-svc"></select>
+    <label for="q-qty">Quantity</label><input id="q-qty" type="number" min="1" value="1" inputmode="numeric">
+    <fieldset style="border:0;padding:0;margin:14px 0 0"><legend style="font-weight:600">Add-ons</legend><div id="q-addons"></div></fieldset>
+  </form>
+  <div class="quote"><h3>Your estimate</h3><div id="q-out"></div><a class="btn" href="order.html">Request this quote</a></div>
+</div></section>
+<section class="band"><div class="in">
+  <h2>All prices</h2>
+  <div data-prices=""></div>
+  <p class="mute small">Prices in GBP. Print sizes above 25 cm need a high-resolution render, quoted on request. Delivery and travel for events are quoted separately.</p>
+</div></section>
+</main>
+<script src="assets/site.js"></script>
+</body>
+</html>

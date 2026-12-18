@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start an order</title>
+<meta name="claude:search" content="Order and enquiry form for QRödinger services. The visitor's quote from the pricing page is filled in, they add contact details and a short brief, and the request is sent or, when sending is not set up, shown as text to copy.">
+<meta name="description" content="Start a QRödinger commission or business enquiry. No photo upload here: you receive a private upload link after we confirm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<section class="band"><div class="in g2">
+  <div>
+    <h1>Start an order</h1>
+    <p class="lede">Tell us what you would like. We reply within one working day with confirmation and, for portraits, a private link to upload your photo.</p>
+    <p class="mute">We never ask for a photo or payment details on this form. Portraits are paid only after you have seen your previews.</p>
+    <p class="mute small">Contact: <span id="o-contact">via the order form</span></p>
+  </div>
+  <form id="order-form">
+    <label for="o-quote">Your quote</label><input id="o-quote" name="quote" placeholder="Build one on the pricing page, or describe it below">
+    <label for="o-name">Name</label><input id="o-name" name="name" autocomplete="name" required>
+    <label for="o-email">Email</label><input id="o-email" name="email" type="email" autocomplete="email" required>
+    <label for="o-org">Organisation (optional)</label><input id="o-org" name="organisation" autocomplete="organization">
+    <label for="o-brief">Brief</label><textarea id="o-brief" name="brief" placeholder="The occasion, deadline, brand colour, number of people or anything else we should know"></textarea>
+    <label class="check"><input id="o-gift" name="gift" type="checkbox" value="yes"> This is a gift: send previews to me only</label>
+    <label class="check"><input id="o-consent" name="consent" type="checkbox" value="yes" required> I have read the <a href="privacy.html">privacy notice</a></label>
+    <p style="margin-top:18px"><button class="btn" type="submit">Send request</button></p>
+    <div id="o-result" aria-live="polite"></div>
+  </form>
+</div></section>
+</main>
+<script src="assets/site.js"></script>
+</body>
+</html>
