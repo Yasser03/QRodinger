@@ -217,19 +217,34 @@ def photo_brightness_profile(photo_path, bands=16):
 
 def protected_mask(n):
     """Modules that must never be modulated: finder patterns (+ separators
-    and format info, covered by the 9x9 / 8-module corner blocks), the dark
-    module, and the horizontal/vertical timing patterns (row/col 6)."""
+    and format info), alignment patterns, version information, the dark
+    module, and the horizontal/vertical timing patterns."""
+    import qrcode.util
+
+    version = (n - 17) // 4
+    if version < 1 or 17 + 4 * version != n:
+        raise ValueError(f"invalid QR matrix size: {n}")
+
     mask = np.zeros((n, n), dtype=bool)
-    for r in range(n):
-        for c in range(n):
-            if (
-                (r < 9 and c < 9)
-                or (r < 9 and c >= n - 8)
-                or (r >= n - 8 and c < 9)
-                or r == 6
-                or c == 6
-            ):
-                mask[r, c] = True
+    mask[:9, :9] = True
+    mask[:9, n - 8 :] = True
+    mask[n - 8 :, :9] = True
+    mask[6, :] = True
+    mask[:, 6] = True
+
+    alignment_positions = qrcode.util.pattern_position(version)
+    last = len(alignment_positions) - 1
+    for row_index, row in enumerate(alignment_positions):
+        for col_index, col in enumerate(alignment_positions):
+            if (row_index, col_index) in ((0, 0), (0, last), (last, 0)):
+                continue
+            mask[row - 2 : row + 3, col - 2 : col + 3] = True
+
+    if version >= 7:
+        mask[:6, n - 11 : n - 8] = True
+        mask[n - 11 : n - 8, :6] = True
+
+    mask[4 * version + 9, 8] = True
     return mask
 
 

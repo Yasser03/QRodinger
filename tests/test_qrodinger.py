@@ -75,8 +75,8 @@ class QuantumTests(unittest.TestCase):
 
 
 class RenderingTests(unittest.TestCase):
-    def test_protected_mask_covers_finders_timings_and_dark_module(self):
-        n = 45
+    def test_protected_mask_covers_function_patterns(self):
+        n = 45  # Version 7 includes both alignment and version information.
         mask = qrodinger.protected_mask(n)
 
         self.assertTrue(mask[0, 0])
@@ -84,7 +84,14 @@ class RenderingTests(unittest.TestCase):
         self.assertTrue(mask[n - 1, 0])
         self.assertTrue(mask[6, 20])
         self.assertTrue(mask[20, 6])
-        self.assertTrue(mask[n - 1, 8])
+        self.assertTrue(mask[22, 22])  # Alignment pattern centered at (22, 22).
+        self.assertTrue(mask[0, n - 11])  # Version information.
+        self.assertTrue(mask[n - 11, 0])
+        self.assertTrue(mask[4 * 7 + 9, 8])  # Dark module.
+
+    def test_protected_mask_rejects_non_qr_matrix_size(self):
+        with self.assertRaises(ValueError):
+            qrodinger.protected_mask(44)
 
     def test_plain_render_is_a_small_square(self):
         matrix, _ = qrodinger.build_matrix(
@@ -98,6 +105,25 @@ class RenderingTests(unittest.TestCase):
         size = (len(matrix) + 8) * 12
         self.assertEqual(image.size, (size, size))
         self.assertEqual(image.mode, "RGB")
+
+    def test_styled_qr_decodes_across_versions_and_error_levels(self):
+        from qrcode.constants import ERROR_CORRECT_H, ERROR_CORRECT_M
+
+        payloads = (
+            ("HELLO", ERROR_CORRECT_H, 1),
+            ("Q" * 140, ERROR_CORRECT_M, 9),
+        )
+        r_grid = np.linspace(0.0, 20.0, 200)
+        density = np.linspace(0.0, 1.0, 200)
+
+        for payload, error_correction, expected_version in payloads:
+            with self.subTest(version=expected_version):
+                matrix, version = qrodinger.build_matrix(
+                    payload, error_correction=error_correction
+                )
+                self.assertEqual(version, expected_version)
+                image = qrodinger.render_qr(matrix, r_grid, density, 0.4, cell=12)
+                self.assertEqual(qrodinger.decode_png(image), payload)
 
 
 if __name__ == "__main__":
