@@ -6,12 +6,16 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = [
+    "matplotlib",
     "numpy",
     "opencv-python-headless",
     "pillow",
     "pipeschrod",
     "qrcode[pil]",
 ]
+
+[project.optional-dependencies]
+vault = ["cryptography"]
 
 [project.scripts]
 qrodinger = "qrodinger:main"
@@ -26,6 +30,8 @@ only-include = ["qrodinger.py", "pipeschrod_td"]
 
 [dependency-groups]
 dev = [
+    "build",
+    "pytest",
     "ruff",
 ]
 
