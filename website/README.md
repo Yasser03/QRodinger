@@ -23,8 +23,9 @@ Prices live in one place: the `CAT` and `ADDONS` arrays at the top of
 
 Edit the `CONFIG` block at the top of `assets/site.js`:
 
-- `draft: false` removes the "draft prices" banner. Only do this once the
-  prices and policies are approved.
+- `draft`: set to `false` on 18 Dec 2026 once the prices were approved.
+  Set it back to `true` to show the "draft prices" banner while testing
+  new prices.
 - `formEndpoint`: a form backend URL (Formspree, Tally, or a Cloudflare
   Worker). Until it is set, the order form shows the request as text to copy,
   so nothing is lost and nothing pretends to send.

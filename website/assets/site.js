@@ -4,7 +4,7 @@
 {
 // ---- configuration: fill these in before going live -------------------
 const CONFIG = {
-  draft: true,                 // shows the "draft prices" banner
+  draft: false,                // true shows the "draft prices" banner (prices approved 18 Dec 2026)
   formEndpoint: "",            // e.g. a Formspree/Tally/Worker URL; empty = copy-text fallback
   contactEmail: "",            // shown when set
   orderChannel: "the iTransformly Academy Facebook Page",
