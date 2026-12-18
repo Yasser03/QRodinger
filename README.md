@@ -144,18 +144,25 @@ uv sync
 
 ## Usage
 
+Contact fields default to empty so the CLI never embeds personal data
+without being asked. Supply the fields you want included in the vCard.
+
 ```bash
-# Sample business card (defaults), no photo — painted by the 2nd excited state
-uv run qrodinger --output my_qr.png
+# Create a contact QR — painted by the 2nd excited state
+uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
+    --phone "+44 1234 567890" --output my_qr.png
 
 # Paint with a different bound state (0 = ground state)
-uv run qrodinger --state 0 --output my_qr.png
+uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
+    --state 0 --output my_qr.png
 
 # With a photo halftone in the centre (decoration only)
-uv run qrodinger --photo photo.jpg --output my_qr.png
+uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
+    --photo photo.jpg --output my_qr.png
 
 # With the photo embedded in the vCard, so it is saved with the contact
-uv run qrodinger --embed-photo photo.jpg --output my_qr.png
+uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
+    --embed-photo photo.jpg --output my_qr.png
 
 # Your own card
 uv run qrodinger --name "Jane Doe" --title "Researcher" \
