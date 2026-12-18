@@ -277,5 +277,7 @@ examples/               verified sample codes
 The collection folders stay at the top level on purpose: the 35 registry
 records and printed certificates link to `tree/main/<collection>`.
 
-MIT licence (code). See `docs/commercial-plan.md` for the open licensing
-decision on artwork assets.
+**Licence.** The code is MIT (`LICENSE`). The artworks, images, videos,
+registry records and certificate texts are © Yasser Mustafa, all rights
+reserved (`LICENSE-ARTWORK.md`). You may run the code on your own inputs;
+you may not reproduce or sell the registered pieces.

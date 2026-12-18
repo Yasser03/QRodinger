@@ -66,7 +66,8 @@ foot.className = "band foot";
 foot.innerHTML = `<div class="in"><div>QRödinger: art and QR codes computed from solutions of Schrödinger's equation.<br>
 Classical computer simulations; no quantum hardware is involved.</div>
 <div><a href="privacy.html">Privacy</a> · <a href="verify.html">Verify a piece</a> ·
-<a href="https://github.com/Yasser03/QRodinger">Open-source engine</a></div></div>`;
+<a href="https://github.com/Yasser03/QRodinger">Open-source engine</a><br>
+Artworks and images © Yasser Mustafa. All rights reserved.</div></div>`;
 document.body.append(foot);
 
 // ---- pricing table --------------------------------------------------------
