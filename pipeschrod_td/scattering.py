@@ -10,6 +10,7 @@ published Scattering Art pieces were rendered with (verified
 byte-identical against the pre-package engine).
 """
 import numpy as np
+from PIL import Image
 
 
 def luminance_potential(rgb, vmax=0.42):
@@ -43,7 +44,16 @@ def propagate_wavepacket(N, V, x0, y0, kx, ky, steps=760, dt=0.055, sigma=13.0):
 def scattering_field(rgb, N=160):
     """Two wavepackets (horizontal + vertical) over the photo terrain.
     Returns (unit current ux, uy; current magnitude; density weight),
-    all normalised exactly as the original engine normalised them."""
+    all normalised exactly as the original engine normalised them.
+
+    The photo is resampled to N x N first (previously the caller had
+    to do this; any other size crashed inside the propagation). The
+    artwork is a fixed-resolution simulation: the thread pattern is
+    resolution-sensitive (docs/validation-2026-12-18.md), so N and
+    the propagation parameters are part of a piece's definition."""
+    rgb = np.asarray(Image.fromarray(
+        (np.clip(rgb, 0, 1) * 255).astype(np.uint8)).convert("RGB")
+        .resize((N, N), Image.LANCZOS), dtype=float) / 255.0
     V = luminance_potential(rgb)
     Jx1, Jy1, W1 = propagate_wavepacket(N, V, 18, N*0.45, 0.55, 0.0)
     Jx2, Jy2, W2 = propagate_wavepacket(N, V, N*0.55, 18, 0.0, 0.55)
