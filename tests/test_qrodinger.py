@@ -1,0 +1,104 @@
+import unittest
+
+import numpy as np
+
+import qrodinger
+
+
+class VCardTests(unittest.TestCase):
+    def test_build_vcard_escapes_reserved_characters(self):
+        vcard = qrodinger.build_vcard(
+            name=r"A\ Person",
+            title="R&D; Lead",
+            org="Example, Inc.",
+            email="person@example.com",
+            phone="+44 1234 567890",
+            location="Main; St\nLondon",
+        )
+
+        self.assertIn(r"FN:A\\ Person", vcard)
+        self.assertIn(r"N:Person;A\\;;;", vcard)
+        self.assertIn(r"TITLE:R&D\; Lead", vcard)
+        self.assertIn(r"ORG:Example\, Inc.", vcard)
+        self.assertIn(r"ADR;TYPE=WORK:;;Main\; St\nLondon;;;;", vcard)
+        self.assertIn("TEL;TYPE=CELL:+44 1234 567890", vcard)
+        self.assertTrue(vcard.startswith("BEGIN:VCARD\nVERSION:3.0"))
+        self.assertTrue(vcard.endswith("END:VCARD"))
+
+    def test_fold_vcard_line_uses_continuation_limit(self):
+        line = "PHOTO;ENCODING=b;TYPE=JPEG:" + ("A" * 100)
+        lines = qrodinger.fold_vcard_line(line)
+
+        self.assertEqual(len(lines), 2)
+        for continuation in lines[1:]:
+            self.assertTrue(continuation.startswith(" "))
+        self.assertLessEqual(len(lines[0].encode("utf-8")), 75)
+        self.assertTrue(all(len(item.encode("utf-8")) <= 75 for item in lines))
+
+    def test_empty_card_is_still_valid_vcard(self):
+        vcard = qrodinger.build_vcard()
+        self.assertEqual(
+            vcard,
+            "BEGIN:VCARD\nVERSION:3.0\nEND:VCARD",
+        )
+
+
+class QuantumTests(unittest.TestCase):
+    def test_hash_to_potential_is_deterministic_and_bounded(self):
+        vcard = "BEGIN:VCARD\nVERSION:3.0\nFN:Test\nEND:VCARD"
+        first = qrodinger.hash_to_potential(vcard)
+        second = qrodinger.hash_to_potential(vcard)
+
+        self.assertEqual(first, second)
+        alpha, b, mass = first
+        self.assertGreaterEqual(alpha, 0.30)
+        self.assertLessEqual(alpha, 0.70)
+        self.assertGreaterEqual(b, 0.10)
+        self.assertLessEqual(b, 0.25)
+        self.assertGreaterEqual(mass, 1.00)
+        self.assertLessEqual(mass, 5.00)
+
+    def test_solving_ground_state_returns_normalized_density(self):
+        r_grid, density, energies = qrodinger.solve_schrodinger(
+            0.50, 0.18, 3.0, n_grid=100, rmax=12.0, state=0
+        )
+
+        self.assertEqual(r_grid.shape, density.shape)
+        self.assertAlmostEqual(float(density.max()), 1.0)
+        self.assertGreater(len(energies), 0)
+
+    def test_invalid_state_is_reported(self):
+        with self.assertRaises(ValueError):
+            qrodinger.solve_schrodinger(
+                0.50, 0.18, 3.0, n_grid=100, rmax=12.0, state=999
+            )
+
+
+class RenderingTests(unittest.TestCase):
+    def test_protected_mask_covers_finders_timings_and_dark_module(self):
+        n = 45
+        mask = qrodinger.protected_mask(n)
+
+        self.assertTrue(mask[0, 0])
+        self.assertTrue(mask[0, n - 1])
+        self.assertTrue(mask[n - 1, 0])
+        self.assertTrue(mask[6, 20])
+        self.assertTrue(mask[20, 6])
+        self.assertTrue(mask[n - 1, 8])
+
+    def test_plain_render_is_a_small_square(self):
+        matrix, _ = qrodinger.build_matrix(
+            "BEGIN:VCARD\nVERSION:3.0\nFN:Test\nEND:VCARD"
+        )
+        r_grid = np.linspace(0.0, 20.0, 200)
+        density = np.ones(200)
+
+        image = qrodinger.render_qr(matrix, r_grid, density, 0.0, cell=12)
+
+        size = (len(matrix) + 8) * 12
+        self.assertEqual(image.size, (size, size))
+        self.assertEqual(image.mode, "RGB")
+
+
+if __name__ == "__main__":
+    unittest.main()

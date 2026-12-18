@@ -42,6 +42,7 @@ from PIL import Image, ImageDraw, ImageOps
 
 def _esc(text: str) -> str:
     """Escape a value for vCard 3.0."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
     return (
         text.replace("\\", "\\\\")
         .replace(",", "\\,")
@@ -51,17 +52,36 @@ def _esc(text: str) -> str:
 
 
 def fold_vcard_line(line, limit=75):
-    """Fold one logical vCard line into physical lines of at most ``limit``
-    octets (RFC 2425): continuation lines start with a single space, which
-    counts toward the limit. All content here is ASCII, so chars == octets.
-    Returns a list of physical lines."""
-    if len(line) <= limit:
+    """Fold a logical vCard line at an octet-safe boundary."""
+    if len(line.encode("utf-8")) <= limit:
         return [line]
-    out = [line[:limit]]
-    rest = line[limit:]
+
+    def take(text, budget):
+        out = []
+        octets = 0
+        for char in text:
+            size = len(char.encode("utf-8"))
+            if out and octets + size > budget:
+                break
+            if not out and octets + size > budget:
+                break
+            out.append(char)
+            octets += size
+        return "".join(out)
+
+    out = []
+    rest = line
+    budget = limit
     while rest:
-        out.append(" " + rest[: limit - 1])
-        rest = rest[limit - 1 :]
+        chunk = take(rest, budget)
+        if not chunk:
+            return [line]
+        if out:
+            out.append(" " + chunk)
+        else:
+            out.append(chunk)
+        rest = rest[len(chunk) :]
+        budget = limit - 1
     return out
 
 
@@ -77,7 +97,14 @@ def prepare_photo_jpeg(photo_path, size, quality):
 
 
 def build_vcard(
-    name="", title="", org="", email="", url="", location="", photo_b64=None
+    name="",
+    title="",
+    org="",
+    email="",
+    url="",
+    location="",
+    phone="",
+    photo_b64=None,
 ):
     """Build a vCard 3.0 string from business-card fields.
 
@@ -100,6 +127,8 @@ def build_vcard(
         lines.append(f"ORG:{_esc(org)}")
     if email:
         lines.append(f"EMAIL;TYPE=WORK:{_esc(email)}")
+    if phone:
+        lines.append(f"TEL;TYPE=CELL:{_esc(phone)}")
     if url:
         lines.append(f"URL:{_esc(url)}")
     if location:
@@ -441,12 +470,13 @@ def main(argv=None):
     p = argparse.ArgumentParser(
         description="QRödinger — a QR code painted by a wavefunction."
     )
-    p.add_argument("--name", default="Yasser Mustafa")
-    p.add_argument("--title", default="AI Engineer & Data Science Specialist")
-    p.add_argument("--org", default="Ethixbase")
-    p.add_argument("--email", default="yasser.mustafan@gmail.com")
-    p.add_argument("--url", default="https://github.com/Yasser03")
-    p.add_argument("--location", default="Newcastle upon Tyne, UK")
+    p.add_argument("--name", default="")
+    p.add_argument("--title", default="")
+    p.add_argument("--org", default="")
+    p.add_argument("--email", default="")
+    p.add_argument("--phone", default="", help="mobile phone number")
+    p.add_argument("--url", default="")
+    p.add_argument("--location", default="")
     p.add_argument(
         "--photo", default=None, help="optional photo for the halftone centre overlay"
     )
@@ -477,6 +507,7 @@ def main(argv=None):
             "title": args.title,
             "org": args.org,
             "email": args.email,
+            "phone": args.phone,
             "url": args.url,
             "location": args.location,
         }
@@ -486,7 +517,13 @@ def main(argv=None):
         return 0 if ok else 1
 
     vcard = build_vcard(
-        args.name, args.title, args.org, args.email, args.url, args.location
+        name=args.name,
+        title=args.title,
+        org=args.org,
+        email=args.email,
+        phone=args.phone,
+        url=args.url,
+        location=args.location,
     )
     ok, _, _ = generate(vcard, args.photo, args.output, state=args.state)
     return 0 if ok else 1

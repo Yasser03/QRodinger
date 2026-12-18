@@ -160,6 +160,7 @@ uv run qrodinger --embed-photo photo.jpg --output my_qr.png
 # Your own card
 uv run qrodinger --name "Jane Doe" --title "Researcher" \
     --org "Example University" --email "jane@example.edu" \
+    --phone "+44 1234 567890" \
     --url "https://example.edu/~jane" --location "London, UK" \
     --photo portrait.jpg --output jane_qr.png
 ```
