@@ -38,20 +38,31 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-sys.path.insert(0, "/home/hatch/workspace/qrodinger/eigenphoto-v3")
-sys.path.insert(0, "/home/hatch/workspace/qrodinger/eigenphoto-v2")
-from build_v2 import solve_any
-from family_v3 import build_potential, image_stats, select_family
+# The v3 family machinery (family rule v3.2, potentials, solver) lives
+# in build_classics.py in this same directory -- identical signatures.
+from build_classics import build_potential, image_stats, select_family, solve_any
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-JOBS = [
-    ("yasser-portrait", "Your portrait",
-     "/home/hatch/workspace/user/media_library/image/tinywow_profile_photo_52014113.png"),
-    ("mona-lisa", "Mona Lisa",
-     "/home/hatch/workspace/qrodinger/classics-solved/sources/mona-lisa.jpg"),
-    ("pearl-earring", "Girl with a Pearl Earring",
-     "/home/hatch/workspace/qrodinger/classics-solved/sources/pearl-earring.jpg"),
-]
+
+
+def _jobs_from_argv():
+    """Jobs are image paths given on the command line; slug and title
+    derive from each file name. With no arguments, fall back to any
+    images found in a sources/ folder next to this script."""
+    paths = sys.argv[1:]
+    if not paths:
+        src_dir = os.path.join(OUT, "sources")
+        if os.path.isdir(src_dir):
+            paths = [os.path.join(src_dir, f) for f in sorted(os.listdir(src_dir))
+                     if f.lower().endswith((".jpg", ".jpeg", ".png"))]
+    jobs = []
+    for p in paths:
+        slug = os.path.splitext(os.path.basename(p))[0]
+        jobs.append((slug, slug.replace("-", " ").title(), p))
+    return jobs
+
+
+JOBS = _jobs_from_argv()
 
 
 def radial_fields(W, H, r, dens, scale=1.0):
@@ -160,6 +171,9 @@ def mean_hue_shift_deg(orig, painted, skin):
 
 
 def main():
+    if not JOBS:
+        sys.exit("usage: build_v4_protected.py <image> [image ...] "
+                 "(or place images in a sources/ folder beside this script)")
     rows = []
     panels = []
     for slug, title, src in JOBS:
