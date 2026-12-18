@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Quantum Revival v3 - exact harmonic-oscillator eigenbasis expansion.
-Hermite functions via the stable three-term recurrence; fully discrete
-orthonormal convention. t=pi -> point-reflected state; t=2pi -> revival."""
+"""Quantum Revival v3 — harmonic-oscillator eigenbasis expansion
+(legacy configuration; see pipeschrod_td.revival for the validated
+defaults and docs/validation-2026-12-18.md for measured residuals).
+Hermite functions via the stable three-term recurrence.
+t=pi -> point-reflected state; t=2pi -> revival."""
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
@@ -16,7 +18,7 @@ LUM = A.mean(axis=2)
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from pipeschrod_td.revival import HarmonicRevival, overlap as ov
-HR = HarmonicRevival(LUM, modes=M)
+HR = HarmonicRevival.legacy(LUM, modes=M)
 C, Phi = HR.C, HR.Phi
 captured = float((np.abs(C) ** 2).sum())
 print(f"modes {M}x{M}={M*M}, norm captured: {captured:.3f}")

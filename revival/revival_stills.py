@@ -6,8 +6,12 @@ from PIL import Image, ImageDraw, ImageFont
 from math import factorial
 import os
 
-SRC = "/home/hatch/workspace/user/media_library/image/tinywow_profile_photo_52014113.png"
-OUT = "/home/hatch/workspace/qrodinger/flow/revival-stills"
+import sys
+if len(sys.argv) < 2:
+    sys.exit("usage: revival_stills.py <source-image> [output-dir]")
+SRC = sys.argv[1]
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "stills")
 os.makedirs(OUT, exist_ok=True)
 N, M, S = 128, 56, 1500
 img = Image.open(SRC).convert("RGB").resize((N, N), Image.LANCZOS)
@@ -15,7 +19,7 @@ A = np.asarray(img).astype(float) / 255.0
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from pipeschrod_td.revival import HarmonicRevival
-HR = HarmonicRevival(A.mean(axis=2), modes=56)
+HR = HarmonicRevival.legacy(A.mean(axis=2), modes=56)
 
 def render(dens):
     q = np.sqrt(dens / (dens.max() + 1e-12))

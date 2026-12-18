@@ -20,7 +20,7 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "stills")
 N, S = 128, 1500
 A = np.asarray(Image.open(SRC).convert("RGB").resize((N, N), Image.LANCZOS)).astype(float) / 255.0
-HR = HarmonicRevival(A.mean(axis=2), modes=56)
+HR = HarmonicRevival.legacy(A.mean(axis=2), modes=56)
 print("smoke check, full-period fidelity:", round(HR.fidelity(1.0), 3))
 PHASES = [0.00, 0.17, 0.25, 0.38, 0.50, 0.75]
 for i, frac in enumerate(PHASES, 1):
