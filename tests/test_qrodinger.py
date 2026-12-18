@@ -136,7 +136,9 @@ class RenderingTests(unittest.TestCase):
 
         payloads = (
             ("HELLO", ERROR_CORRECT_H, 1),
-            ("Q" * 140, ERROR_CORRECT_M, 9),
+            # qrcode encodes a run of "Q" in alphanumeric mode, so 140
+            # characters fit version 6 at level M (not byte-mode v9).
+            ("Q" * 140, ERROR_CORRECT_M, 6),
         )
         r_grid = np.linspace(0.0, 20.0, 200)
         density = np.linspace(0.0, 1.0, 200)
@@ -149,6 +151,71 @@ class RenderingTests(unittest.TestCase):
                 self.assertEqual(version, expected_version)
                 image = qrodinger.render_qr(matrix, r_grid, density, 0.4, cell=12)
                 self.assertEqual(qrodinger.decode_png(image), payload)
+
+
+    def test_build_matrix_preserves_explicit_error_correction_levels(self):
+        from unittest.mock import patch
+        import qrcode
+        from qrcode.constants import (
+            ERROR_CORRECT_H,
+            ERROR_CORRECT_L,
+            ERROR_CORRECT_M,
+            ERROR_CORRECT_Q,
+        )
+
+        cases = (
+            (ERROR_CORRECT_L, ERROR_CORRECT_L),
+            (ERROR_CORRECT_M, ERROR_CORRECT_M),
+            (ERROR_CORRECT_Q, ERROR_CORRECT_Q),
+            (ERROR_CORRECT_H, ERROR_CORRECT_H),
+            (None, ERROR_CORRECT_H),
+        )
+        for requested, expected in cases:
+            with self.subTest(requested=requested):
+                from unittest.mock import MagicMock
+                fake_qr = MagicMock()
+                fake_qr.get_matrix.return_value = [[True]]
+                fake_qr.version = 1
+                with patch.object(qrcode, "QRCode", return_value=fake_qr) as factory:
+                    matrix, version = qrodinger.build_matrix(
+                        "payload", error_correction=requested
+                    )
+                factory.assert_called_once_with(
+                    error_correction=expected, border=0
+                )
+                self.assertEqual(matrix, [[True]])
+                self.assertEqual(version, 1)
+
+    def test_encoded_format_bits_match_requested_error_level(self):
+        # Read the EC-level indicator out of the matrix's own format
+        # information (first copy, unmasked) -- this verifies the level
+        # actually encoded, not just the argument passed to qrcode.
+        from qrcode.constants import (
+            ERROR_CORRECT_H,
+            ERROR_CORRECT_L,
+            ERROR_CORRECT_M,
+            ERROR_CORRECT_Q,
+        )
+
+        indicator = {
+            ERROR_CORRECT_L: 0b01,
+            ERROR_CORRECT_M: 0b00,
+            ERROR_CORRECT_Q: 0b11,
+            ERROR_CORRECT_H: 0b10,
+        }
+        positions = (
+            (8, 0), (8, 1), (8, 2), (8, 3), (8, 4), (8, 5), (8, 7), (8, 8),
+            (7, 8), (5, 8), (4, 8), (3, 8), (2, 8), (1, 8), (0, 8),
+        )
+        for level, expected in indicator.items():
+            with self.subTest(level=level):
+                matrix, _ = qrodinger.build_matrix(
+                    "format-bits-check", error_correction=level
+                )
+                bits = 0
+                for row, col in positions:
+                    bits = (bits << 1) | (1 if matrix[row][col] else 0)
+                self.assertEqual((bits ^ 0x5412) >> 13, expected)
 
     def test_crlf_vcard_decodes_from_rendered_qr(self):
         vcard = qrodinger.build_vcard(name="Jane Doe", phone="+44 1234 567890")
