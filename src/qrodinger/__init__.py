@@ -27,7 +27,12 @@ from .spectrum import (
     solve_radial,
     solve_schrodinger,
 )
-from .vcard import _esc, build_vcard  # noqa: F401, fold_vcard_line, prepare_photo_jpeg
+from .vcard import (  # noqa: F401  (_esc: legacy name)
+    _esc,
+    build_vcard,
+    fold_vcard_line,
+    prepare_photo_jpeg,
+)
 
 __version__ = "0.2.0"
 
