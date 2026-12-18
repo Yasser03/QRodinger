@@ -6,16 +6,11 @@ container (which must open), traits.json hashes that match the
 files on disk, and the honest DELIVERY.md wording.
 """
 import hashlib
-import importlib.util
 import json
 
 from PIL import Image
 
-_spec = importlib.util.spec_from_file_location(
-    "qrodinger_commissions",
-    __file__.rsplit("/tests/", 1)[0] + "/commissions.py")
-comm = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(comm)
+from qrodinger import commissions as comm
 
 
 def _sha256(path):
@@ -43,11 +38,7 @@ def test_full_delivery(tmp_path):
     assert recorded["scattering"]["fingerprint"] == recorded["vault"]["fingerprint"]
 
     # the sealed vault opens with the same passphrase
-    vspec = importlib.util.spec_from_file_location(
-        "qrodinger_vault",
-        __file__.rsplit("/tests/", 1)[0] + "/vault/vault.py")
-    vmod = importlib.util.module_from_spec(vspec)
-    vspec.loader.exec_module(vmod)
+    from qrodinger import vault as vmod
     restored = tmp_path / "restored.png"
     sha, _ = vmod.decrypt(str(out / "vault" / "test-slug.qrvault"),
                           "four random words test", str(restored))
@@ -56,3 +47,22 @@ def test_full_delivery(tmp_path):
     delivery = (out / "DELIVERY.md").read_text()
     assert "no quantum hardware" in delivery
     assert "point-reflected" in delivery
+
+
+def test_scattering_delivery_does_not_need_vault_extra(tmp_path):
+    """Regression: the scattering fingerprint used to be imported from the
+    vault module, so a plain install (no cryptography) crashed on the core
+    product. The fingerprint now lives in qrodinger.fingerprint."""
+    import subprocess
+    import sys
+
+    photo = tmp_path / "photo.png"
+    Image.new("RGB", (48, 48), (20, 140, 90)).save(photo)
+    code = (
+        "import sys; sys.modules['cryptography'] = None\n"
+        "from qrodinger.commissions import build_delivery\n"
+        f"t = build_delivery({str(photo)!r}, 's', {str(tmp_path / 'd')!r}, "
+        "products=('scattering',), size=96, nlines=20)\n"
+        "assert len(t['scattering']['fingerprint']) == 64\n"
+    )
+    subprocess.run([sys.executable, "-c", code], check=True)

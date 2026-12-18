@@ -25,13 +25,15 @@ energies: it answers **✓ Genuine QRodinger piece** with the record,
 or rejects values that match nothing. The same data is in
 [`registry.json`](registry.json) for programmatic checks.
 
-## Current contents (23 records, 15 December 2026)
+## Current contents (35 records)
 
 | Collection | IDs | Pieces |
 |---|---|---|
 | Classics, Solved | CL-01 – CL-06 | 6 Eigenphoto transformations |
 | Eigenstate pilot | ES-001 – ES-012 | 12 scannable QR artworks |
 | QRodinger Book | BK-F20FC70C-1of5 … 5of5 | Alice Chapter I, 5 chunks |
+| Classics, Scattered | SC-01 – SC-06 | 6 Scattering Art pieces |
+| Revival States | RV-01 – RV-06 | 6 Revival stills (legacy engine) |
 
 New pieces are added to `registry.json` (and the embedded copy in
 `index.html`) in the same commit that publishes the piece.

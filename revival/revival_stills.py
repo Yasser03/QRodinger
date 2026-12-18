@@ -3,7 +3,6 @@
 of a photo (harmonic eigenbasis). Each still is labelled by its phase."""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from math import factorial
 import os
 
 import sys
@@ -16,16 +15,12 @@ os.makedirs(OUT, exist_ok=True)
 N, M, S = 128, 56, 1500
 img = Image.open(SRC).convert("RGB").resize((N, N), Image.LANCZOS)
 A = np.asarray(img).astype(float) / 255.0
-import sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from pipeschrod_td.phase import thermal_density
 from pipeschrod_td.revival import HarmonicRevival
 HR = HarmonicRevival.legacy(A.mean(axis=2), modes=56)
 
 def render(dens):
-    q = np.sqrt(dens / (dens.max() + 1e-12))
-    im = np.stack([np.clip(1.9 * q - 0.22, 0, 1), np.clip(1.55 * q - 0.52, 0, 1),
-                   np.clip(1.25 * q - 0.82, 0, 1) + 0.35 * q ** 2], axis=-1)
-    return Image.fromarray((np.clip(im, 0, 1) * 255).astype(np.uint8)).resize((S, S), Image.LANCZOS)
+    return Image.fromarray(thermal_density(dens)).resize((S, S), Image.LANCZOS)
 
 PHASES = [(0.00, "t=0 - the encoded photo"), (0.17, "t=T/6 - dispersing"),
           (0.25, "t=T/4 - maximum focus"), (0.38, "t=3T/8 - fringe field"),

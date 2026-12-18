@@ -10,11 +10,17 @@
     from pipeschrod_td.revival import HarmonicRevival
 """
 
-from .scattering import propagate_wavepacket, luminance_potential, scattering_field
 from .revival import HarmonicRevival, hermite_basis, overlap
+from .scattering import luminance_potential, propagate_wavepacket, scattering_field
 
 __version__ = "0.1.0"
 __author__ = "Dr. Yasser Mustafa"
 
-__all__ = ["propagate_wavepacket", "luminance_potential", "scattering_field",
-           "HarmonicRevival", "hermite_basis", "overlap"]
+__all__ = [
+           "HarmonicRevival",
+           "hermite_basis",
+           "luminance_potential",
+           "overlap",
+           "propagate_wavepacket",
+           "scattering_field",
+]

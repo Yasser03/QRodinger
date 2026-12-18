@@ -18,51 +18,14 @@ import numpy as np
 import qrcode
 from qrcode.constants import ERROR_CORRECT_M
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import qrodinger as q
+from qrodinger.codec import b45_decode, b45_encode
 
-B45 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:"
 CHUNK = 1500  # base45 chars of data per code
 
 
-def b45_encode(data: bytes) -> str:
-    out = []
-    for i in range(0, len(data) - 1, 2):
-        x = data[i] * 256 + data[i + 1]
-        e, x = divmod(x, 45 * 45)
-        d, c = divmod(x, 45)
-        out += [B45[c], B45[d], B45[e]]
-    if len(data) % 2:
-        x = data[-1]
-        d, c = divmod(x, 45)
-        out += [B45[c], B45[d]]
-    return "".join(out)
-
-
-def b45_decode(s: str) -> bytes:
-    out = bytearray()
-    for i in range(0, len(s) - 2, 3):
-        x = B45.index(s[i]) + B45.index(s[i + 1]) * 45 + B45.index(s[i + 2]) * 45 * 45
-        out += bytes([x // 256, x % 256])
-    rem = len(s) % 3
-    if rem == 2:
-        out.append(B45.index(s[-2]) + B45.index(s[-1]) * 45)
-    return bytes(out)
-
-
 def strict_decode(img) -> str:
-    buf = io.BytesIO()
-    img.save(buf, format="PNG")
-    arr = cv2.imdecode(np.frombuffer(buf.getvalue(), dtype=np.uint8),
-                       cv2.IMREAD_COLOR)
-    for det in (cv2.QRCodeDetector(), cv2.QRCodeDetectorAruco()):
-        try:
-            t, _, _ = det.detectAndDecode(arr)
-        except Exception:
-            t = ""
-        if t:
-            return t
-    return ""
+    return q.decode_png(img) or ""
 
 
 def main(path):

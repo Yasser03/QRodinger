@@ -11,30 +11,14 @@ import zlib
 
 import cv2
 
-B45 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:"
+from qrodinger.codec import b45_decode
+from qrodinger.decode import decode_array
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def b45_decode(s: str) -> bytes:
-    out = bytearray()
-    for i in range(0, len(s) - 2, 3):
-        x = (B45.index(s[i]) + B45.index(s[i + 1]) * 45
-             + B45.index(s[i + 2]) * 45 * 45)
-        out += bytes([x // 256, x % 256])
-    if len(s) % 3 == 2:
-        out.append(B45.index(s[-2]) + B45.index(s[-1]) * 45)
-    return bytes(out)
-
-
 def decode(img):
-    for det in (cv2.QRCodeDetector(), cv2.QRCodeDetectorAruco()):
-        try:
-            t, _, _ = det.detectAndDecode(img)
-        except Exception:
-            t = ""
-        if t:
-            return t
-    return ""
+    return decode_array(img) or ""
 
 
 def main():

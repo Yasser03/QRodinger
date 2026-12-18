@@ -7,16 +7,12 @@ attacker could flip, and a hard refusal of crafted KDF iteration
 counts (the opener must not hang on a hostile container).
 """
 import base64
-import importlib.util
 import json
 
 import pytest
 from PIL import Image
 
-_spec = importlib.util.spec_from_file_location(
-    "qrodinger_vault", __file__.rsplit("/tests/", 1)[0] + "/vault/vault.py")
-vault = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(vault)
+vault = pytest.importorskip("qrodinger.vault", reason="needs the 'vault' extra")
 
 PASS = "four random words keep this safe"
 

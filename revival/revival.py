@@ -15,8 +15,7 @@ S, N, FPS, M = 900, 128, 24, 56
 img = Image.open(SRC).convert("RGB").resize((N, N), Image.LANCZOS)
 A = np.asarray(img).astype(float) / 255.0
 LUM = A.mean(axis=2)
-import sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from pipeschrod_td.phase import thermal_density
 from pipeschrod_td.revival import HarmonicRevival, overlap as ov
 HR = HarmonicRevival.legacy(LUM, modes=M)
 C, Phi = HR.C, HR.Phi
@@ -31,13 +30,7 @@ print(f"t=pi vs reflected initial: {ov(mid_state, psi_trunc[::-1, ::-1]):.3f}")
 print(f"t=2pi vs initial: {ov(HR.state(1.0), psi_trunc):.3f}")
 frames = []
 def frame_from(dens, text=None):
-    ratio = np.sqrt(dens / (dens.max() + 1e-12))
-    q = ratio
-    im = np.stack([np.clip(1.9 * q - 0.22, 0, 1),
-                   np.clip(1.55 * q - 0.52, 0, 1),
-                   np.clip(1.25 * q - 0.82, 0, 1) + 0.35 * q ** 2], axis=-1)
-    im = np.clip(im, 0, 1)
-    pil = Image.fromarray((im * 255).astype(np.uint8)).resize((S, S), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1))
+    pil = Image.fromarray(thermal_density(dens)).resize((S, S), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1))
     if text:
         d = ImageDraw.Draw(pil)
         try: font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 29)

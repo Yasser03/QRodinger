@@ -73,7 +73,7 @@ crossing, threads drawing the artwork — is in
 ## Reproduce
 
 ```bash
-uv run scatter_art.py source.jpg piece.png
+uv run python -m qrodinger.art.scattering source.jpg piece.png
 ```
 
 *Part of [QRodinger](../README.md). The original paintings are

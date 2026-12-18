@@ -12,7 +12,7 @@ also proved the most robust of all states in stress tests (downscaling,
 rotation, blur, JPEG damage: 11/12 passed, level with a plain QR). Other
 states, including the ground state, are one flag away (`--state`).
 
-![The QRödinger ecosystem](qrodinger-ecosystem-final.png)
+![The QRödinger ecosystem](docs/images/ecosystem.png)
 
 *The QRödinger ecosystem: a vCard becomes a Cornell potential, PipeSchrod
 solves it, |ψ|² paints the QR modules, and OpenCV verifies the result
@@ -139,8 +139,12 @@ This project uses [uv](https://docs.astral.sh/uv/) for dependency
 management (dependencies live in `pyproject.toml`, pinned in `uv.lock`):
 
 ```bash
-uv sync
+uv sync                 # core: QR codes, Scattering, Revival, commissions
+uv sync --extra vault   # + the Vault (AES-256-GCM, needs cryptography)
 ```
+
+This installs three commands: `qrodinger` (QR codes), `qrodinger-commission`
+(customer deliveries) and `qrodinger-vault` (seal/open photo vaults).
 
 ## Usage
 
@@ -156,6 +160,13 @@ uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
 uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
     --state 0 --output my_qr.png
 
+# Brand colour, plus a print-ready SVG with identical geometry
+uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
+    --colour "#1e3a5f" --svg --output jane.png
+
+# A whole team from a CSV (columns: name,title,org,email,phone,url,location[,slug])
+uv run qrodinger --batch team.csv --colour "#1e3a5f" --svg --output team_codes/
+
 # With a photo halftone in the centre (decoration only)
 uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
     --photo photo.jpg --output my_qr.png
@@ -164,22 +175,19 @@ uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
 uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
     --embed-photo photo.jpg --output my_qr.png
 
-# Your own card
-uv run qrodinger --name "Jane Doe" --title "Researcher" \
-    --org "Example University" --email "jane@example.edu" \
-    --phone "+44 1234 567890" \
-    --url "https://example.edu/~jane" --location "London, UK" \
-    --photo portrait.jpg --output jane_qr.png
+# A complete art commission (six Scattering variants + Revival stills)
+uv run qrodinger-commission photo.jpg --slug jane-wedding --out orders/jane
 ```
+
+Every PNG is decoded back with OpenCV before it is saved; batch runs
+write `manifest.csv` with each card's fingerprint and verified depth.
 
 ## Development
 
-Linting and formatting use [Ruff](https://docs.astral.sh/ruff/)
-(configuration in `pyproject.toml`):
-
 ```bash
-uv run ruff check .
-uv run ruff format .
+uv sync --all-extras
+uv run pytest
+uv run ruff check src tests
 ```
 
 ## Honest limitations
@@ -236,18 +244,35 @@ the card and the entire spectrum changes.
 The pilot pieces are not minted yet; the collection is being prepared for
 a first drop, and each piece's QR currently resolves to this repository.
 
-## Files
+## Repository layout
 
-- `qrodinger.py` — the single-file prototype (CLI).
-- `pyproject.toml` / `uv.lock` — project metadata and pinned
-  dependencies for uv: pipeschrod, qrcode[pil], Pillow,
-  opencv-python-headless, numpy (Ruff for development).
-- `examples/sample_business_card_qr.png` — verified hero sample, painted
-  by the default 2nd excited state (100% modulation).
-- `examples/sample_business_card_qr_photo.png` — verified sample with the
-  photo embedded in the vCard (version 40, level L, 60% modulation).
+```
+src/qrodinger/          the installable library and CLIs
+  vcard.py              vCard 3.0 building, folding, embedded photos
+  spectrum.py           payload -> Cornell potential -> PipeSchrod spectrum
+  render.py             QR matrix, |psi|^2 module rendering (PNG + SVG)
+  decode.py             OpenCV verification (standard and strict)
+  generate.py           the verify-and-dial-down generation loops
+  cli.py                `qrodinger` (single card, batch CSV)
+  codec.py              Base45 (QRodinger Book)
+  fingerprint.py        photo scattering fingerprint
+  vault.py              QRV1 Vault (optional `vault` extra)
+  commissions.py        `qrodinger-commission` delivery builder
+  art/scattering.py     Scattering Art renderer and the six variants
+src/pipeschrod_td/      time-dependent engines: scattering, revival, phase
+tests/                  unit, scientific-validation, vault and commission tests
+pilot/ classics/ scattering/ revival/ book/
+                        registered collections: pieces, traits, build scripts
+registry/               certificate registry (JSON + verify page)
+vault/                  Vault docs, Heirloom texts, `vault.py` wrapper
+service/                the commission service description
+website/                static sales website (see website/README.md)
+docs/                   audit, validation, security, commercial plan
+examples/               verified sample codes
+```
 
-MIT licence.
-- `pilot/` — the Eigenstate pilot set: 12 verified pieces
-  (`pilot/pieces/`), contact sheet, traits (`pilot/traits.md` /
-  `pilot/traits.csv`), the first Eigenportrait, and `build_pilot.py`.
+The collection folders stay at the top level on purpose: the 35 registry
+records and printed certificates link to `tree/main/<collection>`.
+
+MIT licence (code). See `docs/commercial-plan.md` for the open licensing
+decision on artwork assets.

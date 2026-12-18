@@ -155,6 +155,7 @@ class RenderingTests(unittest.TestCase):
 
     def test_build_matrix_preserves_explicit_error_correction_levels(self):
         from unittest.mock import patch
+
         import qrcode
         from qrcode.constants import (
             ERROR_CORRECT_H,
@@ -264,3 +265,42 @@ class PhotoProfileTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BusinessFeatureTests(unittest.TestCase):
+    """Colour, SVG and batch output (B2B enablers)."""
+
+    def test_colour_render_is_verified_and_svg_matches_geometry(self):
+        with tempfile.TemporaryDirectory() as d:
+            png, svg = Path(d, "c.png"), Path(d, "c.svg")
+            vcard = qrodinger.build_vcard(name="Ada Lovelace", email="ada@example.org")
+            ok, _strength, _ = qrodinger.generate(
+                vcard, None, str(png), colour=(30, 58, 95), svg_output=str(svg)
+            )
+            self.assertTrue(ok)
+            img = np.asarray(Image.open(png).convert("RGB"))
+            self.assertIn((30, 58, 95), {tuple(p) for p in img.reshape(-1, 3)[::97]})
+            text = svg.read_text()
+            self.assertTrue(text.startswith("<?xml"))
+            self.assertIn('fill="#1e3a5f"', text)
+            matrix, _ = qrodinger.build_matrix(vcard)
+            dark = sum(sum(1 for v in row if v) for row in matrix)
+            self.assertEqual(text.count("<rect ") - 1, dark)  # minus background
+
+    def test_batch_writes_manifest(self):
+        from qrodinger.cli import main
+
+        with tempfile.TemporaryDirectory() as d:
+            csv_path = Path(d, "cards.csv")
+            csv_path.write_text(
+                "name,email,title\nAda Lovelace,ada@example.org,Analyst\n"
+                "Alan Turing,alan@example.org,\n"
+            )
+            out = Path(d, "out")
+            rc = main(["--batch", str(csv_path), "--output", str(out), "--svg"])
+            self.assertEqual(rc, 0)
+            manifest = (out / "manifest.csv").read_text().splitlines()
+            self.assertEqual(len(manifest), 3)
+            self.assertTrue((out / "ada-lovelace.png").exists())
+            self.assertTrue((out / "alan-turing.svg").exists())
+            self.assertIn(",yes,", manifest[1])

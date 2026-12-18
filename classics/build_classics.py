@@ -110,10 +110,8 @@ def build_potential(family, stats, feats):
 
 
 def solve_any(potential, mass=1.85, states=(0, 1, 2)):
-    from pipeschrod import PipeSchrod
-    from pipeschrod.steps import Grid, Solve
-    pipe = PipeSchrod(m1=mass, m2=mass) >> potential >> Grid(N=200, rmax=20.0) >> Solve("FGH")
-    res = pipe.result
+    from qrodinger.spectrum import solve_radial
+    res = solve_radial(potential, mass)  # N=200, rmax=20, FGH
     r = np.asarray(res.r, dtype=float)
     densities, energies = [], np.asarray(res.bound_energies, dtype=float)
     for s in states:

@@ -13,7 +13,7 @@ the photo. The Vault is the honest way to have both:
    sealed at 310,000 — still open) from the
    owner's **passphrase** plus the photo's **quantum fingerprint**:
    the quantised probability-current field of its
-   [PipeSchrod-TD](../pipeschrod_td/) scattering — the same field
+   [PipeSchrod-TD](../src/pipeschrod_td/) scattering — the same field
    that drew the artwork, computed identically by the App in the
    browser and by the reference `vault.py`. The same fingerprint is
    printed on the certificate and recorded in the
@@ -66,7 +66,7 @@ restore in both directions).
 
 ## Reference implementation
 
-`vault.py` — `encrypt <photo> <passphrase> <out.qrvault>` /
+`vault.py` (this folder; implementation in `src/qrodinger/vault.py`, also installed as the `qrodinger-vault` command) — `encrypt <photo> <passphrase> <out.qrvault>` /
 `decrypt <box.qrvault> <passphrase> <out>`, printing the SHA-256
 match proof. The QRodinger App implements the same format in the
 browser.

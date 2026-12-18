@@ -4,3 +4,12 @@ __pycache__/
 # scratch renders (the curated sample in examples/ stays tracked)
 qrodinger_qr.png
 scratch/
+
+# build outputs
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+qrodinger_batch/
+website/dist/

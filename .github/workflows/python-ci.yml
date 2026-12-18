@@ -35,7 +35,10 @@ jobs:
       - name: Install project and test tools
         run: |
           python -m pip install --upgrade pip
-          python -m pip install . pytest build
+          python -m pip install ".[vault]" pytest build ruff
+
+      - name: Lint
+        run: ruff check src tests
 
       - name: Run test suite
         run: python -m pytest -q
@@ -53,9 +56,16 @@ jobs:
           assert len(wheels) == 1, f"Expected one wheel, found {wheels}"
           with ZipFile(wheels[0]) as wheel:
               names = set(wheel.namelist())
-          assert "qrodinger.py" in names, "qrodinger.py missing from wheel"
+          assert "qrodinger/__init__.py" in names, "qrodinger package missing from wheel"
+          assert "qrodinger/art/scattering.py" in names, "qrodinger.art missing from wheel"
           assert any(name.startswith("pipeschrod_td/") for name in names), (
               "pipeschrod_td package missing from wheel"
           )
           print(f"Verified wheel: {wheels[0]}")
           PY
+
+      - name: Smoke-test console scripts
+        run: |
+          qrodinger --name "CI Test" --email ci@example.org --output ci.png --svg
+          qrodinger-commission --help
+          qrodinger-vault 2>&1 | grep -q usage

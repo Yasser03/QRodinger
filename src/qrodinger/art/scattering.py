@@ -1,17 +1,22 @@
-#!/usr/bin/env python3
 """Scattering Art v2: full-coverage quantum scattering. Two wavepackets
 (horizontal + vertical) cross the photo's potential terrain; the
 combined time-integrated current drives threads across the WHOLE
 frame. No photo underlay - the background is the scattering density
 itself, tinted by the photo's local colours. The source sets the
 terrain and the palette; it does not survive as an image."""
-import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 
-import sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from pipeschrod_td.scattering import scattering_field
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+from pipeschrod_td.scattering import (
+    CROSS_PACKETS,
+    D_PACKET,
+    H_PACKET,
+    V_PACKET,
+    multi_packet_field,
+    scattering_field,
+)
 
 
 def scatter_art(src, N=160):
@@ -99,9 +104,6 @@ def render(src, name, outdir, S=1500, nlines=2400, seed=5):
 
 # The six commission variants (product shape, scattering/README.md):
 # beam geometry x display palette. The buyer chooses one.
-from pipeschrod_td.scattering import (  # noqa: E402
-    CROSS_PACKETS, D_PACKET, H_PACKET, V_PACKET, multi_packet_field)
-
 VARIANTS = [
     ("V1", "cross", "natural", CROSS_PACKETS),
     ("V2", "horizontal", "natural", (H_PACKET,)),

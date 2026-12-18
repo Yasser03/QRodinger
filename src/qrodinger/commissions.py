@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """QRodinger commission builder (Phase 5 — productisation).
 
 Turns a customer's photo into a complete, self-describing delivery
@@ -14,8 +13,8 @@ folder:
       DELIVERY.md  what everything is, print guidance, honest claims
 
 Usage:
-    python commissions.py PHOTO --slug jane-wedding --out orders/jane
-    python commissions.py PHOTO --slug jane-wedding --out orders/jane \
+    qrodinger-commission PHOTO --slug jane-wedding --out orders/jane
+    qrodinger-commission PHOTO --slug jane-wedding --out orders/jane \
         --products revival --vault --passphrase -
 
 The passphrase follows vault.py's convention: "-" prompts without
@@ -26,16 +25,16 @@ import argparse
 import hashlib
 import json
 import os
-import sys
 from datetime import date
 
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pipeschrod_td.phase import domain_color, thermal_density
 from pipeschrod_td.revival import HarmonicRevival
-from scattering.scatter_art import render_variants
+
+from .art.scattering import render_variants
+from .fingerprint import quantum_fingerprint
 
 PHASES = (0.00, 0.17, 0.25, 0.38, 0.50, 0.75)
 
@@ -77,7 +76,6 @@ def build_delivery(photo, slug, out, products=("scattering", "revival"),
     sections = []
 
     if "scattering" in products:
-        from vault.vault import quantum_fingerprint
         sdir = os.path.join(out, "scattering")
         made = render_variants(photo, sdir, slug, S=size, nlines=nlines)
         traits["scattering"] = {
@@ -112,13 +110,7 @@ def build_delivery(photo, slug, out, products=("scattering", "revival"),
             "structure the density hides.\n")
 
     if vault_passphrase is not None:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location(
-            "qrodinger_vault",
-            os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                         "vault", "vault.py"))
-        vmod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(vmod)
+        from . import vault as vmod  # needs the "vault" extra (cryptography)
         vdir = os.path.join(out, "vault")
         os.makedirs(vdir, exist_ok=True)
         box = os.path.join(vdir, f"{slug}.qrvault")
@@ -163,7 +155,7 @@ def build_delivery(photo, slug, out, products=("scattering", "revival"),
     return traits
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description="QRodinger commission builder")
     ap.add_argument("photo")
     ap.add_argument("--slug", required=True)
@@ -175,7 +167,7 @@ def main():
                     help="also seal the photo into a Vault container")
     ap.add_argument("--passphrase", default=None,
                     help="'...' or '-' to prompt (required with --vault)")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     passphrase = None
     if args.vault:
         if args.passphrase is None:

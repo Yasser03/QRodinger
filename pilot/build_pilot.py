@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Build the QRodinger 'Eigenstate' NFT pilot set: 12 pieces.
 
-Reuses the machinery in the repository's qrodinger.py:
-hash_to_potential (SHA-256 -> Cornell), solve_schrodinger (PipeSchrod FGH),
-build_matrix (level H), protected_mask, and the modulation ladder idea from
-generate(). Adds: a coloured render variant, a strict OpenCV check
-(cv2.QRCodeDetector only, no Aruco fallback), 1200x1200 output, traits and
-a contact sheet.
+Uses the qrodinger package throughout: hash_to_potential (SHA-256 ->
+Cornell), solve_schrodinger / count_nodes (PipeSchrod FGH), build_matrix
+(level H), render_qr with a palette colour, and decode_png(strict=True)
+(cv2.QRCodeDetector only, no Aruco fallback). Adds 1200x1200 output,
+traits and a contact sheet. Run with ``uv run python pilot/build_pilot.py``.
 
 Usage: build_pilot.py [--out DIR]   (default: this script's directory,
 which writes pieces/, traits.csv, traits.md and contact-sheet.png there)
@@ -21,7 +20,6 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import qrodinger as q
 
 _ap = argparse.ArgumentParser()
@@ -56,73 +54,6 @@ def payload_for(i):
     )
 
 
-def strict_decode(img):
-    """Decode with cv2.QRCodeDetector ONLY (the strict decoder)."""
-    import cv2
-
-    buf = io.BytesIO()
-    img.save(buf, format="PNG")
-    arr = cv2.imdecode(np.frombuffer(buf.getvalue(), dtype=np.uint8), cv2.IMREAD_COLOR)
-    if arr is None:
-        return None
-    text, _, _ = cv2.QRCodeDetector().detectAndDecode(arr)
-    return text or None
-
-
-def count_nodes(alpha, b, mass, state):
-    """Count radial nodes (interior zero crossings) of bound state `state`
-    by re-running the same PipeSchrod pipeline solve_schrodinger uses and
-    inspecting psi itself (solve_schrodinger returns only |psi|^2)."""
-    from pipeschrod import PipeSchrod
-    from pipeschrod.steps import Cornell, Grid, Solve
-
-    pipe = (
-        PipeSchrod(m1=mass, m2=mass)
-        >> Cornell(alpha=alpha, b=b)
-        >> Grid(N=200, rmax=20.0)
-        >> Solve("FGH")
-    )
-    psi = np.asarray(pipe.result.bound_psi[state], dtype=float)
-    signs = np.sign(psi[1:])  # skip the r=0 boundary point
-    signs = signs[signs != 0]
-    return int(np.sum(signs[1:] != signs[:-1]))
-
-
-def render_colored(matrix, r_grid, density, strength, rgb, cell):
-    """render_qr's module loop, with a palette colour instead of black and
-    no photo underlay. Protected modules are drawn full-size, as in the
-    original."""
-    n = len(matrix)
-    quiet = 4
-    size = (n + 2 * quiet) * cell
-    img = Image.new("RGB", (size, size), "white")
-    draw = ImageDraw.Draw(img)
-    protected = q.protected_mask(n)
-    centre = (n - 1) / 2.0
-    max_dist = np.hypot(centre, centre)
-    rmax = float(r_grid[-1])
-    max_shrink = 0.55
-    for r in range(n):
-        for c in range(n):
-            if not matrix[r][c]:
-                continue
-            x = (c + quiet) * cell
-            y = (r + quiet) * cell
-            if protected[r, c] or strength == 0:
-                draw.rectangle([x, y, x + cell - 1, y + cell - 1], fill=rgb)
-                continue
-            dist = np.hypot(r - centre, c - centre) / max_dist
-            w = float(np.interp(dist * rmax, r_grid, density))
-            frac = 1.0 - strength * max_shrink * (1.0 - w)
-            frac = max(frac, 0.35)
-            side = cell * frac
-            off = (cell - side) / 2.0
-            draw.rectangle(
-                [x + off, y + off, x + off + side - 1, y + off + side - 1], fill=rgb
-            )
-    return img
-
-
 def to_final(img, n):
     """Centre the rendered QR on a 1200x1200 white canvas. The render was
     made with cell = FINAL // (n+8), so modules stay perfectly uniform;
@@ -142,7 +73,7 @@ def build_piece(i):
     assigned = (i - 1) % 4
     state = min(assigned, n_bound - 1)
     r_grid, density, energies = q.solve_schrodinger(alpha, b, mass, state=state)
-    nodes = count_nodes(alpha, b, mass, state)
+    nodes = q.count_nodes(alpha, b, mass, state)
     matrix, version = q.build_matrix(payload)  # error-correction level H
     n = len(matrix)
     cell = FINAL // (n + 8)
@@ -152,9 +83,10 @@ def build_piece(i):
     for palette_name, palette_rgb in ((name, rgb), BLACK):
         for strength in STRENGTHS:
             img = to_final(
-                render_colored(matrix, r_grid, density, strength, palette_rgb, cell), n
+                q.render_qr(matrix, r_grid, density, strength, cell=cell,
+                            colour=palette_rgb), n
             )
-            if q._norm(strict_decode(img)) == q._norm(payload):
+            if q._norm(q.decode_png(img, strict=True)) == q._norm(payload):
                 used_palette, strength_used, final_img = palette_name, strength, img
                 break
         if final_img is not None:

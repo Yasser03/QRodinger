@@ -9,7 +9,6 @@ the phase structure the thermal |psi|**2 stills discard.
 """
 import numpy as np, os, sys
 from PIL import Image
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from pipeschrod_td.revival import HarmonicRevival
 from pipeschrod_td.phase import domain_color
 
