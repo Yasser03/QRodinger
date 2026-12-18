@@ -45,6 +45,22 @@ class VCardTests(unittest.TestCase):
             "BEGIN:VCARD\nVERSION:3.0\nEND:VCARD",
         )
 
+    def test_build_vcard_folds_long_unicode_properties_by_octets(self):
+        title = "研究者" * 30
+        vcard = qrodinger.build_vcard(title=title)
+        physical_lines = vcard.splitlines()
+
+        self.assertTrue(all(len(line.encode("utf-8")) <= 75 for line in physical_lines))
+        self.assertTrue(all(line.startswith(" ") for line in physical_lines[3:-1]))
+
+        unfolded = []
+        for line in physical_lines:
+            if line.startswith(" "):
+                unfolded[-1] += line[1:]
+            else:
+                unfolded.append(line)
+        self.assertIn(f"TITLE:{title}", unfolded)
+
 
 class QuantumTests(unittest.TestCase):
     def test_hash_to_potential_is_deterministic_and_bounded(self):
