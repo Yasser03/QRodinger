@@ -17,11 +17,11 @@ const CONFIG = {
 // from: true when the price is a starting point that a quote refines.
 const CAT = [
   {id:"digital", line:"portraits", name:"Digital commission", unit:49,
-   blurb:"Six Scattering Art variants from your photo. Choose your favourite; keep all six files."},
+   blurb:"Your chosen style made from your photo, name or date: four colourways to preview, keep your favourite in full resolution."},
   {id:"framed", line:"portraits", name:"Framed print", unit:99,
-   blurb:"The digital commission plus your chosen variant printed and framed."},
+   blurb:"The digital commission plus your chosen piece printed and framed."},
   {id:"journey", line:"portraits", name:"Full Journey", unit:149,
-   blurb:"Scattering variants, six Revival States stills with phase portraits, and a Vault for the original photo."},
+   blurb:"All eight styles made from you, six Revival States stills with phase portraits, and a Vault for the original photo."},
   {id:"heirloom", line:"portraits", name:"Vault Heirloom Edition", unit:139,
    blurb:"Framed print, printed certificate with its fingerprint code, the sealed Vault file and an opening guide."},
   {id:"gift10", line:"portraits", name:"Corporate gifts (10+ portraits)", unit:39, min:10,
@@ -51,7 +51,7 @@ const store = {get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{ret
                set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
 // ---- header and footer --------------------------------------------------
-const PAGES = [["index.html","Home"],["portraits.html","Portraits"],["business.html","Business & events"],
+const PAGES = [["index.html","Home"],["styles.html","Styles"],["portraits.html","Portraits"],["business.html","Business & events"],
   ["science.html","The science"],["pricing.html","Pricing"],["verify.html","Verify"]];
 const here = location.pathname.split("/").pop() || "index.html";
 const head = document.createElement("header");

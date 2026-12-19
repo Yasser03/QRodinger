@@ -27,6 +27,31 @@ Cornell system, GeV): E1 = 3.7944, E2 = 4.5636, E3 = 5.0491, E4 = 5.4462,
 E5 = 5.7963. Verified: OpenCV decodes this image back to the exact vCard,
 at 100% modulation depth.*
 
+## The art: Luminous (eight styles)
+
+`qrodinger-art` renders solutions of Schrödinger's equation as light. A name,
+a date, a message or a photo sets the quantum numbers, so every piece is
+unique and deterministic, and its parameters are returned for the registry.
+
+| Style | Physics |
+|---|---|
+| Wavefront Portrait | A matter wave propagated through the photo (paraxial Schrödinger equation); its wavefronts are the lines |
+| Quantum Mandala | 2D oscillator eigenstates whose angular momenta share a factor k: exact k-fold symmetry |
+| Light Trails | de Broglie–Bohm trajectories of colliding wavepackets around a well |
+| Silk Current | The Scattering probability current over a photo, as glowing streamlines |
+| Resonance | Degenerate eigenmodes of a square quantum billiard |
+| Quasicrystal | A free-particle eigenstate of n equal-energy plane waves |
+| Orbital Nebula | Hydrogen superpositions sampled as a cloud of stars |
+| Wave Ribbons | A 1D wavepacket's Re ψ and Im ψ through time, in perspective |
+
+```bash
+uv run qrodinger-art mandala --seed "Jane & Omar, 12 June 2027" --out art/
+uv run qrodinger-art wavefront --photo portrait.jpg --palette neon --out art/
+uv run qrodinger-art all --photo portrait.jpg --out art/      # every style
+uv run qrodinger-commission photo.jpg --slug jane --out orders/jane \
+    --products luminous --styles wavefront,mandala --variations 4
+```
+
 ## The art: Scattering & Revival
 
 QRodinger has grown a second life as **generative art**, after an

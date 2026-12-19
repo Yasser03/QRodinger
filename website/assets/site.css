@@ -41,6 +41,8 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 /* grids */
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair img{height:auto}
 .g6{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .svc{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:6px}
 .alt .svc{background:var(--bg)}

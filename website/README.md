@@ -7,7 +7,8 @@ outreach.
 
 | Page | Job |
 |---|---|
-| `index.html` | Positioning, the three service lines, the process, the variant gallery, proof (registry) |
+| `index.html` | Positioning, the three service lines, the process, the eight-style gallery, proof (registry) |
+| `styles.html` | The Luminous collection: eight styles, two samples each, the physics in one line, an order button per style |
 | `portraits.html` | Consumer commissions: tiers, Revival, privacy, FAQ |
 | `business.html` | Business cards, team batches, campaign codes, event station, why it scans |
 | `science.html` | The physics, measured accuracy, what is not claimed, workshops and exhibitions |
@@ -41,9 +42,11 @@ and confirm the 30-day photo deletion promise matches how fulfilment works.
 uv run python website/build.py
 ```
 
-This writes 640 px watermarked JPEG previews to `assets/previews/` and copies
-`registry/registry.json` to `data/registry.json`. Run it whenever a piece is
-added to the registry.
+This writes 640 px watermarked JPEG previews to `assets/previews/` (the
+registered pieces plus 16 Luminous samples rendered from sample names and the
+public-domain paintings in `sources/`) and copies `registry/registry.json` to
+`data/registry.json`. Run it whenever a piece is added to the registry or a
+style changes. It takes about a minute.
 
 ## Local preview
 

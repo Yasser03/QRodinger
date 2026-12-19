@@ -47,6 +47,30 @@ PIECES = [
 # QR pieces keep their mark in the quiet zone so they still scan.
 QR = {"es-003", "es-006", "es-010", "card-sample"}
 
+SRC = "website/sources/"
+PEARL = SRC + "vermeer-girl-with-a-pearl-earring.jpg"
+MONA = SRC + "leonardo-mona-lisa.jpg"
+# Luminous samples: (preview name, style, seed, photo or None, palette or None).
+# Seeds are sample names; every client's own name or photo gives a new piece.
+LUMINOUS = [
+    ("lum-wavefront-1", "wavefront", "Anna", PEARL, "neon"),
+    ("lum-wavefront-2", "wavefront", "Maya", MONA, "neon"),
+    ("lum-mandala-1", "mandala", "Baby Leo, 3 March", None, None),
+    ("lum-mandala-2", "mandala", "Jane & Omar, 12 June 2027", None, None),
+    ("lum-trails-1", "trails", "Baby Leo, 3 March", None, None),
+    ("lum-trails-2", "trails", "Acme Labs", None, None),
+    ("lum-silk-1", "silk", "Sofia", PEARL, None),
+    ("lum-silk-2", "silk", "Omar", MONA, None),
+    ("lum-resonance-1", "resonance", "Dr Amira Haddad", None, None),
+    ("lum-resonance-2", "resonance", "Acme Labs", None, None),
+    ("lum-quasicrystal-1", "quasicrystal", "Jane & Omar, 12 June 2027", None, None),
+    ("lum-quasicrystal-2", "quasicrystal", "Baby Leo, 3 March", None, None),
+    ("lum-orbital-1", "orbital", "Dr Amira Haddad", None, None),
+    ("lum-orbital-2", "orbital", "Baby Leo, 3 March", None, None),
+    ("lum-ribbons-1", "ribbons", "Jane & Omar, 12 June 2027", None, None),
+    ("lum-ribbons-2", "ribbons", "Dr Amira Haddad", None, None),
+]
+
 
 def _font(px):
     for name in ("DejaVuSans-Bold.ttf", "Arial Bold.ttf", "arialbd.ttf"):
@@ -58,7 +82,7 @@ def _font(px):
 
 
 def preview(src, dst, qr=False):
-    img = Image.open(src).convert("RGB")
+    img = src.convert("RGB") if isinstance(src, Image.Image) else Image.open(src).convert("RGB")
     img.thumbnail((SIZE, SIZE), Image.LANCZOS)
     d = ImageDraw.Draw(img, "RGBA")
     font = _font(max(12, img.width // 34))
@@ -83,11 +107,18 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, rel in PIECES:
         preview(ROOT / rel, OUT / f"{name}.jpg", qr=name in QR)
+    from qrodinger.art.luminous import render
+
+    for name, style, seed, photo, palette in LUMINOUS:
+        img, _ = render(style, seed, size=1000, palette=palette,
+                        photo=str(ROOT / photo) if photo else None)
+        preview(img, OUT / f"{name}.jpg")
+        print("rendered", name)
     shutil.copyfile(ROOT / "registry" / "registry.json",
                     ROOT / "website" / "data" / "registry.json")
     n = len(json.loads((ROOT / "website/data/registry.json").read_text())["records"])
     total = sum(p.stat().st_size for p in OUT.glob("*.jpg"))
-    print(f"{len(PIECES)} previews ({total // 1024} KB) + registry ({n} records)")
+    print(f"{len(PIECES) + len(LUMINOUS)} previews ({total // 1024} KB) + registry ({n} records)")
 
 
 if __name__ == "__main__":

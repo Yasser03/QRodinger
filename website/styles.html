@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose your style</title>
+<meta name="claude:search" content="Style catalogue for QRödinger art: eight styles, each computed from a real solution of Schrödinger's equation and personalised by a name, a date or a photo. Each style shows two sample pieces, what it suits, and the physics behind it in one line, with a button to order it.">
+<meta name="description" content="Eight art styles computed from Schrödinger's equation: Wavefront Portrait, Quantum Mandala, Light Trails, Silk Current, Resonance, Quasicrystal, Orbital Nebula and Wave Ribbons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<section class="band"><div class="in">
+  <h1>Eight styles. One equation. Yours alone.</h1>
+  <p class="lede">Every style below is a real solution of Schrödinger's equation, rendered as light. Your name, a date, a message or a photo sets its numbers, so no two pieces are ever the same. Pick the style you love; we make it from you.</p>
+  <p class="mute small">Samples below are made from sample names and from public-domain paintings. Previews are watermarked.</p>
+</div></section>
+<section class="band alt"><div class="in" id="styles"></div></section>
+<section class="band"><div class="in g2">
+  <div><h2>Not sure which?</h2><p>Order a Digital commission and tell us two favourites. You will see both before you choose, and you pay only for the one you keep.</p></div>
+  <div class="row" style="align-items:flex-start"><a class="btn" href="order.html">Start an order</a><a class="btn ghost" href="pricing.html">See prices</a></div>
+</div></section>
+</main>
+<script>{
+const S=[
+["wavefront","Wavefront Portrait","Your photo","A matter wave travels through your photo; its wavefronts bend around every feature and become the lines of your portrait. They glow with your photo's own light.","Portraits, couples, pets, memorials"],
+["mandala","Quantum Mandala","Your name or date","Superposed states of a quantum oscillator whose angular momenta share one number, which gives perfect k-fold symmetry. Your words choose the states.","Weddings, births, anniversaries"],
+["trails","Light Trails","Your name or date","The paths that particles follow, in Bohm's picture of quantum mechanics, as wavepackets collide around a hidden well and fan into light.","Celebrations, new beginnings, brands"],
+["silk","Silk Current","Your photo","The probability current of wavepackets crossing your photo's terrain, drawn as tens of thousands of glowing silk strands.","Places, homes, landscapes"],
+["resonance","Resonance","Your name or date","The still lines of a quantum drum: several modes with the same energy vibrate together, like sand on a Chladni plate.","Music lovers, offices, calm spaces"],
+["quasicrystal","Quasicrystal","Your name or date","Plane waves of equal energy from five, seven or twelve directions interfere into a pattern that never repeats, threaded with quantum vortices.","Statement walls, scientists, gifts"],
+["orbital","Orbital Nebula","Your name or date","Your own atom: a superposition of hydrogen states, sampled as a cloud of stars and coloured by its quantum phase.","Children's rooms, stargazers, chemists"],
+["ribbons","Wave Ribbons","Your name or date","A quantum wavepacket moving through a landscape, its real and imaginary parts traced through time as silk ribbons.","Movement, sport, journeys"]];
+document.getElementById("styles").innerHTML=S.map(([id,t,from,phys,suits])=>`<article class="g2" style="align-items:center;margin-bottom:48px">
+<div class="pair"><img src="assets/previews/lum-${id}-1.jpg" alt="${t}, sample 1" loading="lazy" width="640" height="640"><img src="assets/previews/lum-${id}-2.jpg" alt="${t}, sample 2" loading="lazy" width="640" height="640"></div>
+<div><h2>${t}</h2><p class="mute">Made from: ${from}</p><p>${phys}</p><p class="mute small">Suits: ${suits}</p><a class="btn" href="order.html">Order ${t}</a></div></article>`).join("")}</script>
+<script src="assets/site.js"></script>
+</body>
+</html>
