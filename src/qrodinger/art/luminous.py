@@ -118,9 +118,11 @@ STYLE_PALETTES = {
 
 
 def get_palette(palette, photo=None, style=None, rng=None):
+    names = STYLE_PALETTES.get(style, ["solstice"])
+    # always consume the draw, so choosing a palette never changes geometry
+    pick = names[int(rng.integers(len(names)))] if rng is not None else names[0]
     if palette is None:
-        names = STYLE_PALETTES.get(style, ["solstice"])
-        palette = names[int(rng.integers(len(names)))] if rng is not None else names[0]
+        palette = pick
     if isinstance(palette, Palette):
         return palette
     if palette == "photo":
@@ -199,14 +201,19 @@ class Light:
                          interpolation=cv2.INTER_CUBIC)
         self.buf += gain * np.clip(img, 0, None).reshape(-1, 3).T
 
-    def image(self, exposure=2.4, bloom=1.0, gamma=1.0, bg=None):
+    def image(self, exposure=2.4, bloom=1.0, gamma=1.0, bg=None, ref=None):
+        """Develop the light. ``ref`` fixes the exposure reference (videos
+        pass the final frame's, so brightness does not pump); the value
+        used is kept in ``self.ref``."""
         S = self.S
         img = self.buf.T.reshape(S, S, 3).astype(np.float32)
         hdr = img.copy()
         for sigma, k in ((0.0025, 0.9), (0.009, 0.55), (0.03, 0.35)):
             hdr += bloom * k * cv2.GaussianBlur(img, (0, 0), max(0.6, S * sigma))
         lum = hdr.mean(axis=2)
-        ref = np.percentile(lum[lum > 0], 99.6) if (lum > 0).any() else 1.0
+        if ref is None:
+            ref = float(np.percentile(lum[lum > 0], 99.6)) if (lum > 0).any() else 1.0
+        self.ref = ref
         out = 1.0 - np.exp(-exposure * hdr / max(ref, 1e-12))
         if bg is not None:  # faint coloured night behind the light
             yy, xx = np.mgrid[0:S, 0:S] / S - 0.5
@@ -214,6 +221,17 @@ class Light:
             out = out + (1 - out) * np.asarray(bg, np.float32) * 0.06 * vign
         out = np.clip(out, 0, 1) ** (1.0 / gamma)
         return Image.fromarray((out * 255 + 0.5).astype(np.uint8))
+
+
+_CACHE = {}  # expensive simulations, reused across video frames
+
+
+def _cached(key, compute, keep=4):
+    if key not in _CACHE:
+        if len(_CACHE) >= keep:
+            _CACHE.pop(next(iter(_CACHE)))
+        _CACHE[key] = compute()
+    return _CACHE[key]
 
 
 def _contours(Z, level):
@@ -270,7 +288,9 @@ def assoc_legendre(l, m, x):
 # --------------------------------------------------------------------------
 
 
-def mandala(seed, size=2000, palette=None, photo=None):
+def mandala(seed, size=2000, palette=None, photo=None, t=None, ref=None):
+    """``t`` overrides the seeded moment: energies are integers, so the
+    evolution is periodic in t with period 2 pi (a perfect video loop)."""
     rng, tag = rng_for(seed, "mandala")
     pal = get_palette(palette, photo, "mandala", rng)
     k = int(rng.integers(5, 13))
@@ -280,7 +300,8 @@ def mandala(seed, size=2000, palette=None, photo=None):
     modes = list(dict.fromkeys((int(rng.integers(0, 4)), int(k * s)) for s in steps))
     nmodes = len(modes)
     coef = rng.uniform(0.55, 1.0, nmodes) * np.exp(2j * np.pi * rng.random(nmodes))
-    t = float(rng.uniform(0, 2 * np.pi))
+    t_seed = float(rng.uniform(0, 2 * np.pi))
+    t = t_seed if t is None else float(t)
     emax = max(2 * p + abs(m) + 1 for p, m in modes)
     ext = np.sqrt(2 * emax) + 2.2
     G = 900
@@ -320,7 +341,9 @@ def mandala(seed, size=2000, palette=None, photo=None):
     L.field(glow[..., None] * pal(off + 0.2) * 0.012)
     params = {"style": "mandala", "seed_tag": tag, "symmetry": k,
               "modes_p_m": modes, "t": round(t, 4), "palette": pal.name}
-    return L.image(exposure=2.6, bg=pal(off)), params
+    img = L.image(exposure=2.6, bg=pal(off), ref=ref)
+    params["exposure_ref"] = L.ref
+    return img, params
 
 
 # --------------------------------------------------------------------------
@@ -334,9 +357,7 @@ def _tdse_kinetic(N, dt):
     return KX, KY, np.exp(-0.5j * (KX**2 + KY**2) * dt)
 
 
-def trails(seed, size=2000, palette=None, photo=None, particles=3200):
-    rng, tag = rng_for(seed, "trails")
-    pal = get_palette(palette, photo, "trails", rng)
+def _trails_sim(rng, photo, particles):
     N, dt = 400, 0.3
     x = np.arange(N)
     X, Y = np.meshgrid(x, x)
@@ -406,6 +427,21 @@ def trails(seed, size=2000, palette=None, photo=None, particles=3200):
         if s % rec == 0:
             traj[alive, s // rec, 0] = px[alive]
             traj[alive, s // rec, 1] = py[alive]
+    return {"traj": traj, "label": label, "N": N, "dt": dt, "npk": npk, "k0": k0,
+            "sigma": sigma, "depth": depth, "wr": wr, "steps": steps}
+
+
+def trails(seed, size=2000, palette=None, photo=None, particles=3200,
+           reveal=None, ref=None):
+    """``reveal`` in [0, 1] draws the trajectories only up to that fraction
+    of the run, with a glowing head: the frames of a reveal video."""
+    rng, tag = rng_for(seed, "trails")
+    pal = get_palette(palette, photo, "trails", rng)
+    sim = _cached(("trails", seed_bytes(seed), photo, particles),
+                  lambda: _trails_sim(rng, photo, particles))
+    traj, label, N, dt = sim["traj"], sim["label"], sim["N"], sim["dt"]
+    npk, k0, sigma, steps = sim["npk"], sim["k0"], sim["sigma"], sim["steps"]
+    depth, wr = sim["depth"], sim["wr"]
     L = Light(size)
     scale_px = size / N
     T = traj.shape[1]
@@ -415,6 +451,11 @@ def trails(seed, size=2000, palette=None, photo=None, particles=3200):
     w = np.tile(ramp, particles)
     valid = ~np.isnan(pts[:-1, 0]) & ~np.isnan(pts[1:, 0])
     valid[np.arange(1, particles) * T - 1] = False
+    if reveal is not None:  # the fade-in hides the first ~18%: start there
+        cut = (0.18 + 0.82 * float(reveal)) * (T - 1)
+        tidx = np.tile(np.arange(T, dtype=float), particles)
+        valid &= tidx[1:] <= cut
+        w = w * (1.0 + 2.5 * np.exp(-(((cut - tidx) / (0.03 * T)) ** 2)))
     good = ~np.isnan(pts[:, 0])
     pts[~good] = 0.0
     L.polylines(pts, rgb, 0.5 * w, valid)
@@ -424,7 +465,9 @@ def trails(seed, size=2000, palette=None, photo=None, particles=3200):
               "steps": steps, "dt": dt, "particles": particles,
               "terrain": "photo" if photo is not None else "free",
               "palette": pal.name}
-    return L.image(exposure=3.2, bloom=0.9, bg=pal(0.6)), params
+    img = L.image(exposure=3.2, bloom=0.9, bg=pal(0.6), ref=ref)
+    params["exposure_ref"] = L.ref
+    return img, params
 
 
 # --------------------------------------------------------------------------
@@ -547,12 +590,15 @@ def resonance(seed, size=2000, palette=None, photo=None):
 # --------------------------------------------------------------------------
 
 
-def quasicrystal(seed, size=2000, palette=None, photo=None):
+def quasicrystal(seed, size=2000, palette=None, photo=None, theta0=0.0, ref=None,
+                 phase_weight=0.4):
     """psi = sum_j exp(i k_j . r + i phi_j) with |k_j| equal and the k_j in
     an n-fold star: every term has the same energy k^2/2, so psi is an exact
     stationary state of the free Schrödinger equation. For n = 5, 7, 8, ...
     the interference is quasiperiodic, and its zeros are quantum vortices.
-    A Gaussian envelope makes it a finite medallion."""
+    A Gaussian envelope makes it a finite medallion. Time evolution
+    multiplies psi by exp(-iEt): the density stays still while the phase
+    lines advance by E t; ``theta0`` = E t (period pi for the line set)."""
     rng, tag = rng_for(seed, "quasicrystal")
     pal = get_palette(palette, photo, "quasicrystal", rng)
     n = int(rng.choice([5, 7, 8, 9, 10, 12]))
@@ -580,7 +626,7 @@ def quasicrystal(seed, size=2000, palette=None, photo=None):
             paths.append(line * to_px)
             cols.append(pal(off + 0.08 * i))
             wts.append(0.6 * e)
-    for j, theta in enumerate(np.linspace(0, np.pi, 4)[:-1]):
+    for j, theta in enumerate(np.linspace(0, np.pi, 4)[:-1] + theta0):
         F = np.real(psi * np.exp(-1j * theta))
         for line in _contours(F, 0.0):
             e = _bilinear(env, line[:, 0], line[:, 1])
@@ -589,12 +635,14 @@ def quasicrystal(seed, size=2000, palette=None, photo=None):
                 continue
             paths.append(line * to_px)
             cols.append(pal(off + 0.55 + 0.1 * j))
-            wts.append(0.4 * e * np.clip(a * 2, 0, 1))
+            wts.append(phase_weight * e * np.clip(a * 2, 0, 1))
     L.paths(paths, cols, wts)
     L.field(((A * env) ** 2)[..., None] * pal(off + 0.3) * 0.006)
     params = {"style": "quasicrystal", "seed_tag": tag, "fold": n,
               "k": round(k, 3), "rotation": round(rot, 4), "palette": pal.name}
-    return L.image(exposure=2.5, bloom=1.0, bg=pal(off)), params
+    img = L.image(exposure=2.5, bloom=1.0, bg=pal(off), ref=ref)
+    params["exposure_ref"] = L.ref
+    return img, params
 
 
 # --------------------------------------------------------------------------
@@ -655,7 +703,8 @@ def orbital(seed, size=2000, palette=None, photo=None, stars=1_500_000):
 # --------------------------------------------------------------------------
 
 
-def ribbons(seed, size=2000, palette=None, photo=None):
+def ribbons(seed, size=2000, palette=None, photo=None, reveal=None, ref=None):
+    """``reveal`` in [0, 1] draws the time slices up to that fraction."""
     rng, tag = rng_for(seed, "ribbons")
     pal = get_palette(palette, photo, "ribbons", rng)
     N = 1024
@@ -683,6 +732,9 @@ def ribbons(seed, size=2000, palette=None, photo=None):
     L = Light(size)
     paths, cols, wts = [], [], []
     for i, f in enumerate(F):
+        grow = 1.0 if reveal is None else float(np.clip(reveal * slices - i, 0, 1))
+        if grow <= 0:
+            continue
         s = i / (slices - 1)
         depth = 0.45 + 0.75 * s  # far (small) to near (large)
         cx = 0.5 * size
@@ -693,12 +745,14 @@ def ribbons(seed, size=2000, palette=None, photo=None):
             ys = base - part * 0.16 * size * depth
             paths.append(np.stack([xs, ys], 1))
             cols.append(pal(0.15 + 0.6 * s + shift))
-            wts.append((0.15 + 0.55 * s) * (0.03 + amp / amp.max()) ** 0.7)
+            wts.append(grow * (0.15 + 0.55 * s) * (0.03 + amp / amp.max()) ** 0.7)
     L.paths(paths, cols, wts)
     params = {"style": "ribbons", "seed_tag": tag, "potential": kind,
               "x0": round(x0, 3), "k0": round(k0, 2), "sigma": round(s0, 3),
               "slices": slices, "palette": pal.name}
-    return L.image(exposure=2.3, bloom=1.1, bg=pal(0.4)), params
+    img = L.image(exposure=2.3, bloom=1.1, bg=pal(0.4), ref=ref)
+    params["exposure_ref"] = L.ref
+    return img, params
 
 
 # --------------------------------------------------------------------------
@@ -706,7 +760,8 @@ def ribbons(seed, size=2000, palette=None, photo=None):
 # --------------------------------------------------------------------------
 
 
-def wavefront(seed, size=2000, palette=None, photo=None, lines=56, subject="bright"):
+def wavefront(seed, size=2000, palette=None, photo=None, lines=56, subject="bright",
+              reveal=None, ref=None):
     """The paraxial wave equation is Schrödinger's equation with distance z
     as time: i dpsi/dz = -(1/2k) d2psi/dx2 + V psi. A plane wave enters the
     photo, whose brightness is the potential V = +beta * L, and is
@@ -714,7 +769,8 @@ def wavefront(seed, size=2000, palette=None, photo=None, lines=56, subject="brig
     Re(psi e^{i kappa z}) = 0, bend and crowd around every feature of the
     face. The geometry of each line is the computed wave; the one display
     rule is that a line glows with the photo's own brightness beneath it,
-    so the subject stays legible."""
+    so the subject stays legible. ``reveal`` in [0, 1] draws only what the
+    wave has reached: the frames of a sweep video."""
     if photo is None:
         raise ValueError("wavefront needs a photo")
     from PIL import ImageOps
@@ -741,21 +797,24 @@ def wavefront(seed, size=2000, palette=None, photo=None, lines=56, subject="brig
     # tilted fronts: a whole number of periods across, so the periodic
     # transverse grid has no seam
     tilt = 2 * np.pi * int(rng.integers(-int(0.5 * lines), int(0.5 * lines) + 1)) / N
-    x = np.arange(N)
-    kx = 2 * np.pi * np.fft.fftfreq(N)
-    prop = np.exp(-0.5j * kx**2 / k)  # dz = 1
-    psi = np.exp(1j * tilt * x).astype(complex)
-    field = np.empty((N, N), complex)
+    def propagate():
+        x = np.arange(N)
+        kx = 2 * np.pi * np.fft.fftfreq(N)
+        prop = np.exp(-0.5j * kx**2 / k)  # dz = 1
+        psi = np.exp(1j * tilt * x).astype(complex)
+        field = np.empty((N, N), complex)
     # V = +beta * L: a repulsive potential defocuses, so the wave forms no
     # caustics (an attractive one lenses, rays cross, and the crossing
     # interference ripples every line). exp(-i V dz/2) per half step.
-    for z in range(N):
-        psi *= np.exp(-0.5j * beta * V_img[z])
-        psi = np.fft.ifft(prop * np.fft.fft(psi))
-        psi *= np.exp(-0.5j * beta * V_img[z])
-        field[z] = psi
-    field = np.rot90(field, -turns)
-    zz = np.rot90(np.broadcast_to(np.arange(N)[:, None], (N, N)), -turns)
+        for z in range(N):
+            psi *= np.exp(-0.5j * beta * V_img[z])
+            psi = np.fft.ifft(prop * np.fft.fft(psi))
+            psi *= np.exp(-0.5j * beta * V_img[z])
+            field[z] = psi
+        return np.rot90(field, -turns)
+
+    field = _cached(("wavefront", seed_bytes(seed), photo, lines, subject), propagate)
+    zz = np.rot90(np.broadcast_to(np.arange(N, dtype=float)[:, None], (N, N)), -turns)
     kappa = 2 * np.pi * lines / N
     F = np.real(field * np.exp(1j * kappa * zz))
     off = float(rng.random())
@@ -767,15 +826,25 @@ def wavefront(seed, size=2000, palette=None, photo=None, lines=56, subject="brig
         sub = _bilinear(glow, sx, sy)
         if sub.max() < 0.12:
             continue
+        wt = np.clip((sub - 0.04) / 0.96, 0, 1) ** 1.25
+        if reveal is not None:  # only what the wave has reached, front aglow
+            z = _bilinear(zz, sx, sy)
+            front = float(reveal) * (N + 40) - 20
+            wt = wt * np.clip((front - z) / 8 + 0.5, 0, 1) * (
+                1 + 2.0 * np.exp(-(((z - front) / 10) ** 2)))
+            if wt.max() <= 0:
+                continue
         paths.append(line * to_px)
         cols.append(pal(off + 0.7 * sx / N + 0.45 * sy / N + 0.2 * sub))
-        wts.append(np.clip((sub - 0.04) / 0.96, 0, 1) ** 1.25)
+        wts.append(wt)
     L.paths(paths, cols, wts)
     params = {"style": "wavefront", "seed_tag": tag, "grid": N,
               "direction_quarter_turns": turns, "beta_phase_total_pi":
               round(beta * N / np.pi, 2), "k": k, "lines": lines,
               "subject": subject, "palette": pal.name}
-    return L.image(exposure=2.6, bloom=0.8, bg=pal(off)), params
+    img = L.image(exposure=2.6, bloom=0.8, bg=pal(off), ref=ref)
+    params["exposure_ref"] = L.ref
+    return img, params
 
 
 STYLES = {
@@ -791,10 +860,11 @@ STYLES = {
 NEEDS_PHOTO = {"silk", "wavefront"}
 
 
-def render(style, seed, size=2000, palette=None, photo=None):
-    """Render one piece. Returns (PIL image, params)."""
+def render(style, seed, size=2000, palette=None, photo=None, **extra):
+    """Render one piece. Returns (PIL image, params). ``extra`` passes
+    style options such as ``t``, ``theta0``, ``reveal`` and ``ref``."""
     fn = STYLES[style]
-    kwargs = {"size": size, "photo": photo}
+    kwargs = {"size": size, "photo": photo, **extra}
     if palette is not None:
         kwargs["palette"] = palette
     return fn(seed, **kwargs)

@@ -27,6 +27,7 @@ qrodinger = "qrodinger.cli:main"
 qrodinger-commission = "qrodinger.commissions:main"
 qrodinger-vault = "qrodinger.vault:main"
 qrodinger-art = "qrodinger.art.luminous:main"
+qrodinger-video = "qrodinger.art.motion:main"
 
 [build-system]
 requires = ["hatchling"]

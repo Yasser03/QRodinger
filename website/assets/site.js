@@ -40,7 +40,7 @@ const CAT = [
    blurb:"Print set of a registered collection with wall texts on the physics, for a museum, library or department."},
 ];
 const ADDONS = [
-  {id:"video", name:"15-second Reveal video", unit:20, for:["digital","framed","journey"]},
+  {id:"video", name:"Video of your piece (loop or reveal)", unit:20, for:["digital","framed","journey"]},
   {id:"vault", name:"Vault for the original photo", unit:25, for:["digital","framed"]},
   {id:"rush", name:"Rush (48 hours)", pct:25, for:["digital","framed","journey","card","team","brand"]},
 ];

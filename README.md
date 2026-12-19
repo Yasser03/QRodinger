@@ -52,6 +52,18 @@ uv run qrodinger-commission photo.jpg --slug jane --out orders/jane \
     --products luminous --styles wavefront,mandala --variations 4
 ```
 
+**Videos** (`qrodinger-video`, H.264 MP4 for social media). Each frame is the
+physics at a later moment: the Mandala evolves through one full period (a
+perfect loop, since its energies are integers), the Quasicrystal's phase
+flows over its still density (a perfect loop), and Light Trails, Wavefront
+Portrait and Wave Ribbons are revealed as the simulation runs.
+
+```bash
+uv run qrodinger-video mandala --seed "Baby Leo, 3 March" --out mandala.mp4
+uv run qrodinger-video wavefront --photo portrait.jpg --palette neon --out portrait.mp4
+uv run qrodinger-video trails --seed "Acme Labs" --vertical --out reel.mp4  # 1080x1920
+```
+
 ## The art: Scattering & Revival
 
 QRodinger has grown a second life as **generative art**, after an

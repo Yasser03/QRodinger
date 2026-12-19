@@ -13,3 +13,6 @@ build/
 .ruff_cache/
 qrodinger_batch/
 website/dist/
+
+# rendered marketing videos (large; kept out of git)
+marketing/
