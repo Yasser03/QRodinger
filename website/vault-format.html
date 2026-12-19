@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault format</title>
+<meta name="claude:search" content="Public specification of the QRödinger Vault container format QRV1: the JSON fields, the PBKDF2 key derivation, the AES-256-GCM encryption and a short script that opens a vault without any QRödinger software.">
+<meta name="description" content="The open QRV1 Vault format: how a QRödinger Vault is sealed, and how to open one with standard tools, independent of QRödinger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<section class="band"><div class="in">
+  <h1>The Vault format (QRV1)</h1>
+  <p class="lede">A QRödinger Vault is a standard, documented container. Anyone holding the file and the passphrase can open it with ordinary cryptography tools: your photo never depends on us.</p>
+</div></section>
+<section class="band alt"><div class="in g2">
+  <div>
+    <h2>The container</h2>
+    <p>A <code>.qrvault</code> file is JSON:</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td><code>magic</code></td><td>always <code>"QRV1"</code></td></tr>
+      <tr><td><code>cipher</code></td><td><code>"AES-256-GCM"</code></td></tr>
+      <tr><td><code>kdf</code></td><td><code>"PBKDF2-SHA256"</code></td></tr>
+      <tr><td><code>iterations</code></td><td>PBKDF2 iterations (600,000 for new vaults; older ones 310,000)</td></tr>
+      <tr><td><code>fingerprint</code></td><td>the artwork's 64-hex scattering fingerprint (public; printed on your certificate)</td></tr>
+      <tr><td><code>salt</code></td><td>16 random bytes, base64</td></tr>
+      <tr><td><code>iv</code></td><td>12 random bytes, base64</td></tr>
+      <tr><td><code>mime</code>, <code>name</code></td><td>the original file's type and name</td></tr>
+      <tr><td><code>ciphertext</code></td><td>base64 of the ciphertext followed by its 16-byte GCM tag</td></tr>
+    </tbody></table></div>
+  </div>
+  <div>
+    <h2>Sealing and opening</h2>
+    <ol>
+      <li><b>Key</b> = PBKDF2-HMAC-SHA256 of the UTF-8 bytes of <code>passphrase + "\0" + fingerprint</code>, with <code>salt</code> and <code>iterations</code>, 32 bytes long.</li>
+      <li><b>Associated data</b> = the UTF-8 bytes of <code>"QRV1:" + fingerprint</code>.</li>
+      <li><b>Decrypt</b> <code>ciphertext</code> with AES-256-GCM using the key, <code>iv</code> and the associated data. A wrong passphrase or any changed byte fails the GCM tag check.</li>
+    </ol>
+    <p>The fingerprint adds no secrecy: it binds the vault to its artwork. <b>The passphrase is the security</b>, so it must be long (four random words or more). There is no recovery.</p>
+  </div>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Open a vault with Python, no QRödinger software</h2>
+  <p class="mute">Needs Python 3 and the <code>cryptography</code> package (<code>pip install cryptography</code>).</p>
+  <p><button class="btn ghost" type="button" id="copy-script">Copy script</button></p>
+<pre id="script"><code>import base64, getpass, hashlib, json, sys
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+
+box = json.load(open(sys.argv[1]))                 # your .qrvault file
+assert box["magic"] == "QRV1"
+fp = box["fingerprint"]
+key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32,
+                 salt=base64.b64decode(box["salt"]),
+                 iterations=int(box["iterations"])
+                 ).derive((getpass.getpass("Passphrase: ") + "\0" + fp).encode())
+data = AESGCM(key).decrypt(base64.b64decode(box["iv"]),
+                           base64.b64decode(box["ciphertext"]),
+                           ("QRV1:" + fp).encode())
+open(sys.argv[2], "wb").write(data)                # the restored photo
+print("restored", sys.argv[2], "sha256", hashlib.sha256(data).hexdigest())</code></pre>
+  <p class="mute small">Save it as <code>open_vault.py</code> and run <code>python open_vault.py photo.qrvault restored.jpg</code>.</p>
+</div></section>
+<script>{const b=document.getElementById("copy-script");b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("script").innerText);b.textContent="Copied"}catch{getSelection().selectAllChildren(document.getElementById("script"))}})}</script>
+</main>
+<script src="assets/site.js"></script>
+</body>
+</html>

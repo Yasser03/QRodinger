@@ -72,6 +72,9 @@ textarea{min-height:110px}
 .bad{color:var(--acc);font-weight:700}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;margin:10px 0}
 code{font-size:14px;overflow-wrap:anywhere;color:var(--ice)}
+pre{overflow-x:auto;max-width:100%;background:#141418;border:1px solid var(--line);border-radius:6px;padding:16px}
+pre code{overflow-wrap:normal;white-space:pre}
+td:first-child code{overflow-wrap:normal;white-space:nowrap}
 details{border-bottom:1px solid var(--line);padding:14px 0}
 summary{cursor:pointer;font-weight:600;min-height:28px}
 .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}

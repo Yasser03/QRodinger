@@ -1,6 +1,6 @@
 # QRödinger Vault Certificate 📜
 
-*Printed on the back of every Heirloom Edition frame. Fields in [brackets] are filled per piece.*
+*Printed on the back of every Heirloom Edition frame. Fields in [brackets] are filled per piece; [website] is the live site's address.*
 
 ---
 
@@ -34,7 +34,7 @@ To open the Vault you need three things:
 3. **This fingerprint**: also recorded in the public Registry.
 
 Verify the chain, artwork ↔ fingerprint ↔ container:
-github.com/Yasser03/QRodinger/tree/main/registry
+[website]/verify.html#[Registry ID]
 
 The Vault format is open and documented; your vault never depends on us. The
 artwork alone cannot restore the photograph. Only the sealed container,

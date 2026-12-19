@@ -19,7 +19,8 @@ portraits and keepsakes, business and events, and science outreach.
 | `science.html` | The physics behind each style, measured accuracy, what is not claimed, workshops and exhibitions |
 | `pricing.html` | Full price table and the quote builder |
 | `order.html` | Enquiry form, prefilled from the quote; no photo or payment fields |
-| `verify.html` | Registry check by energies or fingerprint; in-browser decoding of a dropped code (ZXing WebAssembly) |
+| `verify.html` | Registry check by energies or fingerprint; deep links (`verify.html#ES-003`) used by certificates and registry records; in-browser decoding of a dropped code (ZXing WebAssembly) |
+| `vault-format.html` | The public QRV1 Vault specification and a short script that opens a vault with standard Python tools, so a customer's vault never depends on QRödinger |
 | `privacy.html` | Privacy notice (draft; needs a UK GDPR review before launch) |
 
 Prices live in one place: the `CAT` and `ADDONS` arrays at the top of

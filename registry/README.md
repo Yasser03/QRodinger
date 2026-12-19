@@ -15,7 +15,7 @@ with the same code, is not in this book.
 - the potential family and number of bound states
 - the bound-state energies E1–E5 (where the piece has a spectrum)
 - a 12-character registry fingerprint
-- a link to where the piece lives in this repository
+- a link to the piece's record on the website's Verify page (`verify.html#<ID>`)
 
 ---
 

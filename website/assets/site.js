@@ -65,7 +65,7 @@ const foot = document.createElement("footer");
 foot.className = "band foot";
 foot.innerHTML = `<div class="in"><div>QRödinger: art and QR codes computed from solutions of Schrödinger's equation.<br>
 Classical computer simulations; no quantum hardware is involved.</div>
-<div><a href="privacy.html">Privacy</a> · <a href="verify.html">Verify a piece</a><br>
+<div><a href="privacy.html">Privacy</a> · <a href="verify.html">Verify a piece</a> · <a href="vault-format.html">Vault format</a><br>
 © 2026 Yasser Mustafa. All rights reserved.</div></div>`;
 document.body.append(foot);
 
@@ -156,9 +156,20 @@ if (vlist) {
     const hit = R.find(r => (r.energies.length && r.energies.length === nums.length && r.energies.every((e,i) => Math.abs(e - nums[i]) < 5e-5)) || (fp.length === 12 && r.fingerprint === fp));
     $("#v-result").innerHTML = !raw ? "" : hit ? `<p class="ok">Registered QRödinger piece</p>${card(hit)}` : `<p class="bad">No registered piece matches.</p>`;
   };
-  fetch("data/registry.json").then(r => r.json()).then(d => { R = d.records; $("#v-count").textContent = R.length; render(); verify(); })
+  // Deep link: verify.html#ES-003 opens that piece's record (printed
+  // certificates and registry records link here).
+  const showHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const hit = R.find(r => r.id.toLowerCase() === id.toLowerCase());
+    if (!hit) return;
+    $("#v-search").value = hit.id;
+    render();
+    $("#v-result").innerHTML = `<p class="ok">Registered QRödinger piece</p>${card(hit)}`;
+  };
+  fetch("data/registry.json").then(r => r.json()).then(d => { R = d.records; $("#v-count").textContent = R.length; render(); verify(); showHash(); })
     .catch(() => { vlist.innerHTML = `<p class="bad">The registry could not be loaded.</p>`; });
   $("#v-search").addEventListener("input", render);
+  addEventListener("hashchange", showHash);
   $("#v-q").addEventListener("input", verify);
 
   // Drop a QRödinger code: decode it in the browser (ZXing WASM), then derive the
