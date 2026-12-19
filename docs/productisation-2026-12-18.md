@@ -1,6 +1,6 @@
 # QRodinger — Productisation (Phase 5) 📦
 
-> 📌 **Snapshot of 18 December 2026.** Paths, prices and decisions are as of that date; the [README](../README.md) and the [commercial plan](commercial-plan.md) describe the current state.
+> 📌 **Snapshot of 18 December 2026.** Paths and decisions are as of that date; the [README](../README.md) and the [roadmap](roadmap.md) describe the current state.
 
 Date: 18 December 2026
 
@@ -64,14 +64,7 @@ zero (they are non-negative by definition) with a regression test.
 
 ---
 
-## 🛠️ Tier mapping (existing prices, unchanged)
-
-| Tier | Delivery |
-|---|---|
-| Digital [price removed] | Scattering variants (choose 1, keep all 6 files) |
-| Framed [price removed] | + print of the chosen variant (print itself still arranged manually) |
-| Full Journey [price removed] | + Revival stills & phase portraits + Vault included |
-| Vault add-on [price removed] / Heirloom [price removed] | As decided 16 Dec; Heirloom certificate data = `traits.json` fingerprint + hashes |
+## 🖨️ Print guidance
 
 Print guidance in DELIVERY.md is honest: 1500 px is crisp to
 ≈13 cm at 300 dpi (≈25 cm at 150 dpi); larger prints need a

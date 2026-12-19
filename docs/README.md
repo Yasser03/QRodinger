@@ -8,7 +8,7 @@
 
 | Document | What it covers |
 |------|---------|
-| [Commercial plan](commercial-plan.md) | What the code does, the audit, enhancements, services and pricing, the website, protecting the IP, the roadmap |
+| [Roadmap](roadmap.md) | What the code does, the audit, enhancements ranked by value, how the work is protected, what comes next |
 | [Scientific validation](validation-2026-12-18.md) | What is measured, the validated Revival engine, and what may and may not be claimed |
 | [Vault security review](security-review-2026-12-18.md) | The QRV1 construction, what was tested, and the conditions on how the Vault is sold |
 
@@ -17,7 +17,7 @@
 ## 🗂️ Phase Reports (18 December 2026)
 
 Snapshots of the work as it happened. Paths and decisions in them are as of
-that date; the [README](../README.md) and the commercial plan describe the
+that date; the [README](../README.md) and the [roadmap](roadmap.md) describe the
 current state.
 
 | Phase | Report |
@@ -27,7 +27,6 @@ current state.
 | 4 | [Vault security review](security-review-2026-12-18.md) |
 | 5 | [Productisation](productisation-2026-12-18.md) |
 | 6 | [Website evaluation](website-evaluation-2026-12-18.md) |
-| 7 | [Launch plan](launch-2026-12-18.md) |
 
 ---
 

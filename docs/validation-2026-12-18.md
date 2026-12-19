@@ -1,6 +1,6 @@
 # QRodinger — Scientific Validation Report (Phase 3) 🔬
 
-> 📌 **Snapshot of 18 December 2026.** Paths, prices and decisions are as of that date; the [README](../README.md) and the [commercial plan](commercial-plan.md) describe the current state.
+> 📌 **Snapshot of 18 December 2026.** Paths and decisions are as of that date; the [README](../README.md) and the [roadmap](roadmap.md) describe the current state.
 
 Date: 18 December 2026
 Environment: clean Python 3.12 virtual environment on the development

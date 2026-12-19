@@ -3,9 +3,8 @@
 **The Static Site That Sells the Studio**
 
 Plain HTML, one stylesheet and one script: no framework, no server, and no
-build step beyond regenerating the preview images. It sells the three service
-lines in the [commercial plan](../docs/commercial-plan.md): portraits and
-keepsakes, business and events, and science outreach.
+build step beyond regenerating the preview images. It sells three service lines:
+portraits and keepsakes, business and events, and science outreach.
 
 ---
 
@@ -76,7 +75,7 @@ cuts of the `qrodinger-video` renders.
 - Only 640 px watermarked previews and 720 px videos are published; print-quality files never touch the site.
 - QR previews keep their mark in the quiet zone, so they still scan: that is their point as proof.
 - The Verify page shows that a piece matches its record without handing out the generator: decoding runs in the browser and only reads the payload.
-- The repository itself still holds full-resolution pieces; see "Protecting the IP" in the commercial plan.
+- The repository itself still holds full-resolution pieces; see "Protecting the Work" in the [roadmap](../docs/roadmap.md).
 
 ---
 

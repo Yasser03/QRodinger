@@ -1,6 +1,6 @@
 # QRodinger — Website Evaluation (Phase 6) 🌐
 
-> 📌 **Snapshot of 18 December 2026.** Paths, prices and decisions are as of that date; the [README](../README.md) and the [commercial plan](commercial-plan.md) describe the current state.
+> 📌 **Snapshot of 18 December 2026.** Paths and decisions are as of that date; the [README](../README.md) and the [roadmap](roadmap.md) describe the current state.
 
 Date: 18 December 2026
 
@@ -12,7 +12,7 @@ Two known defects on the existing public-facing assets outranked
 any new build:
 
 1. **Service page** carried an internal launch-strategy section
-   (Etsy / Ko-fi / Fiverr / print-on-demand cards with fee and reach
+   (internal channel and fee commentary
    commentary). Removed in full, both languages — the page is now
    safe to share when the owner chooses.
 2. **In-browser App** ran the legacy Revival mathematics (extent
@@ -38,7 +38,7 @@ against what the two Spaces already do:
 
 | | Spaces (current) | Dedicated site (Next.js + FastAPI + Stripe) |
 |---|---|---|
-| Cost | [price removed] | Domain + hosting ≈ [price removed]/mo, plus build time (days) and ongoing maintenance |
+| Cost | None | Domain, hosting, build time (days) and ongoing maintenance |
 | Photo privacy | Perfect: all computation in the visitor's browser, photo never uploaded | Server-side generation would upload customer photos (privacy + storage duties); client-side keeps parity but then the backend adds little |
 | Payments | None — ordering via the Academy Facebook Page conversation (already the decided channel) | Stripe checkout, automated delivery |
 | Trust surface | Muse-hosted link; no custom domain | Own domain, full branding, analytics, SEO |

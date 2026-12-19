@@ -246,18 +246,9 @@ uv run qrodinger-vault decrypt photo.qrvault - restored.jpg
 
 ## 💼 Services
 
-QRödinger is sold as portraits and keepsakes, business and event codes, and
-science outreach. The sales website lives in [website/](website/), the
-service description in [service/](service/), and prices, strategy and
-decisions in the [commercial plan](docs/commercial-plan.md).
-
-| Line | From |
-|------|---------|
-| Portrait commissions (pay after preview) | [price removed] |
-| Quantum business card | [price removed] |
-| Team cards | [price removed] per person + [price removed] setup |
-| Outreach workshop | [price removed] |
-| Live eigenportrait station | [price removed] per day |
+QRödinger is offered as portraits and keepsakes, business and event codes,
+and science outreach. The sales website lives in [website/](website/) and the
+service description in [service/](service/); prices are on the website.
 
 ---
 
@@ -306,7 +297,7 @@ registry/               certificate registry (JSON and a verify page)
 vault/                  Vault documentation and Heirloom texts
 website/                the static sales website
 service/                the commission service
-docs/                   reports, the commercial plan, illustrations
+docs/                   reports, the roadmap, illustrations
 examples/               verified sample codes
 ```
 
@@ -333,7 +324,7 @@ CI runs the suite on Python 3.10 – 3.13, lints, builds the wheel and smoke-tes
 - **[Documentation index](docs/README.md)** - every report and plan in one place.
 - **[Scientific validation](docs/validation-2026-12-18.md)** - what is measured and what may be claimed.
 - **[PipeSchrod-TD](src/pipeschrod_td/README.md)** - the time-dependent engines.
-- **[Commercial plan](docs/commercial-plan.md)** - services, pricing, roadmap and IP.
+- **[Roadmap](docs/roadmap.md)** - audit findings, enhancements and how the work is protected.
 - **[Website](website/README.md)** - how the sales site is built and deployed.
 
 ---

@@ -53,14 +53,12 @@ other's containers.
 
 ---
 
-## 💷 Packaging
+## 📦 Offers
 
-| Offer | Price |
-|------|---------|
-| Vault add-on to any commission | [price removed] (included in Full Journey) |
-| Heirloom Edition: framed print, printed certificate, container and opening guide | [price removed] |
+- **Vault add-on** to any commission (included in the Full Journey).
+- **Heirloom Edition**: framed print, printed certificate, the container and a one-page opening guide.
 
-The Heirloom texts are in [`heirloom/`](heirloom/).
+Prices are on the website. The Heirloom texts are in [`heirloom/`](heirloom/).
 
 ---
 

@@ -18,19 +18,19 @@ on the website's Styles page, or in the
 
 ---
 
-## 💷 Prices
+## 📦 Packages
 
-| Package | What you get | Price |
-|------|---------|---------|
-| **Digital commission** | One style, four colourways to preview; keep your favourite at 2000 × 2000 px | **[price removed]** |
-| **Framed print** | The digital commission plus your piece printed and framed | **[price removed]** |
-| **Full Journey** | All eight styles, six Revival States stills with phase portraits, and a Vault for the original photo | **[price removed]** |
-| Video of your piece | A loop or a reveal, ready for social media | [price removed] |
-| Vault | Your original photo sealed under your passphrase | [price removed] (included in Full Journey) |
-| Vault Heirloom Edition | Framed print, printed certificate, the Vault and an opening guide | [price removed] |
+| Package | What you get |
+|------|---------|
+| **Digital commission** | One style, four colourways to preview; keep your favourite at 2000 × 2000 px |
+| **Framed print** | The digital commission plus your piece printed and framed |
+| **Full Journey** | All eight styles, six Revival States stills with phase portraits, and a Vault for the original photo |
+| Video of your piece | A loop or a reveal, ready for social media |
+| Vault | Your original photo sealed under your passphrase |
+| Vault Heirloom Edition | Framed print, printed certificate, the Vault and an opening guide |
 
-**Pay after preview:** you pay only for the piece you keep. Business, event
-and education services are priced on the website.
+**Pay after preview:** you pay only for the piece you keep. Prices are on the
+website, together with business, event and education services.
 
 ---
 
