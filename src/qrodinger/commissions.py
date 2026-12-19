@@ -68,8 +68,35 @@ def build_revival(photo, outdir, size=1500, modes=100, grid=1024):
     return made, info
 
 
+LUMINOUS_DEFAULT = ("wavefront", "silk", "mandala", "trails")
+
+
+def build_luminous(photo, outdir, slug, styles=LUMINOUS_DEFAULT, variations=1,
+                   size=2000):
+    """Luminous pieces seeded by the photo's own bytes (variation i adds
+    "#i" to the seed). Returns (file names, list of params)."""
+    from .art.luminous import STYLES, render
+
+    os.makedirs(outdir, exist_ok=True)
+    with open(photo, "rb") as f:
+        data = f.read()
+    made, params = [], []
+    for style in styles:
+        if style not in STYLES:
+            raise ValueError(f"unknown luminous style {style!r}")
+        for i in range(variations):
+            seed = data if i == 0 else data + f"#{i}".encode()
+            img, p = render(style, seed, size=size, photo=photo)
+            name = f"{slug}-{style}-{i + 1}.png"
+            img.save(os.path.join(outdir, name))
+            made.append(name)
+            params.append({"file": name, **p})
+    return made, params
+
+
 def build_delivery(photo, slug, out, products=("scattering", "revival"),
-                   size=1500, vault_passphrase=None, nlines=2400):
+                   size=1500, vault_passphrase=None, nlines=2400,
+                   styles=LUMINOUS_DEFAULT, variations=1):
     os.makedirs(out, exist_ok=True)
     traits = {"slug": slug, "date": date.today().isoformat(),
               "source_sha256": _sha256(photo), "files": {}}
@@ -108,6 +135,23 @@ def build_delivery(photo, slug, out, products=("scattering", "revival"),
             "photo; at the full period it revives. Each still's "
             "companion phase portrait shows the wavefunction's phase "
             "structure the density hides.\n")
+
+    if "luminous" in products:
+        ldir = os.path.join(out, "luminous")
+        made, plist = build_luminous(photo, ldir, slug, styles, variations,
+                                     size=max(size, 2000))
+        traits["luminous"] = plist
+        for f in made:
+            traits["files"][f"luminous/{f}"] = _sha256(os.path.join(ldir, f))
+        sections.append(
+            "## Luminous — your photo as light\n\n"
+            "Each piece is a solution of Schrödinger's equation displayed "
+            "as light: the Wavefront Portrait is a matter wave propagated "
+            "through your photo (its wavefronts are the lines; they glow "
+            "with your photo's own brightness), Silk Current is the "
+            "probability current over your photo, and the other styles are "
+            "exact quantum states whose parameters your photo selects. The "
+            "parameters of every piece are recorded in `traits.json`.\n")
 
     if vault_passphrase is not None:
         from . import vault as vmod  # needs the "vault" extra (cryptography)
@@ -161,7 +205,11 @@ def main(argv=None):
     ap.add_argument("--slug", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--products", default="scattering,revival",
-                    help="comma list: scattering, revival")
+                    help="comma list: scattering, revival, luminous")
+    ap.add_argument("--styles", default=",".join(LUMINOUS_DEFAULT),
+                    help="luminous styles (comma list; see qrodinger-art)")
+    ap.add_argument("--variations", type=int, default=1,
+                    help="luminous variations per style (colourways)")
     ap.add_argument("--size", type=int, default=1500)
     ap.add_argument("--vault", action="store_true",
                     help="also seal the photo into a Vault container")
@@ -181,7 +229,9 @@ def main(argv=None):
                             products=tuple(p.strip() for p in
                                            args.products.split(",")),
                             size=args.size,
-                            vault_passphrase=passphrase)
+                            vault_passphrase=passphrase,
+                            styles=tuple(s.strip() for s in args.styles.split(",")),
+                            variations=args.variations)
     print(f"delivery ready in {args.out}: "
           f"{len(traits['files'])} files, traits.json + DELIVERY.md")
 

@@ -10,6 +10,7 @@ classifiers = [
     "Private :: Do Not Upload",
 ]
 dependencies = [
+    "contourpy",
     "matplotlib",
     "numpy",
     "opencv-python-headless",
@@ -25,6 +26,7 @@ vault = ["cryptography"]
 qrodinger = "qrodinger.cli:main"
 qrodinger-commission = "qrodinger.commissions:main"
 qrodinger-vault = "qrodinger.vault:main"
+qrodinger-art = "qrodinger.art.luminous:main"
 
 [build-system]
 requires = ["hatchling"]
