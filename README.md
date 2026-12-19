@@ -1,319 +1,418 @@
-# QRödinger
+# QRödinger ⚛️
 
-**A QR code painted by a wavefunction.**
+**Quantum Mechanics, Rendered as Light**
 
-QRödinger generates a business-card QR code whose *styling* comes from
-solving the Schrödinger equation. The payload is an ordinary, standard
-vCard — any phone camera reads it. But no two QRödinger codes look alike:
-each one ripples with the probability density of a quantum system derived
-from its own contents. By default the painter is the **2nd excited bound
-state**, whose two radial nodes carve a bold ring into the code — and which
-also proved the most robust of all states in stress tests (downscaling,
-rotation, blur, JPEG damage: 11/12 passed, level with a plain QR). Other
-states, including the ground state, are one flag away (`--state`).
+[![Python version](https://img.shields.io/badge/python-3.10+-blue?logo=python&logoColor=white)](pyproject.toml)
+[![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-red)](LICENSE)
+[![CI](https://github.com/Yasser03/QRodinger/actions/workflows/python-ci.yml/badge.svg?branch=main)](https://github.com/Yasser03/QRodinger/actions/workflows/python-ci.yml)
+[![Status](https://img.shields.io/badge/status-active-green?logo=github&logoColor=white)](https://github.com/Yasser03/QRodinger)
+
+A studio engine that turns a photo, a name, a date or a business card into
+art and scannable QR codes computed from solutions of Schrödinger's equation.
+Every input becomes a real quantum system; the system is solved; the solution
+is rendered as light. No two inputs give the same piece, every piece can be
+reproduced from its recorded parameters, and every QR code is decoded before
+it is saved.
 
 ![The QRödinger ecosystem](docs/images/ecosystem.png)
 
-*The QRödinger ecosystem: a vCard becomes a Cornell potential, PipeSchrod
-solves it, |ψ|² paints the QR modules, and OpenCV verifies the result
-against its eigenvalue fingerprint — the same pipeline behind the
-Eigenstate collection below.*
+```python
+from qrodinger import build_vcard, generate
+from qrodinger.art.luminous import render
 
-![Sample QRödinger business-card QR code](examples/sample_business_card_qr.png)
+# A one-of-a-kind artwork from words alone
+art, params = render("mandala", "Jane & Omar, 12 June 2027")
+art.save("wedding-mandala.png")
 
-*Sample: Yasser Mustafa's business card, painted by the 2nd excited state
-(the default). Quantum fingerprint (bound-state energies of its derived
-Cornell system, GeV): E1 = 3.7944, E2 = 4.5636, E3 = 5.0491, E4 = 5.4462,
-E5 = 5.7963. Verified: OpenCV decodes this image back to the exact vCard,
-at 100% modulation depth.*
+# A portrait drawn by a matter wave
+portrait, _ = render("wavefront", "Anna", photo="anna.jpg", palette="neon")
 
-## The art: Luminous (eight styles)
-
-`qrodinger-art` renders solutions of Schrödinger's equation as light. A name,
-a date, a message or a photo sets the quantum numbers, so every piece is
-unique and deterministic, and its parameters are returned for the registry.
-
-| Style | Physics |
-|---|---|
-| Wavefront Portrait | A matter wave propagated through the photo (paraxial Schrödinger equation); its wavefronts are the lines |
-| Quantum Mandala | 2D oscillator eigenstates whose angular momenta share a factor k: exact k-fold symmetry |
-| Light Trails | de Broglie–Bohm trajectories of colliding wavepackets around a well |
-| Silk Current | The Scattering probability current over a photo, as glowing streamlines |
-| Resonance | Degenerate eigenmodes of a square quantum billiard |
-| Quasicrystal | A free-particle eigenstate of n equal-energy plane waves |
-| Orbital Nebula | Hydrogen superpositions sampled as a cloud of stars |
-| Wave Ribbons | A 1D wavepacket's Re ψ and Im ψ through time, in perspective |
-
-```bash
-uv run qrodinger-art mandala --seed "Jane & Omar, 12 June 2027" --out art/
-uv run qrodinger-art wavefront --photo portrait.jpg --palette neon --out art/
-uv run qrodinger-art all --photo portrait.jpg --out art/      # every style
-uv run qrodinger-commission photo.jpg --slug jane --out orders/jane \
-    --products luminous --styles wavefront,mandala --variations 4
+# A business card that scans, painted by its own wavefunction
+card = build_vcard(name="Jane Doe", title="Researcher", email="jane@example.edu")
+generate(card, output="jane-card.png")
 ```
 
-**Videos** (`qrodinger-video`, H.264 MP4 for social media). Each frame is the
-physics at a later moment: the Mandala evolves through one full period (a
-perfect loop, since its energies are integers), the Quasicrystal's phase
-flows over its still density (a perfect loop), and Light Trails, Wavefront
-Portrait and Wave Ribbons are revealed as the simulation runs.
+> **💡 Plain calls, no pipes:** QRödinger has no pipeline syntax and no
+> pipe operator. Each function takes your input and returns its result: a
+> PIL image plus a dictionary of every parameter that defines the piece.
+> The Schrödinger solving happens inside, using
+> [PipeSchrod](https://github.com/Yasser03/pipeschrod) and the bundled
+> time-dependent engines.
+
+---
+
+## 🌟 Why QRödinger?
+
+### **Real physics, not filters**
+Each style is a genuine solution of Schrödinger's equation: bound states of a
+Cornell potential, superposed oscillator eigenstates, wavepackets propagated
+through a photo, quantum trajectories. Colours are display choices; geometry
+is computed.
+
+### **Yours alone, and reproducible**
+A seed (a name, a date, a message or a photo's bytes) fixes every quantum
+number. The same seed always gives the same piece; change one letter and you
+get a different physical system.
+
+### **Key Features**
+- 🎨 **Eight Luminous styles** - portraits, mandalas, light trails and more, all rendered as additive light.
+- 🎬 **Physics in motion** - perfect video loops and simulation reveals, H.264 for social media.
+- 📇 **Quantum QR codes** - standard vCards whose module sizes follow |ψ|², verified by decoding.
+- 🏷️ **Brand-ready output** - brand colours, print-ready SVG, whole teams from a CSV.
+- 🧾 **Registry and fingerprints** - every piece recorded with the parameters and energies that define it.
+- 🔐 **The Vault** - a photo sealed with AES-256-GCM under a key bound to its own artwork.
+- 📦 **Commission builder** - one command turns a customer's photo into a complete, hashed delivery folder.
+
+---
+
+## 🚀 Quick Start
+
+### Installation
+QRödinger uses [uv](https://docs.astral.sh/uv/); dependencies are pinned in `uv.lock`.
 
 ```bash
-uv run qrodinger-video mandala --seed "Baby Leo, 3 March" --out mandala.mp4
-uv run qrodinger-video wavefront --photo portrait.jpg --palette neon --out portrait.mp4
-uv run qrodinger-video trails --seed "Acme Labs" --vertical --out reel.mp4  # 1080x1920
+# Core: QR codes, Luminous art, videos, commissions
+uv sync
+
+# Everything, including the Vault (needs cryptography) and dev tools
+uv sync --all-extras
 ```
 
-## The art: Scattering & Revival
+### Command-line tools
 
-QRodinger has grown a second life as **generative art**, after an
-honest verdict on its earlier photo styles: *a mask and a |psi|^2 tint
-is a filter, not art - the physics must generate the pixels.* Two
-engines survived measurement:
+| Command | Purpose | Example |
+|------|---------|---------|
+| `qrodinger` | Quantum QR codes | `qrodinger --name "Jane Doe" --email jane@example.edu --svg` |
+| `qrodinger-art` | Luminous stills | `qrodinger-art mandala --seed "Jane & Omar" --out art/` |
+| `qrodinger-video` | Luminous videos | `qrodinger-video wavefront --photo anna.jpg --out anna.mp4` |
+| `qrodinger-commission` | Customer deliveries | `qrodinger-commission photo.jpg --slug jane --out orders/jane` |
+| `qrodinger-vault` | Seal and open photo vaults | `qrodinger-vault encrypt photo.jpg - photo.qrvault` |
 
-- **[Scattering Art](scattering/)** - two wavepackets cross the photo
-  as a potential terrain; the time-integrated probability current
-  draws ~2,400 colour threads across the whole frame. The source sets
-  the terrain and the palette, then disappears: no viewer can
-  recognise it. Six variants per photo (beam direction x palette);
-  the buyer chooses. Includes the *Classics, Scattered* set (SC-01..06)
-  and a 15-second Reveal video.
-- **[Revival States](revival/)** - the photo encoded as a wavefunction
-  in an exact harmonic-oscillator eigenbasis (3,136 modes). It
-  dissolves into interference, returns point-reflected at half period
-  and revives at the full period (measured overlaps 1.000). Six
-  phase-labelled stills per photo (RV-01..06) plus a 15-second
-  Revival video. Each still also has a **phase portrait**
-  (`pipeschrod_td.phase`): the same wavefunction under a
-  domain-colouring display rule — arg(ψ) as hue, |ψ| as logarithmic
-  brightness contours — exposing the phase domains and nodal lines
-  the density stills discard. A display rule only; the mathematics
-  is unchanged.
+### Hello Quantum World!
+```python
+from qrodinger.art.luminous import render
 
-Every piece is certified in the **[Registry](registry/)** (35
-records). The stills are the product; the videos are the teasers.
+img, params = render("quasicrystal", "Hello, world")
+img.save("hello.png")
 
-**The service** ([service/](service/)): send a photo, receive six
-scattering variants and six revival states to choose from - [price removed]
-digital / [price removed] framed, **free during the launch trial**, pay after
-preview when paid service starts. Your photo is deleted after
-scattering; only the artwork and its registry fingerprint remain. A
-browser studio app runs the same engines entirely on the visitor's
-device, so a photo never leaves their phone or laptop.
-
-## How it works
-
-1. **The payload stays standard.** Card fields become a vCard 3.0 string,
-   encoded as a QR code with error-correction **level H** (~30% of modules
-   can be damaged and the code still scans). That tolerance is the budget
-   that pays for the art.
-2. **The data becomes a quantum system.** The vCard text is hashed with
-   SHA-256, and hash bytes deterministically set a Cornell potential
-   (α ∈ [0.30, 0.70], b ∈ [0.10, 0.25], m₁ = m₂ ∈ [1.0, 5.0]). Change one
-   letter of the card and you get a different physical system.
-3. **Solve.** [PipeSchrod](https://pypi.org/project/pipeschrod/) solves the
-   1D radial Schrödinger equation for that potential
-   (`PipeSchrod >> Cornell >> Grid(N=200, rmax=20) >> Solve("FGH")`),
-   yielding the bound-state spectrum and wavefunctions ψ(r).
-   The first energies are the card's **quantum fingerprint**.
-4. **|ψ|² paints the modules.** Each dark module (outside the protected
-   finder/timing patterns) is drawn at a size scaled by |ψ(r)|² sampled at
-   the module's radial distance from the QR centre — modules swell where
-   the probability density peaks and shrink where it fades. The default
-   painter is the 2nd excited state (ψ with two radial nodes, hence the
-   ring); pick another with `--state 0` (ground), `--state 1`, `--state 3`,
-   and so on.
-5. **Optional photo.** A photo can be blended into the centre as a
-   greyscale halftone underlay, paid for from the same error-correction
-   budget.
-6. **Always verify.** Every render is decoded back with OpenCV and compared
-   to the exact vCard. If it fails, modulation depth is reduced in steps
-   (100% → 80% → … → plain QR) until it scans. The tool prints the depth
-   at which verification passed.
-
-**Verification idea:** because the spectrum is a deterministic function of
-the card data, the printed energies act as a physics-derived checksum:
-editing the payload (a phone number, say) while keeping the printed
-energies is exposed by re-solving. It is a consistency check, not a
-seal: the function is public, so anyone can regenerate matching energies
-for an edited card. Proving *who issued* a piece needs a signature (see
-`docs/commercial-plan.md`, E2).
-
-## Two photo modes
-
-A photo can be included in two very different ways:
-
-- **Halftone decoration (default, `--photo`).** The picture is blended
-  into the centre of the QR *image* as a greyscale halftone. It is purely
-  visual: the payload is unchanged (level H, small QR), and when someone
-  scans the code the saved contact has **no picture**.
-- **Embedded photo (`--embed-photo`).** The picture is shrunk, re-encoded
-  as a small JPEG, base64-encoded and stored inside the vCard itself as a
-  standard `PHOTO;ENCODING=b;TYPE=JPEG:` property (folded at 75 octets
-  per RFC 2425). Scan the code and the contact is saved **with** the
-  photo.
-
-The embedded mode pays for the picture with capacity: a QR code holds at
-most ~2.9 KB of bytes (version 40, level L) and base64 inflates the JPEG
-by a third, so QRödinger tries a ladder of photo sizes/qualities
-(96×96 q50 → 32×32 q20), drops error correction to **M**, then **L**,
-and reduces the |ψ|² modulation, until OpenCV decodes the render back to
-the exact vCard. The sample below passed at the first rung: photo
-96×96, JPEG quality 50 (1,893 bytes → 2,524 base64 chars), total payload
-2,868 bytes, QR **version 40**, error correction **L**, modulation 60%.
-
-![Sample QRödinger QR code with embedded photo](examples/sample_business_card_qr_photo.png)
-
-*Sample with embedded photo: same card as above, but the saved contact
-now includes Yasser's photo.*
-
-**Contact-app caveat:** the PHOTO field is standard vCard 3.0 and
-Android's contacts generally display it, but some apps — notably iOS
-Contacts — may silently ignore embedded vCard photos even when they are
-present and valid. That is an app limitation, not a data problem: the
-bytes are verifiably inside the code.
-
-## Install
-
-This project uses [uv](https://docs.astral.sh/uv/) for dependency
-management (dependencies live in `pyproject.toml`, pinned in `uv.lock`):
-
-```bash
-uv sync                 # core: QR codes, Scattering, Revival, commissions
-uv sync --extra vault   # + the Vault (AES-256-GCM, needs cryptography)
+print(params["fold"], params["palette"])
+# the symmetry and colourway your words chose
 ```
 
-This installs three commands: `qrodinger` (QR codes), `qrodinger-commission`
-(customer deliveries) and `qrodinger-vault` (seal/open photo vaults).
+---
 
-## Usage
+## 📚 Core Concepts
 
-Contact fields default to empty so the CLI never embeds personal data
-without being asked. Supply the fields you want included in the vCard.
+### Seeds
+Every function that makes art takes a **seed**: text (a name, a date, a
+message) or bytes (usually a photo's file contents). The seed is hashed with
+SHA-256 and the hash sets the quantum numbers, the moment in time and the
+colourway. Choosing a palette by hand never changes the geometry.
+
+### The parameters dictionary
+Every render returns `(image, params)`. `params` records the style, a short
+seed tag, the physical parameters and the palette, so a piece can be
+registered, certified and regenerated.
+
+### Core functions
+
+| Function | Purpose | Example |
+|------|---------|---------|
+| `render()` | Any Luminous style | `render("trails", "Acme Labs", size=2000)` |
+| `build_vcard()` | A vCard 3.0 payload | `build_vcard(name="Jane Doe", phone="+44 …")` |
+| `generate()` | A verified Quantum QR | `generate(card, output="jane.png", colour=(30, 58, 95))` |
+| `hash_to_potential()` | Text → Cornell parameters | `alpha, b, mass = hash_to_potential(card)` |
+| `solve_schrodinger()` | The radial spectrum | `r, density, energies = solve_schrodinger(alpha, b, mass)` |
+| `make_clip()` | A loop or reveal video | `make_clip("mandala", "Leo", "leo.mp4")` |
+| `build_delivery()` | A complete commission | `build_delivery("photo.jpg", "jane", "orders/jane")` |
+
+> *Full signatures are in the docstrings of `qrodinger`, `qrodinger.art.luminous` and `qrodinger.art.motion`.*
+
+---
+
+## 🎨 The Luminous Collection
+
+![The Luminous Collection](docs/images/luminous-collection.png)
+
+| Style | Physics | Made from | Moves |
+|------|---------|---------|---------|
+| **Wavefront Portrait** | A matter wave propagated through the photo with the paraxial Schrödinger equation; its wavefronts are the lines, glowing with the photo's brightness | Photo | Reveal |
+| **Quantum Mandala** | 2D oscillator eigenstates whose angular momenta share a factor k: exact k-fold symmetry | Words | Perfect loop |
+| **Light Trails** | de Broglie–Bohm trajectories of colliding wavepackets around a well | Words (photo optional) | Reveal |
+| **Silk Current** | The probability current of wavepackets crossing the photo's terrain | Photo | – |
+| **Resonance** | Degenerate eigenmodes of a square quantum billiard (n² + m² = E) | Words | – |
+| **Quasicrystal** | A free-particle eigenstate of n equal-energy plane waves | Words | Perfect loop |
+| **Orbital Nebula** | Hydrogen superpositions sampled as a cloud of stars | Words | – |
+| **Wave Ribbons** | A 1D wavepacket's Re ψ and Im ψ traced through time | Words | Reveal |
+
+```python
+from qrodinger.art.luminous import render
+
+render("mandala", "Baby Leo, 3 March")[0].save("leo.png")
+render("silk", b"any bytes", photo="home.jpg", palette="jade")[0].save("home.png")
+render("wavefront", "Mum", photo="mum.jpg", size=3000)[0].save("mum.png")
+```
 
 ```bash
-# Create a contact QR — painted by the 2nd excited state
-uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
-    --phone "+44 1234 567890" --output my_qr.png
+# Every style for one photo, with each piece's parameters as JSON
+uv run qrodinger-art all --photo portrait.jpg --out art/
+```
 
-# Paint with a different bound state (0 = ground state)
-uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
-    --state 0 --output my_qr.png
+![How a piece is made](docs/images/how-it-works.png)
 
-# Brand colour, plus a print-ready SVG with identical geometry
-uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
-    --colour "#1e3a5f" --svg --output jane.png
+---
 
-# A whole team from a CSV (columns: name,title,org,email,phone,url,location[,slug])
+## 🎬 Physics in Motion
+
+Every frame is the equation a moment later, never a decorative effect.
+
+- **Quantum Mandala**: the superposition evolves through one full period. Its energies are integers, so the loop closes exactly (tested).
+- **Quasicrystal**: the stationary state's phase flows while its density stays still (period π).
+- **Light Trails, Wavefront Portrait, Wave Ribbons**: revealed as the simulation runs, then held.
+
+```python
+from qrodinger.art.motion import make_clip, make_reel
+
+make_clip("mandala", "Baby Leo, 3 March", "leo-loop.mp4", seconds=10)
+make_clip("wavefront", "Anna", "anna.mp4", photo="anna.jpg", palette="neon")
+make_reel([("mandala", "Jane & Omar", None, None, 4.0),
+           ("trails", "Baby Leo", None, None, 4.5)], "reel.mp4")   # 1080×1920
+```
+
+Output is H.264 MP4 (yuv420p, faststart) through ffmpeg, which is what
+Instagram, TikTok, Facebook and YouTube Shorts expect.
+
+---
+
+## 📇 Quantum QR Codes
+
+![Quantum QR](docs/images/quantum-qr.png)
+
+A business-card QR code whose *styling* comes from solving the Schrödinger
+equation, while the payload stays an ordinary vCard any phone camera reads.
+
+1. **The payload stays standard.** Card fields become a vCard 3.0 string, encoded with error correction **level H** (about 30% of modules can be damaged and the code still scans). That tolerance is the budget that pays for the art.
+2. **The data becomes a quantum system.** The vCard is hashed with SHA-256; hash bytes set a Cornell potential (α ∈ [0.30, 0.70], b ∈ [0.10, 0.25], m₁ = m₂ ∈ [1.0, 5.0]).
+3. **Solve.** PipeSchrod's Fourier Grid Hamiltonian solver gives the bound states on a 200-point radial grid. The first energies are the card's **quantum fingerprint**.
+4. **|ψ|² paints the modules.** Each data module is drawn at a size set by |ψ(r)|² at its distance from the centre; finder, timing and alignment patterns are never touched. The default painter is the 2nd excited state, whose two radial nodes carve a bold ring.
+5. **Always verify.** Every render is decoded with OpenCV and compared with the exact vCard. If it fails, the modulation is dialled down (100% → 80% → … → plain) until it scans.
+
+```bash
+# A card, its print-ready SVG, in a brand colour
+uv run qrodinger --name "Jane Doe" --email jane@example.edu --colour "#1e3a5f" --svg --output jane.png
+
+# A whole team from a spreadsheet (name, title, org, email, phone, url, location)
 uv run qrodinger --batch team.csv --colour "#1e3a5f" --svg --output team_codes/
 
-# With a photo halftone in the centre (decoration only)
-uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
-    --photo photo.jpg --output my_qr.png
-
-# With the photo embedded in the vCard, so it is saved with the contact
-uv run qrodinger --name "Jane Doe" --email "jane@example.edu" \
-    --embed-photo photo.jpg --output my_qr.png
-
-# A complete art commission (six Scattering variants + Revival stills)
-uv run qrodinger-commission photo.jpg --slug jane-wedding --out orders/jane
+# The photo inside the vCard, so it is saved with the contact
+uv run qrodinger --name "Jane Doe" --embed-photo photo.jpg --output jane.png
 ```
 
-Every PNG is decoded back with OpenCV before it is saved; batch runs
-write `manifest.csv` with each card's fingerprint and verified depth.
+| Sample | Details |
+|------|---------|
+| ![Card](examples/sample_business_card_qr.png) | Painted by the 2nd excited state at 100% modulation. Fingerprint E1–E5 = 3.7944, 4.5636, 5.0491, 5.4462, 5.7963 GeV. |
+| ![Card with photo](examples/sample_business_card_qr_photo.png) | Photo embedded in the vCard: 96×96 JPEG, QR version 40, level L, 60% modulation. Some contact apps (notably iOS Contacts) ignore embedded vCard photos. |
 
-## Development
+> **Honest note:** the energies are a consistency check, not a seal. Anyone can regenerate matching energies for an edited card, so proving who issued a piece needs a signature (on the roadmap).
+
+---
+
+## 🖼️ Collections & Registry
+
+| Collection | What it is | Where |
+|------|---------|---------|
+| **Eigenstate** | 12 scannable QR artworks, each painted by a bound state of its own payload's system | [pilot/](pilot/) |
+| **Classics, Solved** | Six public-domain paintings solved as quantum systems and repainted by three of their eigenstates | [classics/](classics/) |
+| **Classics, Scattered** | The same paintings as Scattering Art | [scattering/](scattering/) |
+| **Revival States** | A portrait encoded as a wavefunction, dissolving and reviving | [revival/](revival/) |
+| **QRödinger Book** | Alice in Wonderland, Chapter I, stored in five painted QR codes | [book/](book/) |
+| **Registry** | 35 certified records with their fingerprints, and a verify page | [registry/](registry/) |
+
+---
+
+## 🔐 The Vault
+
+A commission's artwork is one-way: nobody can turn it back into the photo.
+The Vault keeps both: the photo's bytes sealed with AES-256-GCM, under a key
+derived from the owner's passphrase and the photo's scattering fingerprint.
+The passphrase is the security. See [vault/](vault/).
 
 ```bash
-uv sync --all-extras
-uv run pytest
-uv run ruff check src tests
+uv run qrodinger-vault encrypt photo.jpg - photo.qrvault   # "-" prompts for the passphrase
+uv run qrodinger-vault decrypt photo.qrvault - restored.jpg
 ```
 
-## Honest limitations
+---
 
-- PipeSchrod is a **1D radial** solver, so the styling is naturally
-  radial — the wavefunction is a function of distance from the centre.
-- The photo and the |ψ|² modulation **spend the same error-correction
-  budget**: the stronger the art, the less damage the code tolerates.
-  QRödinger stays conservative and lets verification, not hope, decide.
-- An **embedded** photo spends *capacity* instead: the payload grows to
-  near the QR maximum (version 40), error correction drops to M or L,
-  and the dense module grid is harder for weak scanner apps, glare or
-  small prints. The halftone mode keeps the payload small and robust;
-  the embedded mode trades that robustness for a contact photo.
-- OpenCV decoding is a good proxy for phone scanners, not a guarantee for
-  every device, print size, or lighting condition. Test prints physically.
-- The photo's brightness profile is already computed (and printed) as the
-  planned **V(r) extension** — a future version will use the photo itself
-  as the potential ("your face as a potential well") instead of only the
-  hash-derived Cornell parameters. In this prototype the photo is used
-  for the halftone overlay only.
+## 💼 Services
 
-## Eigenstate — art you can scan
+QRödinger is sold as portraits and keepsakes, business and event codes, and
+science outreach. The sales website lives in [website/](website/), the
+service description in [service/](service/), and prices, strategy and
+decisions in the [commercial plan](docs/commercial-plan.md).
 
-QRödinger is also the engine behind **Eigenstate**, a pilot collection of
-generative art where every piece is a working QR code painted by a
-wavefunction. Each piece's payload is hashed into its own Cornell
-potential, [PipeSchrod](https://pypi.org/project/pipeschrod/) solves the
-Schrödinger equation for that system, and |ψ|² of one of its bound states
-paints the code. No two payloads give the same spectrum, so no two pieces
-can ever look alike — and the bound-state energies printed with each piece
-are its **eigenvalue fingerprint**: anyone can re-run this code (privately, as
-`LICENSE` permits) and verify them.
+| Line | From |
+|------|---------|
+| Portrait commissions (pay after preview) | [price removed] |
+| Quantum business card | [price removed] |
+| Team cards | [price removed] per person + [price removed] setup |
+| Outreach workshop | [price removed] |
+| Live eigenportrait station | [price removed] per day |
 
-![Eigenstate pilot set — 12 pieces](pilot/contact-sheet.png)
+---
 
-The pilot set (`pilot/`) holds 12 pieces, #001–#012, with painting states
-rotating across the ground, 1st, 2nd and 3rd excited states, each in its
-own palette. Every piece was verified with a strict decoder: each
-1200×1200 PNG scans back to its exact provenance payload. Rarity comes
-from the physics itself — **#009** has 10 bound states, the richest
-spectrum of the set, while **#007** has only 4 and therefore no E5.
-Full traits (state, nodes, α/b, bound states, E1–E5 fingerprint,
-modulation, palette) are in [`pilot/traits.md`](pilot/traits.md), and
-`pilot/build_pilot.py` regenerates the set.
+## 🔬 Honest Science
 
-**Eigenportraits** are the personalised form: a person's own card data —
-name, title, contact details — becomes the quantum system, so the artwork
-is also their scannable business card. The first one,
-[`pilot/eigenportrait-yasser.png`](pilot/eigenportrait-yasser.png), is
-painted by the 2nd excited state at 100% modulation; change one letter of
-the card and the entire spectrum changes.
+**Measured** (see [validation](docs/validation-2026-12-18.md)):
+- The scattering solver matches the analytic spreading of a free Gaussian packet (0.0% difference, norm kept to 1 × 10⁻⁶).
+- The validated Revival engine: Gram deviation 0.009, norm drift ≤ 7 × 10⁻⁴, 96% of a detailed image captured.
+- Every QR render is decoded before it is saved; the registered pieces also decode with ZXing.
 
-The pilot pieces are not minted yet; the collection is being prepared for
-a first drop, and each piece's QR currently resolves to this repository.
+**Not claimed:**
+- No quantum hardware and no quantum advantage: these are classical simulations and exact solutions computed on an ordinary computer.
+- Not the exact evolution of an unprojected photo; a scattering piece is defined at its stated resolution and parameters.
+- Pixels can differ across library versions (Pillow, OpenCV); the physics and fingerprints do not.
 
-## Repository layout
+---
+
+## 📊 Performance
+
+Approximate time per piece on the development VM (single core, cold start):
+
+| Style | 800 px | Notes |
+|------|---------|---------|
+| Mandala, Resonance, Quasicrystal, Ribbons, Wavefront | 0.3 – 0.7 s | analytic states or a 1D propagation |
+| Orbital Nebula | ~1.7 s | 3D sampling |
+| Silk Current | ~4 s | 2D wavepacket simulation |
+| Light Trails | ~18 s | 2D simulation plus 3,200 trajectories (cached for video frames) |
+
+A 10-second 1080p loop renders in about 8 minutes.
+
+---
+
+## 🗂️ Repository Layout
 
 ```
-src/qrodinger/          the installable library and CLIs
-  vcard.py              vCard 3.0 building, folding, embedded photos
-  spectrum.py           payload -> Cornell potential -> PipeSchrod spectrum
-  render.py             QR matrix, |psi|^2 module rendering (PNG + SVG)
-  decode.py             OpenCV verification (standard and strict)
-  generate.py           the verify-and-dial-down generation loops
-  cli.py                `qrodinger` (single card, batch CSV)
-  codec.py              Base45 (QRodinger Book)
-  fingerprint.py        photo scattering fingerprint
-  vault.py              QRV1 Vault (optional `vault` extra)
-  commissions.py        `qrodinger-commission` delivery builder
-  art/scattering.py     Scattering Art renderer and the six variants
+src/qrodinger/          the library and command-line tools
+  vcard.py · spectrum.py · render.py · decode.py · generate.py · cli.py
+  codec.py · fingerprint.py · vault.py · commissions.py
+  art/luminous.py       the eight Luminous styles
+  art/motion.py         loops, reveals, reels
+  art/scattering.py     Scattering Art and its six variants
 src/pipeschrod_td/      time-dependent engines: scattering, revival, phase
-tests/                  unit, scientific-validation, vault and commission tests
-pilot/ classics/ scattering/ revival/ book/
-                        registered collections: pieces, traits, build scripts
-registry/               certificate registry (JSON + verify page)
-vault/                  Vault docs, Heirloom texts, `vault.py` wrapper
-service/                the commission service description
-website/                static sales website (see website/README.md)
-docs/                   audit, validation, security, commercial plan
+tests/                  56 tests: physics, rendering, vault, commissions, motion
+pilot/ classics/ scattering/ revival/ book/    registered collections
+registry/               certificate registry (JSON and a verify page)
+vault/                  Vault documentation and Heirloom texts
+website/                the static sales website
+service/                the commission service
+docs/                   reports, the commercial plan, illustrations
 examples/               verified sample codes
 ```
 
-The collection folders stay at the top level on purpose: the 35 registry
-records and printed certificates link to `tree/main/<collection>`.
+The collection folders stay at the top level on purpose: registry records and
+printed certificates link to `tree/main/<collection>`.
 
-**Licence.** All rights reserved, code and artworks alike: see `LICENSE`.
-You may view this repository and run the code privately to verify a
-registered piece's fingerprint. Any other use needs written permission.
+---
+
+## 🧪 Development
+
+```bash
+uv sync --all-extras
+uv run pytest            # 56 tests
+uv run ruff check src tests
+uv run python docs/images/build_illustrations.py    # regenerate these README images
+uv run python website/build.py                      # regenerate website previews
+```
+
+CI runs the suite on Python 3.10 – 3.13, lints, builds the wheel and smoke-tests every command.
+
+---
+
+## 🎓 Learning Resources
+- **[Documentation index](docs/README.md)** - every report and plan in one place.
+- **[Scientific validation](docs/validation-2026-12-18.md)** - what is measured and what may be claimed.
+- **[PipeSchrod-TD](src/pipeschrod_td/README.md)** - the time-dependent engines.
+- **[Commercial plan](docs/commercial-plan.md)** - services, pricing, roadmap and IP.
+- **[Website](website/README.md)** - how the sales site is built and deployed.
+
+---
+
+## 🤝 Contributing
+QRödinger is a proprietary studio project. Bug reports and ideas are welcome
+as issues; code contributions need a written agreement first, because every
+contribution becomes part of an all-rights-reserved product.
+
+---
+
+## 📜 License
+All rights reserved, code and artworks alike. You may view this repository
+and run the code privately to verify a registered piece's fingerprint; any
+other use needs written permission. See [LICENSE](LICENSE).
+
+---
+
+## 📖 Related Projects
+
+QRödinger is built on the **Pipe** ecosystem's physics engine, while keeping
+its own API to plain function calls:
+- [PipeSchrod](https://github.com/Yasser03/pipeschrod) - 1D Schrödinger and Salpeter solvers; the bound-state engine behind every Quantum QR.
+- [PipeFrame](https://github.com/Yasser03/pipeframe) - DataFrame manipulation using python pipes.
+- [PipePlotly](https://github.com/Yasser03/pipeplotly) - Grammar-of-graphics charting using python pipes.
+- [PipeScrape](https://github.com/Yasser03/pipescraper) - Structural web scraping using python pipes.
+
+---
+
+## 📝 How to Cite
+
+```bibtex
+@software{qrodinger,
+  author = {Mustafa, Yasser},
+  title = {QRödinger: Quantum Mechanics, Rendered as Light},
+  url = {https://github.com/Yasser03/QRodinger},
+  year = {2026}
+}
+```
+
+---
+
+## 📈 Roadmap
+
+### Current (v0.3.0)
+- ✅ Eight Luminous styles, deterministic in their seeds
+- ✅ Loops, reveals and captioned vertical reels
+- ✅ Quantum QR with brand colour, SVG and CSV batches
+- ✅ Commission builder with hashed deliveries
+- ✅ Vault (QRV1) with security review and tests
+- ✅ Static sales website with quote builder and verify page
+
+### Upcoming
+- [ ] Signed certificates (Ed25519) for registry records
+- [ ] A second decoder gate (OpenCV and ZXing) before delivery
+- [ ] Logo or monogram in the centre of business codes
+- [ ] Live event station app
+- [ ] Vault QRV2 (Argon2id, authenticated header)
+
+---
+
+## 👨‍💻 Author
+**Dr. Yasser Mustafa**
+
+*AI & Data Science Specialist | Theoretical Physics PhD*
+
+- 🎓 PhD in Theoretical Nuclear Physics
+- 🔗 [GitHub](https://github.com/Yasser03)
+
+**QRödinger** began as a single question: what if a QR code were painted by
+the wavefunction of its own contents? It grew into a studio engine that turns
+anything personal into a solved quantum system, and then into light.
+
+---
+
+## 💬 Community
+- **Issues**: report bugs or request features
+- **Orders and licensing**: through the website's order form
+
+**Built with ❤️ for people who want something nobody else can have**
+
+*Your photo, your name, your date: solved, and rendered as light ⚛️*

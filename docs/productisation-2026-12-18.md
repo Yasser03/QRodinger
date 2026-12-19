@@ -1,8 +1,12 @@
-# QRodinger — Productisation (Phase 5)
+# QRodinger — Productisation (Phase 5) 📦
+
+> 📌 **Snapshot of 18 December 2026.** Paths, prices and decisions are as of that date; the [README](../README.md) and the [commercial plan](commercial-plan.md) describe the current state.
 
 Date: 18 December 2026
 
-## What a customer now receives
+---
+
+## 📦 What a customer now receives
 
 One command builds a complete, self-describing delivery folder:
 
@@ -28,7 +32,9 @@ repo (`sample-delivery/` on the dev VM): 19 files, Revival capture
 recorded for that portrait since the Vault first shipped — the
 pipeline is consistent with everything already published.
 
-## The six scattering variants now exist as code
+---
+
+## 🌊 The six scattering variants now exist as code
 
 The product shape was documented (beams × palettes, buyer chooses)
 and example images existed, but **no code in the repo could generate
@@ -44,7 +50,9 @@ implemented. Phase 5 adds:
   grades on an identical physics field — the same honesty rule as
   the phase portraits, and stated as such in the code.
 
-## Revival deliveries use the validated engine
+---
+
+## 🔬 Revival deliveries use the validated engine
 
 Stills come from the Phase 3 validated configuration (100 modes per
 axis, capture reported per piece in `traits.json`), rendered with
@@ -54,7 +62,9 @@ density resampler's Lanczos ringing produced slightly negative
 values and NaN pixels in the palette; densities are now clipped at
 zero (they are non-negative by definition) with a regression test.
 
-## Tier mapping (existing prices, unchanged)
+---
+
+## 🛠️ Tier mapping (existing prices, unchanged)
 
 | Tier | Delivery |
 |---|---|
@@ -67,7 +77,9 @@ Print guidance in DELIVERY.md is honest: 1500 px is crisp to
 ≈13 cm at 300 dpi (≈25 cm at 150 dpi); larger prints need a
 high-resolution re-render, which `--size` supports at build time.
 
-## Still manual / next phases
+---
+
+## 📋 Still manual / next phases
 
 - Framing, printing, postage and payment are not automated here;
   ordering still runs through the Academy Page conversation.
@@ -78,3 +90,7 @@ high-resolution re-render, which `--size` supports at build time.
   must align it with the validated engine and the Phase 4
   conditions before any public launch.
 - Suite: **33 passed** (the commission smoke test makes it ~35 s).
+
+---
+
+*Part of the [QRödinger documentation](README.md) ⚛️ · All rights reserved*

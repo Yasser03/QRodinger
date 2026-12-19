@@ -1,14 +1,12 @@
-# How to open your QRodinger Vault (one page)
+# How to Open Your QRödinger Vault 🔐
 
-1. Open the QRodinger App (or any tool implementing the open
-   QRVAULT1 format documented in the QRodinger repository).
-2. Choose "Open a Vault" and select your ____.qrvault container.
-3. If asked, confirm the quantum fingerprint matches the one on
-   your certificate / Registry record.
-4. Type your passphrase. (Wrong passphrase = the vault stays shut.
-   There is no reset and no recovery — by design.)
-5. Your photograph is restored byte-for-byte; the app shows the
-   SHA-256 match proof against the value sealed at creation.
+*One page, printed with every Heirloom Edition.*
 
-Keep: the container file (with backups), your passphrase (offline,
+1. Open the QRödinger app, or any tool that implements the open **QRV1** format documented in the QRödinger repository (the reference tool is `qrodinger-vault`, also available as `vault.py`).
+2. Choose **Open a Vault** and select your `____.qrvault` file.
+3. If asked, check that the fingerprint matches the one on your certificate and in the Registry.
+4. Type your passphrase. A wrong passphrase leaves the vault shut. There is no reset and no recovery, by design.
+5. Your photograph is restored byte for byte, with a SHA-256 match against the value sealed at creation.
+
+**Keep safe:** the container file (with backups), your passphrase (offline,
 like a real key), and this certificate.

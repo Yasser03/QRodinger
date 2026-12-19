@@ -34,7 +34,7 @@ from .vcard import (  # noqa: F401  (_esc: legacy name)
     prepare_photo_jpeg,
 )
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = [
     "PHOTO_LADDER", "build_matrix", "build_vcard", "count_nodes", "decode_array",

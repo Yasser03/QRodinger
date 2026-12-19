@@ -1,29 +1,41 @@
-# QRodinger Vault — Certificate (print, back of frame)
+# QRödinger Vault Certificate 📜
+
+*Printed on the back of every Heirloom Edition frame. Fields in [brackets] are filled per piece.*
+
+---
 
 ## Front
-QRodinger Vault — Heirloom Edition
+
+**QRödinger Vault — Heirloom Edition**
 «خزنة QRodinger — إصدار الإرث»
 
-This artwork seals a photograph.
-The photograph was scattered by quantum mechanics into this piece,
-and its original bytes rest inside an encrypted Vault container,
-locked by a key generated from the photograph's own quantum
-fingerprint and the owner's passphrase.
+This artwork seals a photograph. The photograph became the artwork through a
+simulation of Schrödinger's equation, and its original bytes rest inside an
+encrypted Vault, locked by a key made from the photograph's own fingerprint
+and the owner's passphrase.
 
-Piece: [title]    Registry ID: [RV/SC-##]
-Quantum fingerprint: [first 16 hex]…
-Sealed on: [date]
+| | |
+|---|---|
+| Piece | [title] |
+| Registry ID | [RV/SC-##] |
+| Fingerprint | [first 16 hex]… |
+| Sealed on | [date] |
 
-## Back (with the fingerprint QRodinger QR code printed beneath)
+---
+
+## Back
+
+*(the fingerprint QR code is printed beneath)*
+
 To open the Vault you need three things:
-1. The container file (____.qrvault) — keep backups.
-2. Your passphrase — there is NO recovery. Guard it like a real key.
-3. This fingerprint — also recorded in the public Registry.
 
-Verify the chain: artwork ↔ fingerprint ↔ container
+1. **The container file** (`____.qrvault`): keep backups.
+2. **Your passphrase**: there is no recovery. Guard it like a real key.
+3. **This fingerprint**: also recorded in the public Registry.
+
+Verify the chain, artwork ↔ fingerprint ↔ container:
 github.com/Yasser03/QRodinger/tree/main/registry
 
-The Vault format is open and documented; your vault never depends
-on us. The artwork alone cannot restore the photograph — by design,
-the original vanished into physics; only the sealed container,
+The Vault format is open and documented; your vault never depends on us. The
+artwork alone cannot restore the photograph. Only the sealed container,
 opened with your key, brings it back, byte for byte.

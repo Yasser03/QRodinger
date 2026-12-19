@@ -1,60 +1,53 @@
-# QRodinger Book
+# QRödinger Book 📖
 
-**A few pages of text, stored in QR codes that are also quantum art.**
+**A Few Pages of Text, Stored in QR Codes That Are Also Quantum Art**
 
-A single QR code holds at most ~2.9 KB, so a book chapter does not fit
-in one — and QRodinger does not pretend otherwise. A QRodinger Book
-splits the text across a numbered set of codes:
+One QR code holds at most about 2.9 KB, so a chapter does not fit in one, and
+QRödinger does not pretend otherwise. A QRödinger Book splits the text across
+a numbered set of codes, each painted by its own wavefunction.
 
-1. **Compress** — the text is zlib-compressed (English prose shrinks
-   to ~40% of its size).
-2. **Encode** — the compressed bytes are Base45-encoded, the alphabet
-   QR's alphanumeric mode is built for.
-3. **Chunk** — the stream is cut into chunks, each prefixed with a
-   header: `QRB1:<book-id>:<chunk>/<total>:` — so a reader knows the
-   order, which book a chunk belongs to, and can *prove* a chunk is
-   missing.
-4. **Paint** — each chunk is painted by QRodinger exactly like a
-   normal QRodinger code: the chunk hashes to a Cornell potential,
-   PipeSchrod solves it, |ψ|² of the 2nd excited state modulates the
-   modules. Every chunk carries its own eigenvalue fingerprint
-   (recorded in `book-manifest.json`).
+---
 
-## Demo: Alice, Chapter I
+## 🔬 How It Works
 
-`alice-chapter-1.txt` is Chapter I of *Alice's Adventures in
-Wonderland* (public domain, Project Gutenberg): **11,777 bytes**
-(≈ 5–6 printed pages).
+1. **Compress.** The text is zlib-compressed (English prose shrinks to about 40%).
+2. **Encode.** The bytes are Base45-encoded, the alphabet QR's alphanumeric mode is built for.
+3. **Chunk.** Each chunk carries a header `QRB1:<book-id>:<chunk>/<total>:`, so a reader knows the order, the book, and can prove a chunk is missing.
+4. **Paint.** Each chunk is painted like any Quantum QR: its hash sets a Cornell system, PipeSchrod solves it, and |ψ|² of the 2nd excited state sizes the modules. Every chunk's energies are recorded in `book-manifest.json`.
 
-- zlib → **4,998 bytes (42%)** → Base45 7,497 chars → **5 codes**
-- each code: QR version 26, error correction M, 100% modulation
-- all five strict-decoder verified; the round trip (decode all five,
-  reassemble, decompress) reproduces the chapter **byte-for-byte,
-  SHA-256 verified** — and the codes have been scanned successfully
-  with an ordinary phone scanner app.
+---
 
-The codes are in [`codes/`](codes/).
+## 🎯 Demo: Alice, Chapter I
 
-## Read it back
+`alice-chapter-1.txt` is Chapter I of *Alice's Adventures in Wonderland*
+(public domain, Project Gutenberg).
 
-```bash
-uv run read_book.py   # decodes codes/*.png, prints the chapter
-```
+| Step | Result |
+|------|---------|
+| Source | 11,777 bytes (about 5–6 printed pages) |
+| zlib | 4,998 bytes (42%) |
+| Base45 | 7,497 characters |
+| Codes | 5 × QR version 26, error correction M, 100% modulation |
+| Round trip | decode all five, reassemble, decompress: byte-for-byte, SHA-256 verified |
 
-## Scanning guidance (learned the hard way)
+The codes are in [`codes/`](codes/) and have also been read with an ordinary
+phone scanner app.
 
-Dense codes need room: display or print each code at **800 px wide or
-more** (≈ 70 mm+ in print). A contact sheet of shrunken codes will
-not scan — present codes one at a time, full size. A future
-phone-friendly edition will use roughly half-size chunks (~9 codes
-for this chapter) so each code scans at postcard size.
+---
 
-## Build your own
+## 🚀 Quick Start
 
 ```bash
-uv run build_book.py your-text.txt   # writes codes/ + book-manifest.json
+uv run python book/read_book.py                 # decode codes/*.png and print the chapter
+uv run python book/build_book.py your-text.txt  # writes codes/ and book-manifest.json
 ```
 
-*Part of [QRodinger](../README.md). The book format (`QRB1`) is a
-prototype — chunk size, encoding and the reader app are all open to
-evolve.*
+### Scanning guidance
+Dense codes need room: show or print each code at **800 px wide or more**
+(about 70 mm in print), one at a time. A contact sheet of shrunken codes will
+not scan. A phone-friendly edition would use half-size chunks (about nine
+codes for this chapter).
+
+---
+
+*Part of [QRödinger](../README.md) ⚛️ · The `QRB1` format is a prototype · All rights reserved*

@@ -1,8 +1,12 @@
-# QRodinger — Website Evaluation (Phase 6)
+# QRodinger — Website Evaluation (Phase 6) 🌐
+
+> 📌 **Snapshot of 18 December 2026.** Paths, prices and decisions are as of that date; the [README](../README.md) and the [commercial plan](commercial-plan.md) describe the current state.
 
 Date: 18 December 2026
 
-## What Phase 6 fixed first
+---
+
+## 🛠️ What Phase 6 fixed first
 
 Two known defects on the existing public-facing assets outranked
 any new build:
@@ -25,7 +29,9 @@ any new build:
    - UI copy no longer claims an "exact" basis or exact revival;
      the byte-for-byte restore wording stays, because it is true.
 
-## The question: dedicated website, or launch on what exists?
+---
+
+## ❓ The question: dedicated website, or launch on what exists?
 
 The master plan proposed Next.js + FastAPI + Stripe. Evaluated
 against what the two Spaces already do:
@@ -38,7 +44,9 @@ against what the two Spaces already do:
 | Trust surface | Muse-hosted link; no custom domain | Own domain, full branding, analytics, SEO |
 | Delivery | Customer downloads from the App; commissions built with `commissions.py` | Automated fulfilment possible |
 
-## Recommendation
+---
+
+## ✅ Recommendation
 
 **Launch on the fixed Spaces + Facebook ordering; build the
 dedicated site only when a trigger fires.** The product's bottleneck
@@ -59,3 +67,7 @@ engines), use FastAPI only for orders/Stripe webhooks/delivery
 links, and keep `commissions.py` as the fulfilment backend of
 record — the validated Python engines remain the source of truth
 either way.
+
+---
+
+*Part of the [QRödinger documentation](README.md) ⚛️ · All rights reserved*

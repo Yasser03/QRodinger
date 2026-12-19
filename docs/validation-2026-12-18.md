@@ -1,4 +1,6 @@
-# QRodinger — Scientific Validation Report (Phase 3)
+# QRodinger — Scientific Validation Report (Phase 3) 🔬
+
+> 📌 **Snapshot of 18 December 2026.** Paths, prices and decisions are as of that date; the [README](../README.md) and the [commercial plan](commercial-plan.md) describe the current state.
 
 Date: 18 December 2026
 Environment: clean Python 3.12 virtual environment on the development
@@ -7,7 +9,9 @@ machine. Test image for the Revival measurements: *The Starry Night*
 (the Classics set's own piece image, 128×128 luminance) — chosen
 because it is highly detailed; smoother portraits capture better.
 
-## 1. Revival States engine — the legacy configuration is not exact
+---
+
+## 🔄 1. Revival States engine — the legacy configuration is not exact
 
 The published RV-01..06 pieces were rendered with `N = photo size`,
 `M = 56` modes per axis and extent 3.4. Measured:
@@ -39,7 +43,9 @@ dominated by the low modes — visually a dispersing/reviving photo —
 but it is not a quantitatively exact oscillator evolution of the
 photo. Customer text must not call the legacy pieces "exact".
 
-## 2. The validated configuration
+---
+
+## 🔬 2. The validated configuration
 
 Defaults are now `M = 100` modes per axis, extent = √(2M+1) + 0.5
 (14.2 at M=100), internal grid 1024. Measured at M=100 / extent 14.2
@@ -67,7 +73,9 @@ with the legacy engine at intermediate phases on the test image.
 New Revival pieces will look like siblings of RV-01..06, not twins;
 the registered pieces are not regenerated.
 
-## 3. Scattering engine — scheme exact, pattern resolution-defined
+---
+
+## 🌊 3. Scattering engine — scheme exact, pattern resolution-defined
 
 - **Free-space check (analytic):** a Gaussian packet propagated with
   the production scheme (V = 0, absorber off) matches the closed-form
@@ -90,7 +98,9 @@ the registered pieces are not regenerated.
   the propagation used N). It now resamples internally; output on
   the production path is byte-identical (field hash unchanged).
 
-## 4. Claim guidance (binding for customer-facing text)
+---
+
+## ⚖️ 4. Claim guidance (binding for customer-facing text)
 
 Allowed, because measured:
 
@@ -112,7 +122,9 @@ Not allowed:
   equations.
 - Fidelity "1.000" figures from the legacy engine.
 
-## 5. Regression tests
+---
+
+## 🧪 5. Regression tests
 
 `tests/test_scientific_validation.py` pins every number above:
 validated Gram/capture/drift bands, the legacy flaws (so legacy
@@ -120,7 +132,9 @@ cannot silently change and break reproducibility of RV-01..06), the
 analytic free-packet law, and the `scattering_field` size fix.
 Full suite: **23 passed, 11 subtests**.
 
-## 6. Known follow-ups
+---
+
+## 📋 6. Known follow-ups
 
 - The in-browser QRodinger App still implements the legacy Revival
   mathematics in JavaScript; align it with the validated engine (or
@@ -128,3 +142,7 @@ Full suite: **23 passed, 11 subtests**.
 - `vault.py` reports a wrong passphrase as a raw
   `cryptography.exceptions.InvalidTag` traceback; Phase 4 should
   turn it into a clean error.
+
+---
+
+*Part of the [QRödinger documentation](README.md) ⚛️ · All rights reserved*

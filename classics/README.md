@@ -1,66 +1,64 @@
-# Classics, Solved
+# Classics, Solved 🖼️
 
-**Famous paintings, solved by the Schrödinger equation — then repainted by their own wavefunctions.**
+**Famous Paintings, Solved as Quantum Systems and Repainted by Their Own Wavefunctions**
 
-Each of these six public-domain masterpieces was treated as a quantum
-system in its own right. The painting's own image statistics — brightness,
-contrast, dynamic range, edge density, colourfulness, smoothness — select
-one of [PipeSchrod](https://pypi.org/project/pipeschrod/)'s five potentials
-(Cornell, Coulomb, Harmonic, Morse, Woods–Saxon) under the Eigenphoto
-family rule v3.2, with the potential's parameters scaled by those
-statistics. PipeSchrod solves the system, and **Style B (RGB
-Superposition)** repaints the work: the red, green and blue channels are
-modulated by |ψ|² of bound states 0, 1 and 2 sampled radially, with
-wavefunction-weighted channel fringing.
-
-The bound-state energies printed for each piece are its **eigenvalue
-fingerprint**: re-running `build_classics.py` on the same source
-reproduction reproduces the piece byte-for-byte (verified) and the same
-spectrum.
-
-**Portrait protection (v4):** pieces #01 and #04 are rendered with the
-v4 portrait-protected painter (`build_v4_protected.py`). Style B's radial
-field otherwise blooms at the image centre — on a person that means a
-rainbow target on the chest and shifted skin hues. In v4, a feathered
-skin/subject mask makes all channels share one ground-state multiplier
-inside the mask (brightness breathes, hue cannot shift) and the field is
-expanded so the rainbow halos the subject. Measured skin hue shift:
-Mona Lisa 22.3° → 2.3°, Girl with a Pearl Earring 35.2° → 4.7°. The
-physics — family, parameters, spectrum — is identical to v3; only the
-painter changed. The other four pieces use the v3 painter exactly.
+Six public-domain masterpieces, each treated as a quantum system in its own
+right. The painting's statistics (brightness, contrast, dynamic range, edge
+density, colourfulness, smoothness) choose one of PipeSchrod's five potentials
+and scale its parameters; PipeSchrod solves it; and **Style B (RGB
+superposition)** repaints the work, modulating red, green and blue by |ψ|² of
+bound states 0, 1 and 2.
 
 ![Classics, Solved — contact sheet](contact-sheet.png)
 
-| # | Work | Artist | Family | Bound states | E1–E5 (GeV) | Spread E5−E1 |
-|---|---|---|---|---|---|---|
-| 01 | Mona Lisa | Leonardo da Vinci, c. 1503–1506 | Woods–Saxon (V0 = 0.73) | 14 | 3.2629, 3.6639, 3.8256, 3.8918, 3.9915 | 0.729 |
-| 02 | The Starry Night | Vincent van Gogh, 1889 | Morse (De = 1.5) | 15 | 4.0102, 4.5814, 4.9564, 5.1355, 5.1924 | 1.182 |
-| 03 | The Great Wave off Kanagawa | Katsushika Hokusai, c. 1831 | Morse (De = 1.5) | 15 | 6.1985, 6.7011, 7.0683, 7.2991, 7.3969 | 1.198 |
-| 04 | Girl with a Pearl Earring | Johannes Vermeer, c. 1665 | Woods–Saxon (V0 = 0.802) | 14 | 2.7328, 3.1826, 3.3473, 3.4248, 3.5408 | 0.808 |
-| 05 | Water Lilies | Claude Monet, 1919 | Harmonic (ω = 0.251) | **4** | 6.1060, 6.9970, 7.8880, 8.7790 | — (only 4 bound states) |
-| 06 | The Scream | Edvard Munch, 1893 | Coulomb (Z = 2) | 14 | 5.3698, 5.3967, 5.4421, 5.5057, 5.5877 | **0.218** |
+---
 
-Rarity comes from the physics: **Water Lilies** is the only Harmonic piece
-and has just 4 bound states — no E5 — while **The Scream** is the only
-Coulomb piece, with the set's tightest, Rydberg-like spectrum.
+## 📊 The Six Systems
 
-Full traits (scores, runner-up family, source SHA-256 prefixes) are in
+| # | Work | Family | Bound states | E1–E5 (GeV) |
+|------|---------|---------|---------|---------|
+| 01 | Mona Lisa, Leonardo da Vinci | Woods–Saxon (V0 = 0.73) | 14 | 3.2629, 3.6639, 3.8256, 3.8918, 3.9915 |
+| 02 | The Starry Night, Vincent van Gogh | Morse (De = 1.5) | 15 | 4.0102, 4.5814, 4.9564, 5.1355, 5.1924 |
+| 03 | The Great Wave off Kanagawa, Hokusai | Morse (De = 1.5) | 15 | 6.1985, 6.7011, 7.0683, 7.2991, 7.3969 |
+| 04 | Girl with a Pearl Earring, Vermeer | Woods–Saxon (V0 = 0.802) | 14 | 2.7328, 3.1826, 3.3473, 3.4248, 3.5408 |
+| 05 | Water Lilies, Claude Monet | Harmonic (ω = 0.251) | **4** | 6.1060, 6.9970, 7.8880, 8.7790 |
+| 06 | The Scream, Edvard Munch | Coulomb (Z = 2) | 14 | 5.3698, 5.3967, 5.4421, 5.5057, 5.5877 |
+
+Rarity comes from the physics: **Water Lilies** is the only harmonic piece,
+with just four bound states (no E5), and **The Scream** is the only Coulomb
+piece, with the tightest, Rydberg-like spectrum.
+
+Full traits (scores, runner-up family, source hashes) are in
 [`traits.md`](traits.md), [`traits.csv`](traits.csv) and
-[`traits.json`](traits.json). The pieces are in [`pieces/`](pieces/).
+[`traits.json`](traits.json); the pieces are in [`pieces/`](pieces/).
 
-## Reproduce
+---
+
+## 🛡️ Portrait Protection (v4)
+
+Style B's radial field blooms at the image centre, which on a person means a
+rainbow target on the chest and shifted skin tones. Pieces 01 and 04 use the
+v4 painter (`build_v4_protected.py`): inside a feathered skin and subject
+mask all channels share one ground-state multiplier, so brightness breathes
+but hue cannot shift. Measured skin hue shift: Mona Lisa 22.3° → 2.3°, Girl
+with a Pearl Earring 35.2° → 4.7°. The physics (family, parameters,
+spectrum) is unchanged.
+
+---
+
+## 🚀 Reproduce
 
 ```bash
-# place the six source reproductions in ./sources/ (public-domain works;
-# filenames and hashes are recorded in traits.json), then:
-uv run build_classics.py
-# pieces #01 and #04 are then repainted with the v4 portrait
-# protection in build_v4_protected.py (same spectra, protected skin).
+# place the six source reproductions in classics/sources/
+# (names and hashes are recorded in traits.json), then:
+cd classics
+uv run python build_classics.py
+uv run python build_v4_protected.py     # pieces 01 and 04
 ```
 
-`build_classics.py` is self-contained: the family-selection rule, the
-PipeSchrod solver calls and the Style B painter are all in the one file.
+The spectra reproduce exactly. Pixels can differ slightly with other Pillow
+versions; the registered PNGs are the canonical pieces.
 
-*Part of [QRodinger](../README.md) — art from solving the Schrödinger
-equation. The original paintings are public domain; these transformations
-are new works generated by QRodinger's Eigenphoto engine.*
+---
+
+*Part of [QRödinger](../README.md) ⚛️ · The paintings are public domain; these transformations are new works · All rights reserved*

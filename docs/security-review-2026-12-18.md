@@ -1,4 +1,6 @@
-# QRodinger Vault — Security Review (Phase 4)
+# QRodinger Vault — Security Review (Phase 4) 🔐
+
+> 📌 **Snapshot of 18 December 2026.** Paths, prices and decisions are as of that date; the [README](../README.md) and the [commercial plan](commercial-plan.md) describe the current state.
 
 Date: 18 December 2026
 Scope: `vault/vault.py` (the QRV1 reference implementation) and the
@@ -6,7 +8,9 @@ format as documented in `vault/README.md`. The in-browser App's
 JavaScript implementation was **not** re-audited line-by-line here;
 see condition 3 below.
 
-## Verdict
+---
+
+## 📌 Verdict
 
 **PASS, with conditions.** The construction is sound and standard:
 AES-256-GCM from the `cryptography` library, a fresh random 16-byte
@@ -15,7 +19,9 @@ GCM additional authenticated data, and honest product documentation.
 Nothing exotic needed fixing. The conditions below are about claims
 and passphrase guidance, not about the cipher.
 
-## What was verified
+---
+
+## 🔬 What was verified
 
 | Property | Result |
 |---|---|
@@ -31,7 +37,9 @@ and passphrase guidance, not about the cipher.
 All of the above are pinned as regression tests in
 `tests/test_vault_security.py` (suite total: 31 passed).
 
-## Design notes (why the construction is sound)
+---
+
+## 🧠 Design notes (why the construction is sound)
 
 - **Key uniqueness:** the random per-container salt makes every key
   unique, so the random 96-bit IV cannot repeat under the same key
@@ -49,7 +57,9 @@ All of the above are pinned as regression tests in
   bounds-checked. `mime`/`name` are cosmetic; no code path may ever
   execute or auto-open a restored file based on them.
 
-## Changes made in this phase
+---
+
+## 🛠️ Changes made in this phase
 
 1. New containers now use **600,000** PBKDF2-HMAC-SHA256 iterations
    (the current OWASP recommendation; 310,000 was the 2023 figure).
@@ -63,7 +73,9 @@ All of the above are pinned as regression tests in
    process list.
 5. `vault/README.md` now states the passphrase guidance explicitly.
 
-## Conditions (binding before Vault is marketed as storage)
+---
+
+## ⚖️ Conditions (binding before Vault is marketed as storage)
 
 1. **Passphrase guidance ships with the product.** The security of a
    vault *is* the entropy of its passphrase: anyone holding the
@@ -84,7 +96,9 @@ All of the above are pinned as regression tests in
    container rather than assuming 310,000, and re-run the
    cross-implementation open test in both directions.
 
-## Considered and deferred
+---
+
+## ⏳ Considered and deferred
 
 - **Argon2id** would resist GPU guessing far better than PBKDF2.
   Switching the KDF changes the format and breaks App parity, so it
@@ -94,3 +108,7 @@ All of the above are pinned as regression tests in
   keepsake positioning above.
 - Key zeroisation is not achievable meaningfully in Python and is
   out of scope for this threat model.
+
+---
+
+*Part of the [QRödinger documentation](README.md) ⚛️ · All rights reserved*

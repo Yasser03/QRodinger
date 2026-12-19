@@ -1,77 +1,83 @@
-# QRödinger sales website
+# QRödinger Website 🌐
 
-A static site: plain HTML, one stylesheet and one script, no framework and no
+**The Static Site That Sells the Studio**
+
+Plain HTML, one stylesheet and one script: no framework, no server, and no
 build step beyond regenerating the preview images. It sells the three service
-lines in `docs/commercial-plan.md`: portraits, business and events, and science
-outreach.
+lines in the [commercial plan](../docs/commercial-plan.md): portraits and
+keepsakes, business and events, and science outreach.
+
+---
+
+## 📚 Pages
 
 | Page | Job |
-|---|---|
-| `index.html` | Positioning, the three service lines, the process, the eight-style gallery, proof (registry) |
+|------|---------|
+| `index.html` | Positioning, the three service lines, the process, the eight-style gallery, "See it move" videos, registry proof |
 | `styles.html` | The Luminous collection: eight styles, two samples each, the physics in one line, an order button per style |
 | `portraits.html` | Consumer commissions: tiers, Revival, privacy, FAQ |
 | `business.html` | Business cards, team batches, campaign codes, event station, why it scans |
-| `science.html` | The physics, measured accuracy, what is not claimed, workshops and exhibitions |
+| `science.html` | The physics behind each style, measured accuracy, what is not claimed, workshops and exhibitions |
 | `pricing.html` | Full price table and the quote builder |
 | `order.html` | Enquiry form, prefilled from the quote; no photo or payment fields |
-| `verify.html` | Registry check by energies or fingerprint; in-browser decoding of a dropped code |
-| `privacy.html` | Draft privacy notice (needs UK GDPR review before launch) |
+| `verify.html` | Registry check by energies or fingerprint; in-browser decoding of a dropped code (ZXing WebAssembly) |
+| `privacy.html` | Privacy notice (draft; needs a UK GDPR review before launch) |
 
 Prices live in one place: the `CAT` and `ADDONS` arrays at the top of
-`assets/site.js`. The price table, quote builder and order form all read them.
+`assets/site.js`. The price table, the quote builder and the order form all
+read them.
 
-## Before going live
+---
+
+## 🚀 Before Going Live
 
 Edit the `CONFIG` block at the top of `assets/site.js`:
 
-- `draft`: set to `false` on 18 Dec 2026 once the prices were approved.
-  Set it back to `true` to show the "draft prices" banner while testing
-  new prices.
-- `formEndpoint`: a form backend URL (Formspree, Tally, or a Cloudflare
-  Worker). Until it is set, the order form shows the request as text to copy,
-  so nothing is lost and nothing pretends to send.
-- `contactEmail` and `studioUrl` (the in-browser studio; the "Try the browser
-  studio" button stays hidden until this is set).
+- **`draft`**: `false` since the prices were approved on 18 Dec 2026. Set it to `true` to show a "draft prices" banner while testing new prices.
+- **`formEndpoint`**: a form backend (Formspree, Tally or a Cloudflare Worker). Until it is set, the order form shows the request as text to copy, so nothing is lost and nothing pretends to send.
+- **`contactEmail`** and **`studioUrl`**: the "Try the browser studio" button stays hidden until `studioUrl` is set.
 
 Then finish `privacy.html`: name the data controller and a contact address,
-and confirm the 30-day photo deletion promise matches how fulfilment works.
+and confirm the 30-day photo deletion promise matches fulfilment.
 
-## Regenerate previews and registry data
+---
 
-```bash
-uv run python website/build.py
-```
-
-This writes 640 px watermarked JPEG previews to `assets/previews/` (the
-registered pieces plus 16 Luminous samples rendered from sample names and the
-public-domain paintings in `sources/`) and copies `registry/registry.json` to
-`data/registry.json`. Run it whenever a piece is added to the registry or a
-style changes. It takes about a minute.
-
-## Local preview
+## 🛠️ Build and Preview
 
 ```bash
+uv run python website/build.py          # previews and registry copy (about a minute)
 cd website && python -m http.server 8000
 ```
 
-## Hosting stack (recommended)
+`build.py` writes 640 px watermarked JPEG previews to `assets/previews/` (the
+registered pieces plus 16 Luminous samples rendered from sample names and the
+public-domain paintings in [`sources/`](sources/)) and copies
+`registry/registry.json` to `data/registry.json`. Run it whenever a piece is
+registered or a style changes. The web videos in `assets/video/` are 720 px
+cuts of the `qrodinger-video` renders.
+
+---
+
+## ☁️ Hosting Stack
 
 | Layer | Choice | Why |
-|---|---|---|
-| Site | Cloudflare Pages (or GitHub Pages) from `website/` | Free, global CDN, custom domain, no server to patch |
-| Enquiries | Formspree or Tally now; a Cloudflare Worker later | Zero code to start |
+|------|---------|---------|
+| Site | Cloudflare Pages (or GitHub Pages) from `website/` | Free, global CDN, custom domain, nothing to patch |
+| Enquiries | Formspree or Tally now; a Cloudflare Worker later | No code to start |
 | Payments | Stripe Payment Links sent after preview; Stripe Invoicing for business | Matches pay-after-preview; no card data on the site |
-| Photo intake | Private Cloudflare R2 bucket with presigned upload links and a 30-day lifecycle rule | Upload link sent after the order is confirmed; deletion is automatic, which makes the privacy promise enforceable |
-| Fulfilment | `qrodinger-commission` and `qrodinger --batch` on one small VM or a queue worker | The validated Python engines stay the source of truth |
+| Photo intake | Private Cloudflare R2 bucket, presigned upload links, 30-day lifecycle rule | Deletion is automatic, which makes the privacy promise enforceable |
+| Fulfilment | `qrodinger-commission`, `qrodinger --batch` and `qrodinger-video` on one small VM or a queue worker | The validated Python engines stay the source of truth |
 | Analytics | Cloudflare Web Analytics or Plausible | No cookie banner needed |
 
-## How the site protects the work
+---
 
-- Only 640 px watermarked previews are published. Print-quality files (1500 px
-  and up) never touch the website.
-- QR previews keep their mark in the quiet zone, so they still scan. That is
-  the point of them as proof.
-- The verify page shows that a piece matches its record. It does not hand out
-  the generator: decoding runs in the browser and only reads the payload.
-- The repository itself still publishes full-resolution pieces. See
-  "Protecting the IP" in `docs/commercial-plan.md` for what to move out.
+## 🛡️ How the Site Protects the Work
+
+- Only 640 px watermarked previews and 720 px videos are published; print-quality files never touch the site.
+- QR previews keep their mark in the quiet zone, so they still scan: that is their point as proof.
+- The Verify page shows that a piece matches its record without handing out the generator: decoding runs in the browser and only reads the payload.
+- The repository itself still holds full-resolution pieces; see "Protecting the IP" in the commercial plan.
+
+---
+
+*Part of [QRödinger](../README.md) ⚛️ · All rights reserved*
